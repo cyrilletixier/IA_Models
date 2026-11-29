@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "generated_at_utc": "2026-11-25T17:26:34Z",
-  "pricing_fetched_at_utc": "2026-11-25T17:11:05Z",
+  "generated_at_utc": "2026-11-29T13:24:16Z",
+  "pricing_fetched_at_utc": "2026-11-29T13:24:06Z",
   "benchmarks_updated": "2026-11-25",
-  "providers_fetched_at_utc": "2026-11-25T15:21:52Z",
+  "providers_fetched_at_utc": "2026-11-29T13:24:16Z",
   "providers_source": "BenchLeader pages modeles, section 'API pricing: where to run it' : prix propres de chaque fournisseur routant le modele via OpenRouter",
   "hardware": {
    "updated": "2026-11-25",
@@ -91,7 +91,7 @@
    "released_at": "2026-11-09",
    "freshness": {
     "score": 5,
-    "age_months": 0.5
+    "age_months": 0.7
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -119,29 +119,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 89.0,
-     "first_token_s": 6.56,
-     "in_per_m": 8.0,
-     "out_per_m": 40.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 16.0
-    },
-    {
      "provider": "Anthropic",
-     "speed_tok_s": 77.0,
-     "first_token_s": 3.42,
-     "in_per_m": 8.0,
-     "out_per_m": 40.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 16.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 76.0,
-     "first_token_s": 3.78,
+     "speed_tok_s": 81.0,
+     "first_token_s": 3.88,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1M",
@@ -150,8 +130,18 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 75.0,
-     "first_token_s": 4.15,
+     "speed_tok_s": 81.0,
+     "first_token_s": 4.65,
+     "in_per_m": 8.0,
+     "out_per_m": 40.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 16.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 79.0,
+     "first_token_s": 4.05,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1M",
@@ -160,8 +150,8 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 179.0,
-     "first_token_s": 3.14,
+     "speed_tok_s": 191.0,
+     "first_token_s": 2.26,
      "in_per_m": 16.0,
      "out_per_m": 80.0,
      "context": "1M",
@@ -182,7 +172,7 @@
    "released_at": "2026-11-17",
    "freshness": {
     "score": 5,
-    "age_months": 0.3
+    "age_months": 0.4
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -210,9 +200,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 71.0,
-     "first_token_s": 1.17,
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 56.0,
+     "first_token_s": 1.1,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1.1M",
@@ -221,18 +211,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 49.0,
-     "first_token_s": 3.94,
-     "in_per_m": 8.0,
-     "out_per_m": 40.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 16.0
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 43.0,
-     "first_token_s": 4.02,
+     "speed_tok_s": 50.0,
+     "first_token_s": 4.05,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1.1M",
@@ -241,8 +221,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 37.0,
-     "first_token_s": 4.32,
+     "speed_tok_s": 39.0,
+     "first_token_s": 3.4,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1.1M",
@@ -251,23 +231,13 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 51.0,
-     "first_token_s": 5.41,
+     "speed_tok_s": 45.0,
+     "first_token_s": 7.59,
      "in_per_m": 8.8,
      "out_per_m": 44.0,
      "context": "1.1M",
      "quant": null,
      "blended_per_m": 17.6
-    },
-    {
-     "provider": "Azure",
-     "speed_tok_s": 44.0,
-     "first_token_s": 4.4,
-     "in_per_m": 9.6,
-     "out_per_m": 48.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 19.2
     }
    ]
   },
@@ -283,7 +253,7 @@
    "released_at": "2026-11-18",
    "freshness": {
     "score": 5,
-    "age_months": 0.2
+    "age_months": 0.4
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -312,8 +282,8 @@
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 72.0,
-     "first_token_s": 5.54,
+     "speed_tok_s": 68.0,
+     "first_token_s": 4.18,
      "in_per_m": 1.5,
      "out_per_m": 7.5,
      "context": "1.0M",
@@ -321,64 +291,44 @@
      "blended_per_m": 3.0
     },
     {
-     "provider": "Google AI Studio",
+     "provider": "Google Vertex",
      "speed_tok_s": 57.0,
-     "first_token_s": 4.89,
+     "first_token_s": 5.49,
      "in_per_m": 3.0,
      "out_per_m": 15.0,
      "context": "1.0M",
      "quant": null,
      "blended_per_m": 6.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 56.0,
-     "first_token_s": 8.91,
-     "in_per_m": 3.0,
-     "out_per_m": 15.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 6.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 79.0,
-     "first_token_s": 5.3,
-     "in_per_m": 3.3,
-     "out_per_m": 16.5,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 6.6
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 39.0,
-     "first_token_s": 4.6,
-     "in_per_m": 3.3,
-     "out_per_m": 16.5,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 6.6
     },
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 63.0,
-     "first_token_s": 4.28,
-     "in_per_m": 5.4,
-     "out_per_m": 27.0,
+     "speed_tok_s": 50.0,
+     "first_token_s": 8.55,
+     "in_per_m": 3.0,
+     "out_per_m": 15.0,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 10.8
+     "blended_per_m": 6.0
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 48.0,
-     "first_token_s": 5.87,
-     "in_per_m": 5.4,
-     "out_per_m": 27.0,
+     "speed_tok_s": 78.0,
+     "first_token_s": 3.88,
+     "in_per_m": 3.3,
+     "out_per_m": 16.5,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 10.8
+     "blended_per_m": 6.6
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 63.0,
+     "first_token_s": 3.54,
+     "in_per_m": 3.3,
+     "out_per_m": 16.5,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 6.6
     }
    ]
   },
@@ -394,7 +344,7 @@
    "released_at": "2026-11-10",
    "freshness": {
     "score": 5,
-    "age_months": 0.5
+    "age_months": 0.6
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -423,8 +373,8 @@
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 31.0,
-     "first_token_s": 33.0,
+     "speed_tok_s": 26.0,
+     "first_token_s": 4.37,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.0M",
@@ -432,29 +382,29 @@
      "blended_per_m": 2.0
     },
     {
+     "provider": "Google AI Studio",
+     "speed_tok_s": 52.0,
+     "first_token_s": 4.99,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
      "provider": "Google Vertex",
-     "speed_tok_s": 28.0,
+     "speed_tok_s": 33.0,
+     "first_token_s": 7.17,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 41.0,
      "first_token_s": 10.0,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Google AI Studio",
-     "speed_tok_s": 11.0,
-     "first_token_s": 34.0,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 71.0,
-     "first_token_s": 8.04,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1.0M",
@@ -463,28 +413,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 25.0,
-     "first_token_s": 12.0,
-     "in_per_m": 2.2,
-     "out_per_m": 11.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.4
-    },
-    {
-     "provider": "Google AI Studio",
-     "speed_tok_s": 35.0,
-     "first_token_s": 48.0,
-     "in_per_m": 3.6,
-     "out_per_m": 18.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 7.2
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 24.0,
-     "first_token_s": 6.21,
+     "speed_tok_s": 37.0,
+     "first_token_s": 6.15,
      "in_per_m": 3.6,
      "out_per_m": 18.0,
      "context": "1.0M",
@@ -505,7 +435,7 @@
    "released_at": "2026-09-22",
    "freshness": {
     "score": 4,
-    "age_months": 2.1
+    "age_months": 2.2
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -534,8 +464,8 @@
    "providers": [
     {
      "provider": "Azure",
-     "speed_tok_s": 96.0,
-     "first_token_s": 2.33,
+     "speed_tok_s": 95.0,
+     "first_token_s": 2.25,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1M",
@@ -545,17 +475,7 @@
     {
      "provider": "Anthropic",
      "speed_tok_s": 85.0,
-     "first_token_s": 2.35,
-     "in_per_m": 4.0,
-     "out_per_m": 20.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 8.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 82.0,
-     "first_token_s": 2.94,
+     "first_token_s": 2.5,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1M",
@@ -564,38 +484,48 @@
     },
     {
      "provider": "Claude Platform on AWS",
+     "speed_tok_s": 80.0,
+     "first_token_s": 2.73,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 8.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 80.0,
+     "first_token_s": 2.88,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 8.0
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 66.0,
+     "first_token_s": 4.34,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 8.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 87.0,
+     "first_token_s": 2.6,
+     "in_per_m": 4.4,
+     "out_per_m": 22.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 8.8
+    },
+    {
+     "provider": "Amazon Bedrock",
      "speed_tok_s": 79.0,
-     "first_token_s": 2.87,
-     "in_per_m": 4.0,
-     "out_per_m": 20.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 8.0
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 76.0,
-     "first_token_s": 4.32,
-     "in_per_m": 4.0,
-     "out_per_m": 20.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 8.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 97.0,
-     "first_token_s": 2.45,
-     "in_per_m": 4.4,
-     "out_per_m": 22.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 8.8
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 82.0,
-     "first_token_s": 2.29,
+     "first_token_s": 3.78,
      "in_per_m": 4.4,
      "out_per_m": 22.0,
      "context": "1M",
@@ -604,18 +534,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 76.0,
-     "first_token_s": 3.98,
-     "in_per_m": 4.4,
-     "out_per_m": 22.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 8.8
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 35.0,
-     "first_token_s": 1.93,
+     "speed_tok_s": 78.0,
+     "first_token_s": 2.71,
      "in_per_m": 4.4,
      "out_per_m": 22.0,
      "context": "1M",
@@ -624,8 +544,8 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 209.0,
-     "first_token_s": 1.52,
+     "speed_tok_s": 204.0,
+     "first_token_s": 1.75,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1M",
@@ -646,7 +566,7 @@
    "released_at": "2026-11-17",
    "freshness": {
     "score": 5,
-    "age_months": 0.3
+    "age_months": 0.4
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -670,9 +590,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 88.0,
-     "first_token_s": 1.91,
+     "provider": "Azure",
+     "speed_tok_s": 124.0,
+     "first_token_s": 2.76,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -681,8 +601,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 71.0,
-     "first_token_s": 2.41,
+     "speed_tok_s": 78.0,
+     "first_token_s": 1.57,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -690,9 +610,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "Azure",
-     "speed_tok_s": 57.0,
-     "first_token_s": 2.96,
+     "provider": "Google Vertex",
+     "speed_tok_s": 73.0,
+     "first_token_s": 1.36,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -701,8 +621,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 42.0,
-     "first_token_s": 1.6,
+     "speed_tok_s": 61.0,
+     "first_token_s": 1.7,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -711,18 +631,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 85.0,
-     "first_token_s": 4.6,
-     "in_per_m": 2.2,
-     "out_per_m": 11.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 4.4
-    },
-    {
-     "provider": "Azure",
-     "speed_tok_s": 59.0,
-     "first_token_s": 4.41,
+     "speed_tok_s": 75.0,
+     "first_token_s": 5.16,
      "in_per_m": 2.4,
      "out_per_m": 12.0,
      "context": "1.1M",
@@ -731,13 +641,23 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 65.0,
-     "first_token_s": 1.54,
+     "speed_tok_s": 69.0,
+     "first_token_s": 0.88,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.1M",
      "quant": null,
      "blended_per_m": 8.0
+    },
+    {
+     "provider": "OpenAI",
+     "speed_tok_s": 73.0,
+     "first_token_s": 1.01,
+     "in_per_m": 6.0,
+     "out_per_m": 30.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 12.0
     }
    ]
   },
@@ -753,7 +673,7 @@
    "released_at": "2026-09-04",
    "freshness": {
     "score": 4,
-    "age_months": 2.7
+    "age_months": 2.8
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -781,29 +701,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "OpenAI",
-     "speed_tok_s": 57.0,
-     "first_token_s": 1.85,
-     "in_per_m": 5.0,
-     "out_per_m": 25.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 10.0
-    },
-    {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 48.0,
-     "first_token_s": 2.07,
-     "in_per_m": 10.0,
-     "out_per_m": 50.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 20.0
-    },
-    {
-     "provider": "Azure",
-     "speed_tok_s": 42.0,
-     "first_token_s": 5.0,
+     "speed_tok_s": 65.0,
+     "first_token_s": 10.0,
      "in_per_m": 10.0,
      "out_per_m": 50.0,
      "context": "1.1M",
@@ -812,33 +712,23 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 36.0,
-     "first_token_s": 5.29,
-     "in_per_m": 10.0,
-     "out_per_m": 50.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 20.0
-    },
-    {
-     "provider": "Azure",
      "speed_tok_s": 38.0,
-     "first_token_s": 3.72,
-     "in_per_m": 11.0,
-     "out_per_m": 55.0,
+     "first_token_s": 3.47,
+     "in_per_m": 10.0,
+     "out_per_m": 50.0,
      "context": "1.1M",
      "quant": null,
-     "blended_per_m": 22.0
+     "blended_per_m": 20.0
     },
     {
-     "provider": "OpenAI",
-     "speed_tok_s": 54.0,
-     "first_token_s": 2.63,
-     "in_per_m": 20.0,
-     "out_per_m": 100.0,
+     "provider": "Azure",
+     "speed_tok_s": 27.0,
+     "first_token_s": 2.54,
+     "in_per_m": 10.0,
+     "out_per_m": 50.0,
      "context": "1.1M",
      "quant": null,
-     "blended_per_m": 40.0
+     "blended_per_m": 20.0
     }
    ]
   },
@@ -853,8 +743,8 @@
    "context_tokens": 1000000,
    "released_at": "2026-09-28",
    "freshness": {
-    "score": 5,
-    "age_months": 1.9
+    "score": 4,
+    "age_months": 2.0
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -883,8 +773,18 @@
    "providers": [
     {
      "provider": "Azure",
-     "speed_tok_s": 120.0,
-     "first_token_s": 0.98,
+     "speed_tok_s": 124.0,
+     "first_token_s": 0.81,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 117.0,
+     "first_token_s": 1.46,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1M",
@@ -893,18 +793,8 @@
     },
     {
      "provider": "Claude Platform on AWS",
-     "speed_tok_s": 108.0,
-     "first_token_s": 1.79,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 104.0,
-     "first_token_s": 1.55,
+     "speed_tok_s": 111.0,
+     "first_token_s": 1.0,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1M",
@@ -913,8 +803,8 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 102.0,
-     "first_token_s": 1.62,
+     "speed_tok_s": 106.0,
+     "first_token_s": 1.64,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1M",
@@ -923,8 +813,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 87.0,
-     "first_token_s": 2.33,
+     "speed_tok_s": 89.0,
+     "first_token_s": 2.78,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1M",
@@ -933,8 +823,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 125.0,
-     "first_token_s": 0.75,
+     "speed_tok_s": 112.0,
+     "first_token_s": 0.71,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1M",
@@ -942,19 +832,19 @@
      "blended_per_m": 4.4
     },
     {
-     "provider": "Google Vertex",
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 110.0,
+     "first_token_s": 2.16,
+     "in_per_m": 2.2,
+     "out_per_m": 11.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 4.4
+    },
+    {
+     "provider": "Amazon Bedrock",
      "speed_tok_s": 109.0,
-     "first_token_s": 0.94,
-     "in_per_m": 2.2,
-     "out_per_m": 11.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 4.4
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 102.0,
-     "first_token_s": 2.63,
+     "first_token_s": 1.17,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1M",
@@ -963,8 +853,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 101.0,
-     "first_token_s": 1.5,
+     "speed_tok_s": 102.0,
+     "first_token_s": 2.28,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1M",
@@ -972,9 +862,9 @@
      "blended_per_m": 4.4
     },
     {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 86.0,
-     "first_token_s": 0.82,
+     "provider": "Google Vertex",
+     "speed_tok_s": 98.0,
+     "first_token_s": 0.69,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1M",
@@ -995,7 +885,7 @@
    "released_at": "2026-10-26",
    "freshness": {
     "score": 5,
-    "age_months": 1.0
+    "age_months": 1.1
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1024,8 +914,8 @@
    "providers": [
     {
      "provider": "OpenAI",
-     "speed_tok_s": 17.0,
-     "first_token_s": 13.0,
+     "speed_tok_s": 57.0,
+     "first_token_s": 1.76,
      "in_per_m": 0.5,
      "out_per_m": 2.5,
      "context": "1.1M",
@@ -1034,8 +924,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 76.0,
-     "first_token_s": 1.13,
+     "speed_tok_s": 86.0,
+     "first_token_s": 0.94,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -1044,8 +934,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 51.0,
-     "first_token_s": 2.45,
+     "speed_tok_s": 70.0,
+     "first_token_s": 2.41,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -1054,8 +944,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 26.0,
-     "first_token_s": 5.29,
+     "speed_tok_s": 54.0,
+     "first_token_s": 2.15,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -1063,19 +953,9 @@
      "blended_per_m": 2.0
     },
     {
-     "provider": "Azure",
-     "speed_tok_s": 61.0,
-     "first_token_s": 1.85,
-     "in_per_m": 1.1,
-     "out_per_m": 5.5,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 2.2
-    },
-    {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 58.0,
-     "first_token_s": 1.47,
+     "speed_tok_s": 71.0,
+     "first_token_s": 0.62,
      "in_per_m": 1.1,
      "out_per_m": 5.5,
      "context": "1.1M",
@@ -1084,8 +964,18 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 70.0,
-     "first_token_s": 2.0,
+     "speed_tok_s": 68.0,
+     "first_token_s": 2.19,
+     "in_per_m": 1.1,
+     "out_per_m": 5.5,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 2.2
+    },
+    {
+     "provider": "Azure",
+     "speed_tok_s": 60.0,
+     "first_token_s": 1.04,
      "in_per_m": 1.2,
      "out_per_m": 6.0,
      "context": "1.1M",
@@ -1094,7 +984,7 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 88.0,
+     "speed_tok_s": 83.0,
      "first_token_s": 1.07,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
@@ -1115,8 +1005,8 @@
    "context_tokens": 1050000,
    "released_at": "2026-09-29",
    "freshness": {
-    "score": 5,
-    "age_months": 1.9
+    "score": 4,
+    "age_months": 2.0
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1145,8 +1035,8 @@
    "providers": [
     {
      "provider": "OpenAI",
-     "speed_tok_s": 46.0,
-     "first_token_s": 3.88,
+     "speed_tok_s": 57.0,
+     "first_token_s": 8.14,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -1155,8 +1045,18 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 44.0,
-     "first_token_s": 3.03,
+     "speed_tok_s": 55.0,
+     "first_token_s": 2.42,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "OpenAI",
+     "speed_tok_s": 45.0,
+     "first_token_s": 3.76,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -1166,17 +1066,7 @@
     {
      "provider": "Azure",
      "speed_tok_s": 38.0,
-     "first_token_s": 4.77,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "OpenAI",
-     "speed_tok_s": 35.0,
-     "first_token_s": 3.13,
+     "first_token_s": 4.47,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -1185,8 +1075,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 36.0,
-     "first_token_s": 3.63,
+     "speed_tok_s": 40.0,
+     "first_token_s": 2.99,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1.1M",
@@ -1195,8 +1085,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 31.0,
-     "first_token_s": 2.74,
+     "speed_tok_s": 39.0,
+     "first_token_s": 1.33,
      "in_per_m": 2.4,
      "out_per_m": 12.0,
      "context": "1.1M",
@@ -1205,23 +1095,13 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 47.0,
-     "first_token_s": 0.85,
+     "speed_tok_s": 74.0,
+     "first_token_s": 0.77,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.1M",
      "quant": null,
      "blended_per_m": 8.0
-    },
-    {
-     "provider": "OpenAI",
-     "speed_tok_s": 237.0,
-     "first_token_s": 0.89,
-     "in_per_m": 12.0,
-     "out_per_m": 60.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 24.0
     }
    ]
   },
@@ -1237,7 +1117,7 @@
    "released_at": "2026-11-12",
    "freshness": {
     "score": 5,
-    "age_months": 0.4
+    "age_months": 0.6
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1266,8 +1146,8 @@
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 158.0,
-     "first_token_s": 2.43,
+     "speed_tok_s": 131.0,
+     "first_token_s": 2.46,
      "in_per_m": 0.75,
      "out_per_m": 3.75,
      "context": "1.0M",
@@ -1276,38 +1156,28 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 111.0,
-     "first_token_s": 7.04,
-     "in_per_m": 1.5,
-     "out_per_m": 7.5,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 3.0
-    },
-    {
-     "provider": "Google AI Studio",
-     "speed_tok_s": 97.0,
-     "first_token_s": 5.82,
-     "in_per_m": 1.5,
-     "out_per_m": 7.5,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 3.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 139.0,
-     "first_token_s": 1.49,
-     "in_per_m": 1.65,
-     "out_per_m": 8.25,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 3.3
-    },
-    {
-     "provider": "Google Vertex",
      "speed_tok_s": 135.0,
-     "first_token_s": 2.78,
+     "first_token_s": 1.96,
+     "in_per_m": 1.5,
+     "out_per_m": 7.5,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 3.0
+    },
+    {
+     "provider": "Google AI Studio",
+     "speed_tok_s": 112.0,
+     "first_token_s": 2.91,
+     "in_per_m": 1.5,
+     "out_per_m": 7.5,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 3.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 146.0,
+     "first_token_s": 1.86,
      "in_per_m": 1.65,
      "out_per_m": 8.25,
      "context": "1.0M",
@@ -1315,9 +1185,9 @@
      "blended_per_m": 3.3
     },
     {
-     "provider": "Google AI Studio",
-     "speed_tok_s": 116.0,
-     "first_token_s": 2.33,
+     "provider": "Google Vertex",
+     "speed_tok_s": 105.0,
+     "first_token_s": 1.93,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1325,9 +1195,9 @@
      "blended_per_m": 5.4
     },
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 110.0,
-     "first_token_s": 1.86,
+     "provider": "Google AI Studio",
+     "speed_tok_s": 99.0,
+     "first_token_s": 2.23,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1348,7 +1218,7 @@
    "released_at": "2026-10-13",
    "freshness": {
     "score": 5,
-    "age_months": 1.4
+    "age_months": 1.5
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1377,8 +1247,8 @@
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 47.0,
-     "first_token_s": 7.46,
+     "speed_tok_s": 43.0,
+     "first_token_s": 5.91,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.0M",
@@ -1386,19 +1256,9 @@
      "blended_per_m": 2.0
     },
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 33.0,
-     "first_token_s": 7.13,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
      "provider": "Google AI Studio",
-     "speed_tok_s": 29.0,
-     "first_token_s": 7.73,
+     "speed_tok_s": 39.0,
+     "first_token_s": 5.86,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1407,8 +1267,18 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 32.0,
-     "first_token_s": 8.19,
+     "speed_tok_s": 20.0,
+     "first_token_s": 10.0,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 49.0,
+     "first_token_s": 3.16,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1.0M",
@@ -1417,8 +1287,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 31.0,
-     "first_token_s": 5.47,
+     "speed_tok_s": 41.0,
+     "first_token_s": 5.7,
      "in_per_m": 3.6,
      "out_per_m": 18.0,
      "context": "1.0M",
@@ -1428,7 +1298,7 @@
     {
      "provider": "Google AI Studio",
      "speed_tok_s": 18.0,
-     "first_token_s": 4.78,
+     "first_token_s": 4.36,
      "in_per_m": 3.6,
      "out_per_m": 18.0,
      "context": "1.0M",
@@ -1449,7 +1319,7 @@
    "released_at": "2026-10-23",
    "freshness": {
     "score": 5,
-    "age_months": 1.1
+    "age_months": 1.2
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1469,27 +1339,27 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.2403,
-    "out_per_m": 8.4023,
-    "blended_per_m": 2.2808,
-    "perf_per_dollar": 24.1582
+    "in_per_m": 0.253,
+    "out_per_m": 8.8,
+    "blended_per_m": 2.38975,
+    "perf_per_dollar": 23.0568
    },
    "self_host": null,
    "providers": [
     {
      "provider": "Relace",
-     "speed_tok_s": 60.0,
-     "first_token_s": 1.45,
+     "speed_tok_s": 90.0,
+     "first_token_s": 1.35,
      "in_per_m": 0.24,
-     "out_per_m": 8.4,
+     "out_per_m": 8.15,
      "context": "1.0M",
      "quant": "fp4",
-     "blended_per_m": 2.28
+     "blended_per_m": 2.2175
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 60.0,
-     "first_token_s": 0.48,
+     "speed_tok_s": 100.0,
+     "first_token_s": 1.13,
      "in_per_m": 0.253,
      "out_per_m": 8.8,
      "context": "1.0M",
@@ -1498,8 +1368,8 @@
     },
     {
      "provider": "Decart",
-     "speed_tok_s": 40.0,
-     "first_token_s": 1.05,
+     "speed_tok_s": 49.0,
+     "first_token_s": 1.41,
      "in_per_m": 1.24,
      "out_per_m": 6.2,
      "context": "1.0M",
@@ -1508,8 +1378,8 @@
     },
     {
      "provider": "Pareto Inference",
-     "speed_tok_s": 76.0,
-     "first_token_s": 1.81,
+     "speed_tok_s": 58.0,
+     "first_token_s": 0.95,
      "in_per_m": 1.4,
      "out_per_m": 7.0,
      "context": "1.0M",
@@ -1518,18 +1388,18 @@
     },
     {
      "provider": "Morph",
-     "speed_tok_s": 81.0,
-     "first_token_s": 1.71,
-     "in_per_m": 1.31,
-     "out_per_m": 8.55,
+     "speed_tok_s": 70.0,
+     "first_token_s": 2.14,
+     "in_per_m": 1.38,
+     "out_per_m": 9.0,
      "context": "1.0M",
      "quant": "fp8",
-     "blended_per_m": 3.12
+     "blended_per_m": 3.285
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 112.0,
-     "first_token_s": 1.1,
+     "speed_tok_s": 108.0,
+     "first_token_s": 0.97,
      "in_per_m": 1.8,
      "out_per_m": 9.0,
      "context": "1.0M",
@@ -1538,8 +1408,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 112.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 80.0,
+     "first_token_s": 0.69,
      "in_per_m": 1.8,
      "out_per_m": 9.0,
      "context": "1.0M",
@@ -1548,8 +1418,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 111.0,
-     "first_token_s": 0.61,
+     "speed_tok_s": 73.0,
+     "first_token_s": 0.77,
      "in_per_m": 1.8,
      "out_per_m": 9.0,
      "context": "1.0M",
@@ -1558,8 +1428,8 @@
     },
     {
      "provider": "DigitalOcean",
-     "speed_tok_s": 86.0,
-     "first_token_s": 1.46,
+     "speed_tok_s": 72.0,
+     "first_token_s": 1.34,
      "in_per_m": 1.9,
      "out_per_m": 9.5,
      "context": "1.0M",
@@ -1568,8 +1438,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 34.0,
-     "first_token_s": 0.86,
+     "speed_tok_s": 62.0,
+     "first_token_s": 1.11,
      "in_per_m": 1.9,
      "out_per_m": 9.5,
      "context": "1.0M",
@@ -1578,8 +1448,8 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 83.0,
-     "first_token_s": 1.57,
+     "speed_tok_s": 54.0,
+     "first_token_s": 2.29,
      "in_per_m": 1.75,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1588,8 +1458,8 @@
     },
     {
      "provider": "Makora",
-     "speed_tok_s": 62.0,
-     "first_token_s": 1.33,
+     "speed_tok_s": 55.0,
+     "first_token_s": 1.32,
      "in_per_m": 2.0,
      "out_per_m": 9.49,
      "context": "1.0M",
@@ -1597,9 +1467,29 @@
      "blended_per_m": 3.8725
     },
     {
+     "provider": "Modal",
+     "speed_tok_s": 96.0,
+     "first_token_s": 0.5,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": "mxfp4",
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Reka AI",
+     "speed_tok_s": 94.0,
+     "first_token_s": 1.35,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 136.0,
-     "first_token_s": 0.94,
+     "speed_tok_s": 92.0,
+     "first_token_s": 0.62,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1607,9 +1497,19 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "Modal",
-     "speed_tok_s": 113.0,
-     "first_token_s": 0.69,
+     "provider": "PrimaLabs",
+     "speed_tok_s": 89.0,
+     "first_token_s": 1.52,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": "mxfp4",
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Doubleword",
+     "speed_tok_s": 83.0,
+     "first_token_s": 1.31,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1618,8 +1518,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 99.0,
-     "first_token_s": 1.13,
+     "speed_tok_s": 78.0,
+     "first_token_s": 1.21,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1627,19 +1527,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "Doubleword",
-     "speed_tok_s": 78.0,
-     "first_token_s": 1.51,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": "mxfp4",
-     "blended_per_m": 4.0
-    },
-    {
      "provider": "River",
-     "speed_tok_s": 68.0,
-     "first_token_s": 0.88,
+     "speed_tok_s": 72.0,
+     "first_token_s": 1.01,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1647,19 +1537,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "PrimaLabs",
-     "speed_tok_s": 65.0,
-     "first_token_s": 2.26,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": "mxfp4",
-     "blended_per_m": 4.0
-    },
-    {
      "provider": "Fireworks",
-     "speed_tok_s": 41.0,
-     "first_token_s": 1.97,
+     "speed_tok_s": 47.0,
+     "first_token_s": 1.09,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1668,8 +1548,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 36.0,
-     "first_token_s": 1.94,
+     "speed_tok_s": 44.0,
+     "first_token_s": 1.31,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1678,8 +1558,8 @@
     },
     {
      "provider": "Moonshot AI",
-     "speed_tok_s": 26.0,
-     "first_token_s": 3.37,
+     "speed_tok_s": 24.0,
+     "first_token_s": 3.29,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1687,9 +1567,19 @@
      "blended_per_m": 4.0
     },
     {
+     "provider": "io.net",
+     "speed_tok_s": 89.0,
+     "first_token_s": 1.89,
+     "in_per_m": 2.28,
+     "out_per_m": 11.4,
+     "context": "600k",
+     "quant": "fp4",
+     "blended_per_m": 4.56
+    },
+    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 38.0,
-     "first_token_s": 2.38,
+     "speed_tok_s": 29.0,
+     "first_token_s": 1.46,
      "in_per_m": 2.3,
      "out_per_m": 11.5,
      "context": "1.0M",
@@ -1698,8 +1588,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 81.0,
-     "first_token_s": 1.36,
+     "speed_tok_s": 65.0,
+     "first_token_s": 1.28,
      "in_per_m": 2.5,
      "out_per_m": 12.5,
      "context": "1.0M",
@@ -1707,19 +1597,9 @@
      "blended_per_m": 5.0
     },
     {
-     "provider": "io.net",
-     "speed_tok_s": 104.0,
-     "first_token_s": 1.72,
-     "in_per_m": 2.8,
-     "out_per_m": 12.0,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 5.1
-    },
-    {
      "provider": "inference.net",
-     "speed_tok_s": 120.0,
-     "first_token_s": 0.59,
+     "speed_tok_s": 95.0,
+     "first_token_s": 0.64,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1728,8 +1608,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 118.0,
-     "first_token_s": 0.65,
+     "speed_tok_s": 88.0,
+     "first_token_s": 0.72,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1738,8 +1618,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 77.0,
-     "first_token_s": 2.37,
+     "speed_tok_s": 146.0,
+     "first_token_s": 2.21,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.0M",
@@ -1748,8 +1628,8 @@
     },
     {
      "provider": "Moonshot AI",
-     "speed_tok_s": 42.0,
-     "first_token_s": 4.94,
+     "speed_tok_s": 58.0,
+     "first_token_s": 2.67,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.0M",
@@ -1758,8 +1638,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 105.0,
-     "first_token_s": 1.08,
+     "speed_tok_s": 65.0,
+     "first_token_s": 3.19,
      "in_per_m": 4.4,
      "out_per_m": 22.0,
      "context": "1.0M",
@@ -1768,7 +1648,7 @@
     },
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 43.0,
+     "speed_tok_s": 52.0,
      "first_token_s": 2.83,
      "in_per_m": 4.6,
      "out_per_m": 23.0,
@@ -1790,7 +1670,7 @@
    "released_at": "2026-11-16",
    "freshness": {
     "score": 5,
-    "age_months": 0.3
+    "age_months": 0.4
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1819,7 +1699,7 @@
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 64.0,
+     "speed_tok_s": 68.0,
      "first_token_s": 1.92,
      "in_per_m": 1.43,
      "out_per_m": 4.28,
@@ -1841,7 +1721,7 @@
    "released_at": "2026-09-21",
    "freshness": {
     "score": 4,
-    "age_months": 2.1
+    "age_months": 2.3
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1869,9 +1749,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "SpaceXAI",
-     "speed_tok_s": 72.0,
-     "first_token_s": 1.91,
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 133.0,
+     "first_token_s": 0.99,
      "in_per_m": 2.0,
      "out_per_m": 6.0,
      "context": "500k",
@@ -1879,9 +1759,9 @@
      "blended_per_m": 3.0
     },
     {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 71.0,
-     "first_token_s": 2.92,
+     "provider": "SpaceXAI",
+     "speed_tok_s": 72.0,
+     "first_token_s": 1.86,
      "in_per_m": 2.0,
      "out_per_m": 6.0,
      "context": "500k",
@@ -1891,7 +1771,7 @@
     {
      "provider": "SpaceXAI",
      "speed_tok_s": 68.0,
-     "first_token_s": 1.49,
+     "first_token_s": 1.78,
      "in_per_m": 2.0,
      "out_per_m": 6.0,
      "context": "500k",
@@ -1900,18 +1780,8 @@
     },
     {
      "provider": "SpaceXAI",
-     "speed_tok_s": 79.0,
-     "first_token_s": 7.28,
-     "in_per_m": 2.2,
-     "out_per_m": 6.6,
-     "context": "500k",
-     "quant": null,
-     "blended_per_m": 3.3
-    },
-    {
-     "provider": "SpaceXAI",
-     "speed_tok_s": 83.0,
-     "first_token_s": 1.52,
+     "speed_tok_s": 88.0,
+     "first_token_s": 1.63,
      "in_per_m": 4.0,
      "out_per_m": 12.0,
      "context": "500k",
@@ -1921,7 +1791,7 @@
     {
      "provider": "SpaceXAI",
      "speed_tok_s": 79.0,
-     "first_token_s": 1.48,
+     "first_token_s": 2.02,
      "in_per_m": 4.0,
      "out_per_m": 12.0,
      "context": "500k",
@@ -1942,7 +1812,7 @@
    "released_at": "2026-10-07",
    "freshness": {
     "score": 5,
-    "age_months": 1.6
+    "age_months": 1.7
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -1970,19 +1840,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "Claude Platform on AWS",
-     "speed_tok_s": 165.0,
-     "first_token_s": 1.35,
-     "in_per_m": 0.1,
-     "out_per_m": 0.5,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.2
-    },
-    {
      "provider": "Azure",
-     "speed_tok_s": 159.0,
-     "first_token_s": 1.26,
+     "speed_tok_s": 174.0,
+     "first_token_s": 1.24,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1M",
@@ -1990,9 +1850,9 @@
      "blended_per_m": 0.2
     },
     {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 153.0,
-     "first_token_s": 1.3,
+     "provider": "Claude Platform on AWS",
+     "speed_tok_s": 163.0,
+     "first_token_s": 1.15,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1M",
@@ -2001,8 +1861,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 148.0,
-     "first_token_s": 1.26,
+     "speed_tok_s": 157.0,
+     "first_token_s": 1.48,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1M",
@@ -2011,8 +1871,18 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 146.0,
-     "first_token_s": 1.18,
+     "speed_tok_s": 141.0,
+     "first_token_s": 1.13,
+     "in_per_m": 0.1,
+     "out_per_m": 0.5,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.2
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 112.0,
+     "first_token_s": 1.09,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1M",
@@ -2021,28 +1891,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 170.0,
-     "first_token_s": 0.55,
-     "in_per_m": 0.11,
-     "out_per_m": 0.55,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.22
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 155.0,
-     "first_token_s": 1.14,
-     "in_per_m": 0.11,
-     "out_per_m": 0.55,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.22
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 153.0,
-     "first_token_s": 1.17,
+     "speed_tok_s": 180.0,
+     "first_token_s": 0.72,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
      "context": "1M",
@@ -2052,7 +1902,27 @@
     {
      "provider": "Google Vertex",
      "speed_tok_s": 139.0,
-     "first_token_s": 1.09,
+     "first_token_s": 1.89,
+     "in_per_m": 0.11,
+     "out_per_m": 0.55,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.22
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 133.0,
+     "first_token_s": 0.94,
+     "in_per_m": 0.11,
+     "out_per_m": 0.55,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.22
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 107.0,
+     "first_token_s": 0.88,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
      "context": "1M",
@@ -2073,7 +1943,7 @@
    "released_at": "2026-09-22",
    "freshness": {
     "score": 4,
-    "age_months": 2.1
+    "age_months": 2.2
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -2102,8 +1972,8 @@
    "providers": [
     {
      "provider": "OpenAI",
-     "speed_tok_s": 15.0,
-     "first_token_s": 12.0,
+     "speed_tok_s": 31.0,
+     "first_token_s": 7.81,
      "in_per_m": 0.05,
      "out_per_m": 0.25,
      "context": "1.1M",
@@ -2112,8 +1982,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 106.0,
-     "first_token_s": 1.49,
+     "speed_tok_s": 119.0,
+     "first_token_s": 1.25,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1.1M",
@@ -2122,8 +1992,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 92.0,
-     "first_token_s": 1.68,
+     "speed_tok_s": 99.0,
+     "first_token_s": 1.63,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1.1M",
@@ -2132,8 +2002,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 84.0,
-     "first_token_s": 1.86,
+     "speed_tok_s": 96.0,
+     "first_token_s": 1.64,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1.1M",
@@ -2142,28 +2012,28 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 57.0,
-     "first_token_s": 2.77,
+     "speed_tok_s": 90.0,
+     "first_token_s": 2.79,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1.1M",
      "quant": null,
      "blended_per_m": 0.2
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 130.0,
-     "first_token_s": 2.7,
-     "in_per_m": 0.11,
-     "out_per_m": 0.55,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 0.22
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 103.0,
-     "first_token_s": 1.11,
+     "speed_tok_s": 126.0,
+     "first_token_s": 0.89,
+     "in_per_m": 0.11,
+     "out_per_m": 0.55,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 0.22
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 109.0,
+     "first_token_s": 1.51,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
      "context": "1.1M",
@@ -2172,8 +2042,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 64.0,
-     "first_token_s": 4.65,
+     "speed_tok_s": 88.0,
+     "first_token_s": 2.85,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
      "context": "1.1M",
@@ -2182,8 +2052,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 57.0,
-     "first_token_s": 1.38,
+     "speed_tok_s": 81.0,
+     "first_token_s": 1.07,
      "in_per_m": 0.12,
      "out_per_m": 0.6,
      "context": "1.1M",
@@ -2192,8 +2062,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 111.0,
-     "first_token_s": 0.93,
+     "speed_tok_s": 135.0,
+     "first_token_s": 0.82,
      "in_per_m": 0.2,
      "out_per_m": 1.0,
      "context": "1.1M",
@@ -2214,7 +2084,7 @@
    "released_at": "2026-10-06",
    "freshness": {
     "score": 5,
-    "age_months": 1.6
+    "age_months": 1.8
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -2243,8 +2113,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 56.0,
-     "first_token_s": 1.07,
+     "speed_tok_s": 74.0,
+     "first_token_s": 1.12,
      "in_per_m": 0.7,
      "out_per_m": 2.1,
      "context": "1.0M",
@@ -2253,8 +2123,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 60.0,
-     "first_token_s": 0.83,
+     "speed_tok_s": 64.0,
+     "first_token_s": 1.6,
      "in_per_m": 0.77,
      "out_per_m": 2.31,
      "context": "524k",
@@ -2275,7 +2145,7 @@
    "released_at": "2026-09-10",
    "freshness": {
     "score": 4,
-    "age_months": 2.5
+    "age_months": 2.6
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -2291,17 +2161,17 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.0507,
-    "out_per_m": 0.2028,
-    "blended_per_m": 0.088725,
-    "perf_per_dollar": 445.1958
+    "in_per_m": 0.051,
+    "out_per_m": 0.567,
+    "blended_per_m": 0.18,
+    "perf_per_dollar": 219.4444
    },
    "self_host": null,
    "providers": [
     {
      "provider": "Baidu Qianfan",
-     "speed_tok_s": 142.0,
-     "first_token_s": 0.91,
+     "speed_tok_s": 76.0,
+     "first_token_s": 0.86,
      "in_per_m": 0.051,
      "out_per_m": 0.203,
      "context": "1.0M",
@@ -2309,19 +2179,9 @@
      "blended_per_m": 0.089
     },
     {
-     "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 125.0,
-     "first_token_s": 0.69,
-     "in_per_m": 0.09,
-     "out_per_m": 0.36,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.1575
-    },
-    {
      "provider": "DeepInfra",
-     "speed_tok_s": 138.0,
-     "first_token_s": 1.3,
+     "speed_tok_s": 91.0,
+     "first_token_s": 1.31,
      "in_per_m": 0.112,
      "out_per_m": 0.336,
      "context": "1.0M",
@@ -2330,8 +2190,8 @@
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 172.0,
-     "first_token_s": 0.33,
+     "speed_tok_s": 276.0,
+     "first_token_s": 0.26,
      "in_per_m": 0.051,
      "out_per_m": 0.567,
      "context": "1.0M",
@@ -2339,9 +2199,19 @@
      "blended_per_m": 0.18
     },
     {
+     "provider": "Open Inference",
+     "speed_tok_s": 177.0,
+     "first_token_s": 0.72,
+     "in_per_m": 0.06,
+     "out_per_m": 0.6,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 0.195
+    },
+    {
      "provider": "River",
-     "speed_tok_s": 131.0,
-     "first_token_s": 0.64,
+     "speed_tok_s": 184.0,
+     "first_token_s": 0.36,
      "in_per_m": 0.12,
      "out_per_m": 0.48,
      "context": "1.0M",
@@ -2350,8 +2220,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 116.0,
-     "first_token_s": 0.53,
+     "speed_tok_s": 114.0,
+     "first_token_s": 0.64,
      "in_per_m": 0.14,
      "out_per_m": 0.42,
      "context": "1.0M",
@@ -2360,8 +2230,8 @@
     },
     {
      "provider": "Relace",
-     "speed_tok_s": 103.0,
-     "first_token_s": 0.71,
+     "speed_tok_s": 182.0,
+     "first_token_s": 0.64,
      "in_per_m": 0.12,
      "out_per_m": 0.5,
      "context": "1.0M",
@@ -2370,8 +2240,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 157.0,
-     "first_token_s": 0.31,
+     "speed_tok_s": 162.0,
+     "first_token_s": 0.22,
      "in_per_m": 0.103,
      "out_per_m": 0.6,
      "context": "1.0M",
@@ -2380,8 +2250,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 137.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 139.0,
+     "first_token_s": 0.23,
      "in_per_m": 0.103,
      "out_per_m": 0.6,
      "context": "1.0M",
@@ -2390,8 +2260,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 210.0,
-     "first_token_s": 0.65,
+     "speed_tok_s": 205.0,
+     "first_token_s": 0.54,
      "in_per_m": 0.13,
      "out_per_m": 0.59,
      "context": "1.0M",
@@ -2400,8 +2270,8 @@
     },
     {
      "provider": "Reka AI",
-     "speed_tok_s": 79.0,
-     "first_token_s": 0.27,
+     "speed_tok_s": 127.0,
+     "first_token_s": 0.18,
      "in_per_m": 0.12,
      "out_per_m": 0.64,
      "context": "1.0M",
@@ -2410,8 +2280,8 @@
     },
     {
      "provider": "StreamLake",
-     "speed_tok_s": 80.0,
-     "first_token_s": 1.11,
+     "speed_tok_s": 83.0,
+     "first_token_s": 1.02,
      "in_per_m": 0.147,
      "out_per_m": 0.588,
      "context": "1.0M",
@@ -2419,19 +2289,9 @@
      "blended_per_m": 0.25725
     },
     {
-     "provider": "NovitaAI",
-     "speed_tok_s": 106.0,
-     "first_token_s": 1.03,
-     "in_per_m": 0.15,
-     "out_per_m": 0.6,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.2625
-    },
-    {
      "provider": "Fireworks Spot",
-     "speed_tok_s": 100.0,
-     "first_token_s": 0.65,
+     "speed_tok_s": 109.0,
+     "first_token_s": 0.68,
      "in_per_m": 0.15,
      "out_per_m": 0.6,
      "context": "1.0M",
@@ -2439,19 +2299,19 @@
      "blended_per_m": 0.2625
     },
     {
-     "provider": "Open Inference",
-     "speed_tok_s": 153.0,
-     "first_token_s": 0.81,
-     "in_per_m": 0.052,
-     "out_per_m": 0.95,
+     "provider": "NovitaAI",
+     "speed_tok_s": 86.0,
+     "first_token_s": 0.68,
+     "in_per_m": 0.15,
+     "out_per_m": 0.6,
      "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 0.2765
+     "quant": "fp8",
+     "blended_per_m": 0.2625
     },
     {
      "provider": "Cloudflare",
-     "speed_tok_s": 106.0,
-     "first_token_s": 1.91,
+     "speed_tok_s": 113.0,
+     "first_token_s": 1.18,
      "in_per_m": 0.1,
      "out_per_m": 0.9,
      "context": "1.0M",
@@ -2460,8 +2320,8 @@
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 176.0,
-     "first_token_s": 0.32,
+     "speed_tok_s": 301.0,
+     "first_token_s": 0.26,
      "in_per_m": 0.19,
      "out_per_m": 0.65,
      "context": "1.0M",
@@ -2470,8 +2330,8 @@
     },
     {
      "provider": "Cohere",
-     "speed_tok_s": 137.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 160.0,
+     "first_token_s": 0.39,
      "in_per_m": 0.195,
      "out_per_m": 0.66,
      "context": "1.0M",
@@ -2479,9 +2339,19 @@
      "blended_per_m": 0.31125
     },
     {
-     "provider": "DeepInfra",
-     "speed_tok_s": 100.0,
+     "provider": "Alibaba Cloud Int.",
+     "speed_tok_s": 103.0,
      "first_token_s": 0.7,
+     "in_per_m": 0.18,
+     "out_per_m": 0.72,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.315
+    },
+    {
+     "provider": "DeepInfra",
+     "speed_tok_s": 89.0,
+     "first_token_s": 0.9,
      "in_per_m": 0.21,
      "out_per_m": 0.63,
      "context": "1.0M",
@@ -2490,8 +2360,8 @@
     },
     {
      "provider": "Ionstream",
-     "speed_tok_s": 128.0,
-     "first_token_s": 0.33,
+     "speed_tok_s": 158.0,
+     "first_token_s": 0.24,
      "in_per_m": 0.2,
      "out_per_m": 0.7,
      "context": "1.0M",
@@ -2500,8 +2370,8 @@
     },
     {
      "provider": "Crusoe",
-     "speed_tok_s": 158.0,
-     "first_token_s": 0.52,
+     "speed_tok_s": 213.0,
+     "first_token_s": 0.35,
      "in_per_m": 0.189,
      "out_per_m": 0.78,
      "context": "1.0M",
@@ -2510,7 +2380,7 @@
     },
     {
      "provider": "Mancer",
-     "speed_tok_s": 76.0,
+     "speed_tok_s": 74.0,
      "first_token_s": 0.78,
      "in_per_m": 0.212,
      "out_per_m": 0.75,
@@ -2520,8 +2390,8 @@
     },
     {
      "provider": "DigitalOcean",
-     "speed_tok_s": 158.0,
-     "first_token_s": 0.68,
+     "speed_tok_s": 203.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.225,
      "out_per_m": 0.9,
      "context": "1.0M",
@@ -2530,8 +2400,8 @@
     },
     {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 151.0,
-     "first_token_s": 0.69,
+     "speed_tok_s": 183.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.24,
      "out_per_m": 0.96,
      "context": "1.0M",
@@ -2540,8 +2410,8 @@
     },
     {
      "provider": "Makora",
-     "speed_tok_s": 157.0,
-     "first_token_s": 0.67,
+     "speed_tok_s": 170.0,
+     "first_token_s": 0.92,
      "in_per_m": 0.26,
      "out_per_m": 1.17,
      "context": "1.0M",
@@ -2549,8 +2419,18 @@
      "blended_per_m": 0.4875
     },
     {
+     "provider": "Baseten",
+     "speed_tok_s": 255.0,
+     "first_token_s": 0.44,
+     "in_per_m": 0.3,
+     "out_per_m": 1.2,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 0.525
+    },
+    {
      "provider": "Together",
-     "speed_tok_s": 219.0,
+     "speed_tok_s": 238.0,
      "first_token_s": 0.23,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
@@ -2559,19 +2439,9 @@
      "blended_per_m": 0.525
     },
     {
-     "provider": "Parasail",
-     "speed_tok_s": 189.0,
-     "first_token_s": 0.58,
-     "in_per_m": 0.3,
-     "out_per_m": 1.2,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.525
-    },
-    {
      "provider": "Baseten",
-     "speed_tok_s": 189.0,
-     "first_token_s": 0.59,
+     "speed_tok_s": 223.0,
+     "first_token_s": 0.57,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2579,9 +2449,19 @@
      "blended_per_m": 0.525
     },
     {
+     "provider": "Parasail",
+     "speed_tok_s": 216.0,
+     "first_token_s": 0.36,
+     "in_per_m": 0.3,
+     "out_per_m": 1.2,
+     "context": "1.0M",
+     "quant": "fp8",
+     "blended_per_m": 0.525
+    },
+    {
      "provider": "Venice",
-     "speed_tok_s": 167.0,
-     "first_token_s": 0.97,
+     "speed_tok_s": 204.0,
+     "first_token_s": 0.85,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1M",
@@ -2589,9 +2469,9 @@
      "blended_per_m": 0.525
     },
     {
-     "provider": "Baseten",
-     "speed_tok_s": 167.0,
-     "first_token_s": 0.33,
+     "provider": "Fireworks",
+     "speed_tok_s": 175.0,
+     "first_token_s": 0.44,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2600,18 +2480,8 @@
     },
     {
      "provider": "Modal",
-     "speed_tok_s": 145.0,
-     "first_token_s": 0.41,
-     "in_per_m": 0.3,
-     "out_per_m": 1.2,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 0.525
-    },
-    {
-     "provider": "Fireworks",
-     "speed_tok_s": 128.0,
-     "first_token_s": 0.52,
+     "speed_tok_s": 165.0,
+     "first_token_s": 0.36,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2620,8 +2490,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 110.0,
-     "first_token_s": 0.58,
+     "speed_tok_s": 138.0,
+     "first_token_s": 0.48,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2630,8 +2500,8 @@
     },
     {
      "provider": "Featherless",
-     "speed_tok_s": 101.0,
-     "first_token_s": 1.14,
+     "speed_tok_s": 98.0,
+     "first_token_s": 1.16,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "262k",
@@ -2640,8 +2510,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 84.0,
-     "first_token_s": 1.45,
+     "speed_tok_s": 43.0,
+     "first_token_s": 1.81,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2650,8 +2520,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 199.0,
-     "first_token_s": 0.33,
+     "speed_tok_s": 305.0,
+     "first_token_s": 0.18,
      "in_per_m": 0.375,
      "out_per_m": 1.5,
      "context": "1.0M",
@@ -2660,8 +2530,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 196.0,
-     "first_token_s": 0.6,
+     "speed_tok_s": 215.0,
+     "first_token_s": 0.56,
      "in_per_m": 0.45,
      "out_per_m": 1.8,
      "context": "1.0M",
@@ -2670,23 +2540,13 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 194.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 196.0,
+     "first_token_s": 0.29,
      "in_per_m": 0.45,
      "out_per_m": 1.8,
      "context": "1.0M",
      "quant": "fp8",
      "blended_per_m": 0.7875
-    },
-    {
-     "provider": "Venice",
-     "speed_tok_s": 275.0,
-     "first_token_s": 0.5,
-     "in_per_m": 1.5,
-     "out_per_m": 6.0,
-     "context": "1M",
-     "quant": "fp8",
-     "blended_per_m": 2.625
     }
    ]
   },
@@ -2702,7 +2562,7 @@
    "released_at": "2026-03-10",
    "freshness": {
     "score": 3,
-    "age_months": 8.5
+    "age_months": 8.7
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -2718,10 +2578,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.17,
-    "out_per_m": 0.25,
-    "blended_per_m": 0.19,
-    "perf_per_dollar": 70.0
+    "in_per_m": 0.085,
+    "out_per_m": 0.125,
+    "blended_per_m": 0.095,
+    "perf_per_dollar": 140.0
    },
    "self_host": {
     "vram_q2_gb": 4.0,
@@ -2734,9 +2594,19 @@
    },
    "providers": [
     {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 53.0,
+     "first_token_s": 0.54,
+     "in_per_m": 0.077,
+     "out_per_m": 0.113,
+     "context": "262k",
+     "quant": "bf16",
+     "blended_per_m": 0.086
+    },
+    {
      "provider": "Darkbloom",
-     "speed_tok_s": 94.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 64.0,
+     "first_token_s": 0.52,
      "in_per_m": 0.08,
      "out_per_m": 0.13,
      "context": "262k",
@@ -2745,8 +2615,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 51.0,
-     "first_token_s": 0.46,
+     "speed_tok_s": 40.0,
+     "first_token_s": 0.44,
      "in_per_m": 0.1,
      "out_per_m": 0.15,
      "context": "262k",
@@ -2755,8 +2625,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 42.0,
-     "first_token_s": 0.76,
+     "speed_tok_s": 29.0,
+     "first_token_s": 1.28,
      "in_per_m": 0.1,
      "out_per_m": 0.15,
      "context": "262k",
@@ -2765,8 +2635,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 86.0,
-     "first_token_s": 0.43,
+     "speed_tok_s": 96.0,
+     "first_token_s": 0.34,
      "in_per_m": 0.1,
      "out_per_m": 0.25,
      "context": "262k",
@@ -2775,8 +2645,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 10.0,
-     "first_token_s": 0.76,
+     "speed_tok_s": 30.0,
+     "first_token_s": 0.47,
      "in_per_m": 0.15,
      "out_per_m": 0.225,
      "context": "262k",
@@ -2784,23 +2654,23 @@
      "blended_per_m": 0.16875
     },
     {
-     "provider": "Together",
-     "speed_tok_s": 98.0,
-     "first_token_s": 0.21,
-     "in_per_m": 0.17,
-     "out_per_m": 0.25,
-     "context": "262k",
-     "quant": null,
-     "blended_per_m": 0.19
-    },
-    {
      "provider": "Prime Intellect",
-     "speed_tok_s": 88.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 126.0,
+     "first_token_s": 0.31,
      "in_per_m": 0.17,
      "out_per_m": 0.25,
      "context": "262k",
      "quant": "bf16",
+     "blended_per_m": 0.19
+    },
+    {
+     "provider": "Together",
+     "speed_tok_s": 117.0,
+     "first_token_s": 0.17,
+     "in_per_m": 0.17,
+     "out_per_m": 0.25,
+     "context": "262k",
+     "quant": null,
      "blended_per_m": 0.19
     }
    ]
@@ -2817,7 +2687,7 @@
    "released_at": "2026-08-14",
    "freshness": {
     "score": 4,
-    "age_months": 3.4
+    "age_months": 3.5
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -2833,10 +2703,10 @@
     "gpqa_diamond": null
    },
    "pricing": {
-    "in_per_m": 0.035,
-    "out_per_m": 1.5,
-    "blended_per_m": 0.40125,
-    "perf_per_dollar": 83.9875
+    "in_per_m": 0.06,
+    "out_per_m": 1.96,
+    "blended_per_m": 0.535,
+    "perf_per_dollar": 62.9907
    },
    "self_host": {
     "vram_q2_gb": 9.9,
@@ -2850,8 +2720,8 @@
    "providers": [
     {
      "provider": "Chutes",
-     "speed_tok_s": 26.0,
-     "first_token_s": 5.19,
+     "speed_tok_s": 45.0,
+     "first_token_s": 2.57,
      "in_per_m": 0.039,
      "out_per_m": 1.25,
      "context": "262k",
@@ -2860,8 +2730,8 @@
     },
     {
      "provider": "NEAR AI",
-     "speed_tok_s": 44.0,
-     "first_token_s": 2.2,
+     "speed_tok_s": 96.0,
+     "first_token_s": 0.55,
      "in_per_m": 0.04,
      "out_per_m": 1.35,
      "context": "262k",
@@ -2870,8 +2740,8 @@
     },
     {
      "provider": "StreamLake",
-     "speed_tok_s": 69.0,
-     "first_token_s": 1.04,
+     "speed_tok_s": 84.0,
+     "first_token_s": 0.85,
      "in_per_m": 0.175,
      "out_per_m": 1.05,
      "context": "1.0M",
@@ -2880,8 +2750,8 @@
     },
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 39.0,
-     "first_token_s": 0.72,
+     "speed_tok_s": 25.0,
+     "first_token_s": 1.83,
      "in_per_m": 0.035,
      "out_per_m": 1.5,
      "context": "262k",
@@ -2889,9 +2759,19 @@
      "blended_per_m": 0.40125
     },
     {
+     "provider": "Tenstorrent",
+     "speed_tok_s": 134.0,
+     "first_token_s": 0.51,
+     "in_per_m": 0.13,
+     "out_per_m": 1.4,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.4475
+    },
+    {
      "provider": "Mancer",
-     "speed_tok_s": 33.0,
-     "first_token_s": 1.97,
+     "speed_tok_s": 82.0,
+     "first_token_s": 1.3,
      "in_per_m": 0.125,
      "out_per_m": 1.5,
      "context": "262k",
@@ -2899,19 +2779,9 @@
      "blended_per_m": 0.46875
     },
     {
-     "provider": "Tenstorrent",
-     "speed_tok_s": 107.0,
-     "first_token_s": 0.5,
-     "in_per_m": 0.15,
-     "out_per_m": 1.6,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.5125
-    },
-    {
      "provider": "Ionstream",
-     "speed_tok_s": 8.0,
-     "first_token_s": 12.0,
+     "speed_tok_s": 60.0,
+     "first_token_s": 0.47,
      "in_per_m": 0.04,
      "out_per_m": 1.95,
      "context": "262k",
@@ -2919,9 +2789,19 @@
      "blended_per_m": 0.5175
     },
     {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 117.0,
+     "first_token_s": 0.4,
+     "in_per_m": 0.06,
+     "out_per_m": 1.95,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.5325
+    },
+    {
      "provider": "Wafer",
-     "speed_tok_s": 236.0,
-     "first_token_s": 0.47,
+     "speed_tok_s": 386.0,
+     "first_token_s": 0.49,
      "in_per_m": 0.06,
      "out_per_m": 1.96,
      "context": "262k",
@@ -2929,9 +2809,19 @@
      "blended_per_m": 0.535
     },
     {
+     "provider": "River",
+     "speed_tok_s": 184.0,
+     "first_token_s": 0.7,
+     "in_per_m": 0.1,
+     "out_per_m": 2.0,
+     "context": "262k",
+     "quant": null,
+     "blended_per_m": 0.575
+    },
+    {
      "provider": "Pearl Research",
-     "speed_tok_s": 75.0,
-     "first_token_s": 1.32,
+     "speed_tok_s": 128.0,
+     "first_token_s": 1.13,
      "in_per_m": 0.1,
      "out_per_m": 2.0,
      "context": "262k",
@@ -2940,8 +2830,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 40.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 48.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.15,
      "out_per_m": 1.88,
      "context": "262k",
@@ -2950,8 +2840,8 @@
     },
     {
      "provider": "Modal",
-     "speed_tok_s": 75.0,
-     "first_token_s": 0.53,
+     "speed_tok_s": 130.0,
+     "first_token_s": 1.28,
      "in_per_m": 0.04,
      "out_per_m": 2.3,
      "context": "262k",
@@ -2960,8 +2850,8 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 8.0,
-     "first_token_s": 1.85,
+     "speed_tok_s": 36.0,
+     "first_token_s": 0.62,
      "in_per_m": 0.225,
      "out_per_m": 1.98,
      "context": "262k",
@@ -2969,9 +2859,19 @@
      "blended_per_m": 0.66375
     },
     {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 18.0,
+     "first_token_s": 3.57,
+     "in_per_m": 0.231,
+     "out_per_m": 2.12,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.70325
+    },
+    {
      "provider": "Parasail",
-     "speed_tok_s": 64.0,
-     "first_token_s": 0.47,
+     "speed_tok_s": 104.0,
+     "first_token_s": 0.66,
      "in_per_m": 0.24,
      "out_per_m": 2.2,
      "context": "262k",
@@ -2980,8 +2880,8 @@
     },
     {
      "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 168.0,
-     "first_token_s": 0.2,
+     "speed_tok_s": 242.0,
+     "first_token_s": 0.22,
      "in_per_m": 0.2,
      "out_per_m": 2.5,
      "context": "262k",
@@ -2989,19 +2889,9 @@
      "blended_per_m": 0.775
     },
     {
-     "provider": "SiliconFlow",
-     "speed_tok_s": 59.0,
-     "first_token_s": 0.65,
-     "in_per_m": 0.425,
-     "out_per_m": 2.55,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.95625
-    },
-    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 51.0,
-     "first_token_s": 1.0,
+     "speed_tok_s": 62.0,
+     "first_token_s": 0.76,
      "in_per_m": 0.425,
      "out_per_m": 2.55,
      "context": "1M",
@@ -3009,9 +2899,19 @@
      "blended_per_m": 0.95625
     },
     {
+     "provider": "SiliconFlow",
+     "speed_tok_s": 31.0,
+     "first_token_s": 0.81,
+     "in_per_m": 0.425,
+     "out_per_m": 2.55,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.95625
+    },
+    {
      "provider": "CoreWeave",
-     "speed_tok_s": 83.0,
-     "first_token_s": 0.35,
+     "speed_tok_s": 66.0,
+     "first_token_s": 0.37,
      "in_per_m": 0.4,
      "out_per_m": 3.0,
      "context": "262k",
@@ -3020,8 +2920,8 @@
     },
     {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 204.0,
-     "first_token_s": 0.82,
+     "speed_tok_s": 203.0,
+     "first_token_s": 0.61,
      "in_per_m": 0.45,
      "out_per_m": 3.0,
      "context": "1M",
@@ -3029,19 +2929,9 @@
      "blended_per_m": 1.0875
     },
     {
-     "provider": "Prime Intellect",
-     "speed_tok_s": 104.0,
-     "first_token_s": 0.21,
-     "in_per_m": 0.439,
-     "out_per_m": 3.12,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 1.10925
-    },
-    {
      "provider": "Cerebras",
-     "speed_tok_s": 429.0,
-     "first_token_s": 0.38,
+     "speed_tok_s": 406.0,
+     "first_token_s": 0.28,
      "in_per_m": 0.99,
      "out_per_m": 1.49,
      "context": "66k",
@@ -3049,23 +2939,33 @@
      "blended_per_m": 1.115
     },
     {
-     "provider": "Cloudflare",
-     "speed_tok_s": 31.0,
-     "first_token_s": 0.61,
-     "in_per_m": 0.45,
-     "out_per_m": 3.2,
-     "context": "262k",
-     "quant": null,
-     "blended_per_m": 1.1375
-    },
-    {
      "provider": "Reka AI",
-     "speed_tok_s": 31.0,
+     "speed_tok_s": 193.0,
      "first_token_s": 0.81,
      "in_per_m": 0.45,
      "out_per_m": 3.2,
      "context": "262k",
      "quant": "fp8",
+     "blended_per_m": 1.1375
+    },
+    {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 95.0,
+     "first_token_s": 1.2,
+     "in_per_m": 0.45,
+     "out_per_m": 3.2,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 1.1375
+    },
+    {
+     "provider": "Cloudflare",
+     "speed_tok_s": 25.0,
+     "first_token_s": 5.49,
+     "in_per_m": 0.45,
+     "out_per_m": 3.2,
+     "context": "262k",
+     "quant": null,
      "blended_per_m": 1.1375
     }
    ]
@@ -3082,7 +2982,7 @@
    "released_at": "2026-02-25",
    "freshness": {
     "score": 3,
-    "age_months": 9.0
+    "age_months": 9.1
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3115,8 +3015,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 100.0,
-     "first_token_s": 0.5,
+     "speed_tok_s": 60.0,
+     "first_token_s": 1.46,
      "in_per_m": 0.065,
      "out_per_m": 0.75,
      "context": "262k",
@@ -3125,18 +3025,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 32.0,
-     "first_token_s": 1.24,
-     "in_per_m": 0.112,
-     "out_per_m": 0.8,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.284
-    },
-    {
-     "provider": "DeepInfra",
-     "speed_tok_s": 25.0,
-     "first_token_s": 0.57,
+     "speed_tok_s": 74.0,
+     "first_token_s": 0.47,
      "in_per_m": 0.14,
      "out_per_m": 1.0,
      "context": "262k",
@@ -3144,19 +3034,9 @@
      "blended_per_m": 0.355
     },
     {
-     "provider": "Venice",
-     "speed_tok_s": 141.0,
-     "first_token_s": 0.72,
-     "in_per_m": 0.15,
-     "out_per_m": 1.0,
-     "context": "256k",
-     "quant": null,
-     "blended_per_m": 0.3625
-    },
-    {
      "provider": "Parasail",
-     "speed_tok_s": 93.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 156.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.15,
      "out_per_m": 1.0,
      "context": "262k",
@@ -3164,9 +3044,19 @@
      "blended_per_m": 0.3625
     },
     {
+     "provider": "Venice",
+     "speed_tok_s": 102.0,
+     "first_token_s": 0.78,
+     "in_per_m": 0.15,
+     "out_per_m": 1.0,
+     "context": "256k",
+     "quant": null,
+     "blended_per_m": 0.3625
+    },
+    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 149.0,
-     "first_token_s": 0.75,
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.59,
      "in_per_m": 0.163,
      "out_per_m": 1.3,
      "context": "262k",
@@ -3175,8 +3065,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 46.0,
-     "first_token_s": 7.32,
+     "speed_tok_s": 48.0,
+     "first_token_s": 0.76,
      "in_per_m": 0.24,
      "out_per_m": 1.8,
      "context": "262k",
@@ -3197,7 +3087,7 @@
    "released_at": "2026-02-25",
    "freshness": {
     "score": 3,
-    "age_months": 9.0
+    "age_months": 9.1
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3225,19 +3115,9 @@
    },
    "providers": [
     {
-     "provider": "SiliconFlow",
-     "speed_tok_s": 89.0,
-     "first_token_s": 0.65,
-     "in_per_m": 0.26,
-     "out_per_m": 2.08,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.715
-    },
-    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 48.0,
-     "first_token_s": 1.18,
+     "speed_tok_s": 127.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.26,
      "out_per_m": 2.08,
      "context": "262k",
@@ -3258,7 +3138,7 @@
    "released_at": "2026-04-02",
    "freshness": {
     "score": 3,
-    "age_months": 7.8
+    "age_months": 7.9
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3294,9 +3174,19 @@
    },
    "providers": [
     {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 26.0,
+     "first_token_s": 0.41,
+     "in_per_m": 0.105,
+     "out_per_m": 0.176,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.12275
+    },
+    {
      "provider": "KT",
-     "speed_tok_s": 113.0,
-     "first_token_s": 0.88,
+     "speed_tok_s": 114.0,
+     "first_token_s": 0.64,
      "in_per_m": 0.1,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3305,8 +3195,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 80.0,
-     "first_token_s": 1.94,
+     "speed_tok_s": 66.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.1,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3315,8 +3205,8 @@
     },
     {
      "provider": "Nextbit",
-     "speed_tok_s": 98.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.41,
      "in_per_m": 0.125,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3325,8 +3215,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 28.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 42.0,
+     "first_token_s": 0.65,
      "in_per_m": 0.12,
      "out_per_m": 0.36,
      "context": "256k",
@@ -3336,7 +3226,7 @@
     {
      "provider": "Chutes",
      "speed_tok_s": 21.0,
-     "first_token_s": 3.7,
+     "first_token_s": 2.48,
      "in_per_m": 0.12,
      "out_per_m": 0.37,
      "context": "131k",
@@ -3345,8 +3235,8 @@
     },
     {
      "provider": "DeepInfra (fp8)",
-     "speed_tok_s": 25.0,
-     "first_token_s": 1.15,
+     "speed_tok_s": 26.0,
+     "first_token_s": 1.35,
      "in_per_m": 0.16,
      "out_per_m": 0.32,
      "context": "262k",
@@ -3355,8 +3245,8 @@
     },
     {
      "provider": "Friendli",
-     "speed_tok_s": 92.0,
-     "first_token_s": 0.55,
+     "speed_tok_s": 98.0,
+     "first_token_s": 0.4,
      "in_per_m": 0.14,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3364,18 +3254,8 @@
      "blended_per_m": 0.205
     },
     {
-     "provider": "NovitaAI",
-     "speed_tok_s": 84.0,
-     "first_token_s": 0.52,
-     "in_per_m": 0.14,
-     "out_per_m": 0.4,
-     "context": "262k",
-     "quant": "bf16",
-     "blended_per_m": 0.205
-    },
-    {
      "provider": "Crusoe",
-     "speed_tok_s": 30.0,
+     "speed_tok_s": 34.0,
      "first_token_s": 0.63,
      "in_per_m": 0.14,
      "out_per_m": 0.4,
@@ -3385,8 +3265,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 26.0,
-     "first_token_s": 0.74,
+     "speed_tok_s": 45.0,
+     "first_token_s": 0.68,
      "in_per_m": 0.15,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3395,8 +3275,8 @@
     },
     {
      "provider": "DeepInfra (fp4)",
-     "speed_tok_s": 32.0,
-     "first_token_s": 0.43,
+     "speed_tok_s": 54.0,
+     "first_token_s": 0.41,
      "in_per_m": 0.135,
      "out_per_m": 0.51,
      "context": "262k",
@@ -3404,19 +3284,9 @@
      "blended_per_m": 0.22875
     },
     {
-     "provider": "Prime Intellect",
-     "speed_tok_s": 24.0,
-     "first_token_s": 1.75,
-     "in_per_m": 0.2,
-     "out_per_m": 0.335,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.23375
-    },
-    {
      "provider": "DeepInfra (fp8)",
-     "speed_tok_s": 27.0,
-     "first_token_s": 0.6,
+     "speed_tok_s": 22.0,
+     "first_token_s": 0.77,
      "in_per_m": 0.2,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3425,8 +3295,8 @@
     },
     {
      "provider": "Modal",
-     "speed_tok_s": 139.0,
-     "first_token_s": 0.29,
+     "speed_tok_s": 137.0,
+     "first_token_s": 0.65,
      "in_per_m": 0.34,
      "out_per_m": 0.1,
      "context": "131k",
@@ -3435,8 +3305,8 @@
     },
     {
      "provider": "DeepInfra (fp8)",
-     "speed_tok_s": 22.0,
-     "first_token_s": 0.71,
+     "speed_tok_s": 23.0,
+     "first_token_s": 0.68,
      "in_per_m": 0.3,
      "out_per_m": 0.6,
      "context": "262k",
@@ -3445,8 +3315,8 @@
     },
     {
      "provider": "SambaNova",
-     "speed_tok_s": 61.0,
-     "first_token_s": 1.2,
+     "speed_tok_s": 158.0,
+     "first_token_s": 1.68,
      "in_per_m": 0.38,
      "out_per_m": 1.15,
      "context": "131k",
@@ -3455,8 +3325,8 @@
     },
     {
      "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 190.0,
-     "first_token_s": 0.16,
+     "speed_tok_s": 223.0,
+     "first_token_s": 0.13,
      "in_per_m": 0.75,
      "out_per_m": 1.0,
      "context": "262k",
@@ -3465,8 +3335,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 46.0,
-     "first_token_s": 2.65,
+     "speed_tok_s": 44.0,
+     "first_token_s": 0.71,
      "in_per_m": 0.75,
      "out_per_m": 1.0,
      "context": "262k",
@@ -3487,7 +3357,7 @@
    "released_at": "2026-04-03",
    "freshness": {
     "score": 3,
-    "age_months": 7.8
+    "age_months": 7.9
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3507,10 +3377,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.09,
-    "out_per_m": 0.3,
-    "blended_per_m": 0.1425,
-    "perf_per_dollar": 117.193
+    "in_per_m": 0.0675,
+    "out_per_m": 0.225,
+    "blended_per_m": 0.106875,
+    "perf_per_dollar": 156.2573
    },
    "self_host": {
     "vram_q2_gb": 9.3,
@@ -3524,8 +3394,8 @@
    "providers": [
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 151.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 86.0,
+     "first_token_s": 0.38,
      "in_per_m": 0.05,
      "out_per_m": 0.18,
      "context": "262k",
@@ -3534,8 +3404,8 @@
     },
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 57.0,
-     "first_token_s": 0.52,
+     "speed_tok_s": 64.0,
+     "first_token_s": 0.53,
      "in_per_m": 0.05,
      "out_per_m": 0.19,
      "context": "262k",
@@ -3543,9 +3413,19 @@
      "blended_per_m": 0.085
     },
     {
+     "provider": "Nextbit",
+     "speed_tok_s": 136.0,
+     "first_token_s": 0.31,
+     "in_per_m": 0.068,
+     "out_per_m": 0.225,
+     "context": "262k",
+     "quant": "fp4",
+     "blended_per_m": 0.10725
+    },
+    {
      "provider": "AkashML",
-     "speed_tok_s": 75.0,
-     "first_token_s": 0.72,
+     "speed_tok_s": 115.0,
+     "first_token_s": 0.52,
      "in_per_m": 0.07,
      "out_per_m": 0.24,
      "context": "131k",
@@ -3554,8 +3434,8 @@
     },
     {
      "provider": "io.net",
-     "speed_tok_s": 41.0,
-     "first_token_s": 0.65,
+     "speed_tok_s": 48.0,
+     "first_token_s": 0.81,
      "in_per_m": 0.067,
      "out_per_m": 0.29,
      "context": "262k",
@@ -3564,8 +3444,8 @@
     },
     {
      "provider": "Makora",
-     "speed_tok_s": 58.0,
-     "first_token_s": 0.58,
+     "speed_tok_s": 116.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.09,
      "out_per_m": 0.28,
      "context": "256k",
@@ -3574,8 +3454,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 51.0,
-     "first_token_s": 0.37,
+     "speed_tok_s": 52.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.07,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3583,19 +3463,9 @@
      "blended_per_m": 0.1375
     },
     {
-     "provider": "Nextbit",
-     "speed_tok_s": 107.0,
-     "first_token_s": 0.39,
-     "in_per_m": 0.09,
-     "out_per_m": 0.3,
-     "context": "262k",
-     "quant": "fp4",
-     "blended_per_m": 0.1425
-    },
-    {
      "provider": "CoreWeave",
-     "speed_tok_s": 45.0,
-     "first_token_s": 0.32,
+     "speed_tok_s": 103.0,
+     "first_token_s": 0.24,
      "in_per_m": 0.1,
      "out_per_m": 0.3,
      "context": "262k",
@@ -3604,8 +3474,8 @@
     },
     {
      "provider": "Cloudflare",
-     "speed_tok_s": 42.0,
-     "first_token_s": 0.89,
+     "speed_tok_s": 50.0,
+     "first_token_s": 0.81,
      "in_per_m": 0.1,
      "out_per_m": 0.3,
      "context": "256k",
@@ -3614,28 +3484,18 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 32.0,
-     "first_token_s": 0.74,
-     "in_per_m": 0.092,
-     "out_per_m": 0.33,
+     "speed_tok_s": 74.0,
+     "first_token_s": 0.5,
+     "in_per_m": 0.1,
+     "out_per_m": 0.36,
      "context": "262k",
      "quant": "bf16",
-     "blended_per_m": 0.1515
-    },
-    {
-     "provider": "NovitaAI",
-     "speed_tok_s": 78.0,
-     "first_token_s": 0.83,
-     "in_per_m": 0.13,
-     "out_per_m": 0.4,
-     "context": "262k",
-     "quant": "bf16",
-     "blended_per_m": 0.1975
+     "blended_per_m": 0.165
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 76.0,
-     "first_token_s": 0.57,
+     "speed_tok_s": 73.0,
+     "first_token_s": 0.46,
      "in_per_m": 0.13,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3644,8 +3504,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 57.0,
-     "first_token_s": 1.3,
+     "speed_tok_s": 64.0,
+     "first_token_s": 0.58,
      "in_per_m": 0.13,
      "out_per_m": 0.4,
      "context": "256k",
@@ -3654,8 +3514,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 58.0,
-     "first_token_s": 0.8,
+     "speed_tok_s": 81.0,
+     "first_token_s": 0.72,
      "in_per_m": 0.14,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3664,8 +3524,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 34.0,
-     "first_token_s": 0.94,
+     "speed_tok_s": 42.0,
+     "first_token_s": 1.16,
      "in_per_m": 0.15,
      "out_per_m": 0.6,
      "context": "262k",
@@ -3674,8 +3534,8 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 194.0,
-     "first_token_s": 0.66,
+     "speed_tok_s": 120.0,
+     "first_token_s": 0.32,
      "in_per_m": 0.2,
      "out_per_m": 0.72,
      "context": "262k",
@@ -3696,7 +3556,7 @@
    "released_at": "2026-08-31",
    "freshness": {
     "score": 4,
-    "age_months": 2.8
+    "age_months": 3.0
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3725,8 +3585,8 @@
    "providers": [
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 61.0,
-     "first_token_s": 0.19,
+     "speed_tok_s": 115.0,
+     "first_token_s": 0.11,
      "in_per_m": 0.06,
      "out_per_m": 0.15,
      "context": "131k",
@@ -3735,8 +3595,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 85.0,
-     "first_token_s": 0.19,
+     "speed_tok_s": 87.0,
+     "first_token_s": 0.13,
      "in_per_m": 0.06,
      "out_per_m": 0.25,
      "context": "131k",
@@ -3757,7 +3617,7 @@
    "released_at": "2026-08-06",
    "freshness": {
     "score": 4,
-    "age_months": 3.6
+    "age_months": 3.8
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3786,8 +3646,8 @@
    "providers": [
     {
      "provider": "Ant Digital",
-     "speed_tok_s": 118.0,
-     "first_token_s": 0.37,
+     "speed_tok_s": 97.0,
+     "first_token_s": 0.57,
      "in_per_m": 0.015,
      "out_per_m": 0.045,
      "context": "262k",
@@ -3808,7 +3668,7 @@
    "released_at": "2026-07-23",
    "freshness": {
     "score": 4,
-    "age_months": 4.1
+    "age_months": 4.2
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3837,8 +3697,8 @@
    "providers": [
     {
      "provider": "Ant Digital",
-     "speed_tok_s": 97.0,
-     "first_token_s": 1.08,
+     "speed_tok_s": 107.0,
+     "first_token_s": 1.01,
      "in_per_m": 0.021,
      "out_per_m": 0.063,
      "context": "262k",
@@ -3847,8 +3707,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 64.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 116.0,
+     "first_token_s": 0.34,
      "in_per_m": 0.06,
      "out_per_m": 0.18,
      "context": "131k",
@@ -3869,7 +3729,7 @@
    "released_at": "2025-03-13",
    "freshness": {
     "score": 2,
-    "age_months": 20.4
+    "age_months": 20.6
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3895,7 +3755,18 @@
     "vram_q8_gb": 123.6,
     "vram_fp16_gb": 224.5
    },
-   "providers": []
+   "providers": [
+    {
+     "provider": "Cohere",
+     "speed_tok_s": 77.0,
+     "first_token_s": 0.29,
+     "in_per_m": 2.5,
+     "out_per_m": 10.0,
+     "context": "256k",
+     "quant": null,
+     "blended_per_m": 4.375
+    }
+   ]
   },
   {
    "id": "xiaomi/mimo-v2.6-flash",
@@ -3909,7 +3780,7 @@
    "released_at": "2026-09-21",
    "freshness": {
     "score": 4,
-    "age_months": 2.1
+    "age_months": 2.3
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -3943,7 +3814,7 @@
     {
      "provider": "Darkbloom",
      "speed_tok_s": 23.0,
-     "first_token_s": 1.59,
+     "first_token_s": 5.09,
      "in_per_m": 0.1,
      "out_per_m": 0.28,
      "context": "66k",
@@ -3951,9 +3822,19 @@
      "blended_per_m": 0.145
     },
     {
+     "provider": "Makora",
+     "speed_tok_s": 132.0,
+     "first_token_s": 0.39,
+     "in_per_m": 0.14,
+     "out_per_m": 0.28,
+     "context": "1.0M",
+     "quant": "fp8",
+     "blended_per_m": 0.175
+    },
+    {
      "provider": "Cohere",
-     "speed_tok_s": 59.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.62,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1.0M",
@@ -3963,17 +3844,7 @@
     {
      "provider": "DeepInfra",
      "speed_tok_s": 59.0,
-     "first_token_s": 2.41,
-     "in_per_m": 0.14,
-     "out_per_m": 0.28,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.175
-    },
-    {
-     "provider": "Makora",
-     "speed_tok_s": 57.0,
-     "first_token_s": 0.76,
+     "first_token_s": 3.06,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1.0M",
@@ -3982,8 +3853,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 50.0,
-     "first_token_s": 4.43,
+     "speed_tok_s": 53.0,
+     "first_token_s": 5.32,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1M",
@@ -3992,8 +3863,8 @@
     },
     {
      "provider": "Xiaomi",
-     "speed_tok_s": 29.0,
-     "first_token_s": 2.5,
+     "speed_tok_s": 33.0,
+     "first_token_s": 2.83,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1.0M",
@@ -4002,8 +3873,8 @@
     },
     {
      "provider": "Tenstorrent",
-     "speed_tok_s": 40.0,
-     "first_token_s": 0.57,
+     "speed_tok_s": 75.0,
+     "first_token_s": 0.52,
      "in_per_m": 0.165,
      "out_per_m": 0.33,
      "context": "1.0M",
@@ -4012,13 +3883,13 @@
     },
     {
      "provider": "Featherless",
-     "speed_tok_s": 110.0,
-     "first_token_s": 1.36,
-     "in_per_m": 0.25,
-     "out_per_m": 0.8,
+     "speed_tok_s": 176.0,
+     "first_token_s": 0.64,
+     "in_per_m": 0.15,
+     "out_per_m": 0.48,
      "context": "1.0M",
      "quant": "fp8",
-     "blended_per_m": 0.3875
+     "blended_per_m": 0.2325
     }
    ]
   },
@@ -4034,7 +3905,7 @@
    "released_at": "2026-10-08",
    "freshness": {
     "score": 5,
-    "age_months": 1.6
+    "age_months": 1.7
    },
    "benchmarks": {
     "aa_intelligence": null,
@@ -4062,18 +3933,18 @@
    "providers": [
     {
      "provider": "Featherless",
-     "speed_tok_s": 34.0,
-     "first_token_s": 2.69,
+     "speed_tok_s": 132.0,
+     "first_token_s": 1.15,
      "in_per_m": 1.0,
      "out_per_m": 2.7,
      "context": "262k",
-     "quant": "fp4",
+     "quant": "fp8",
      "blended_per_m": 1.425
     },
     {
      "provider": "StepFun",
-     "speed_tok_s": 17.0,
-     "first_token_s": 31.0,
+     "speed_tok_s": 78.0,
+     "first_token_s": 3.32,
      "in_per_m": 1.0,
      "out_per_m": 2.7,
      "context": "1M",
@@ -4094,7 +3965,7 @@
    "released_at": "2026-08-18",
    "freshness": {
     "score": 4,
-    "age_months": 3.3
+    "age_months": 3.4
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -4123,8 +3994,8 @@
    "providers": [
     {
      "provider": "Wafer",
-     "speed_tok_s": 88.0,
-     "first_token_s": 0.55,
+     "speed_tok_s": 115.0,
+     "first_token_s": 0.38,
      "in_per_m": 0.07,
      "out_per_m": 1.4,
      "context": "1.0M",
@@ -4133,8 +4004,8 @@
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 92.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 110.0,
+     "first_token_s": 0.3,
      "in_per_m": 0.179,
      "out_per_m": 1.4,
      "context": "1.0M",
@@ -4143,8 +4014,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 44.0,
-     "first_token_s": 2.37,
+     "speed_tok_s": 34.0,
+     "first_token_s": 1.41,
      "in_per_m": 0.45,
      "out_per_m": 2.0,
      "context": "1.0M",
@@ -4153,8 +4024,8 @@
     },
     {
      "provider": "Cloudflare",
-     "speed_tok_s": 79.0,
-     "first_token_s": 1.54,
+     "speed_tok_s": 82.0,
+     "first_token_s": 1.0,
      "in_per_m": 0.56,
      "out_per_m": 1.76,
      "context": "1.0M",
@@ -4163,18 +4034,18 @@
     },
     {
      "provider": "Decart",
-     "speed_tok_s": 152.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 131.0,
+     "first_token_s": 0.5,
      "in_per_m": 0.56,
-     "out_per_m": 1.81,
+     "out_per_m": 1.82,
      "context": "1.0M",
      "quant": "fp4",
-     "blended_per_m": 0.8725
+     "blended_per_m": 0.875
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 81.0,
-     "first_token_s": 0.48,
+     "speed_tok_s": 90.0,
+     "first_token_s": 0.29,
      "in_per_m": 0.084,
      "out_per_m": 3.6,
      "context": "1.0M",
@@ -4183,8 +4054,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 77.0,
-     "first_token_s": 0.39,
+     "speed_tok_s": 88.0,
+     "first_token_s": 0.43,
      "in_per_m": 0.084,
      "out_per_m": 3.6,
      "context": "1.0M",
@@ -4193,8 +4064,8 @@
     },
     {
      "provider": "NovitaAI",
-     "speed_tok_s": 42.0,
-     "first_token_s": 1.81,
+     "speed_tok_s": 81.0,
+     "first_token_s": 0.97,
      "in_per_m": 0.63,
      "out_per_m": 1.98,
      "context": "1.0M",
@@ -4203,8 +4074,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 77.0,
-     "first_token_s": 1.91,
+     "speed_tok_s": 56.0,
+     "first_token_s": 0.94,
      "in_per_m": 0.7,
      "out_per_m": 1.9,
      "context": "1.0M",
@@ -4213,8 +4084,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 48.0,
-     "first_token_s": 1.76,
+     "speed_tok_s": 78.0,
+     "first_token_s": 0.68,
      "in_per_m": 0.563,
      "out_per_m": 2.5,
      "context": "1.0M",
@@ -4223,8 +4094,8 @@
     },
     {
      "provider": "Doubleword",
-     "speed_tok_s": 51.0,
-     "first_token_s": 0.74,
+     "speed_tok_s": 58.0,
+     "first_token_s": 0.61,
      "in_per_m": 0.6,
      "out_per_m": 2.4,
      "context": "1.0M",
@@ -4233,8 +4104,8 @@
     },
     {
      "provider": "Tenstorrent",
-     "speed_tok_s": 104.0,
-     "first_token_s": 0.47,
+     "speed_tok_s": 95.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.6,
      "out_per_m": 2.5,
      "context": "1.0M",
@@ -4243,8 +4114,8 @@
     },
     {
      "provider": "Fireworks Spot",
-     "speed_tok_s": 84.0,
-     "first_token_s": 1.13,
+     "speed_tok_s": 90.0,
+     "first_token_s": 1.27,
      "in_per_m": 0.7,
      "out_per_m": 2.2,
      "context": "1.0M",
@@ -4253,8 +4124,8 @@
     },
     {
      "provider": "Relace",
-     "speed_tok_s": 58.0,
-     "first_token_s": 1.38,
+     "speed_tok_s": 108.0,
+     "first_token_s": 0.52,
      "in_per_m": 0.07,
      "out_per_m": 4.38,
      "context": "1.0M",
@@ -4263,8 +4134,8 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 78.0,
-     "first_token_s": 1.38,
+     "speed_tok_s": 91.0,
+     "first_token_s": 1.34,
      "in_per_m": 0.19,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4273,8 +4144,8 @@
     },
     {
      "provider": "Cohere",
-     "speed_tok_s": 91.0,
-     "first_token_s": 0.62,
+     "speed_tok_s": 95.0,
+     "first_token_s": 0.84,
      "in_per_m": 0.5,
      "out_per_m": 3.5,
      "context": "1.0M",
@@ -4282,9 +4153,19 @@
      "blended_per_m": 1.25
     },
     {
+     "provider": "Krea",
+     "speed_tok_s": 68.0,
+     "first_token_s": 1.16,
+     "in_per_m": 0.83,
+     "out_per_m": 2.62,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 1.2775
+    },
+    {
      "provider": "CoreWeave",
-     "speed_tok_s": 89.0,
-     "first_token_s": 0.71,
+     "speed_tok_s": 128.0,
+     "first_token_s": 0.5,
      "in_per_m": 0.75,
      "out_per_m": 3.0,
      "context": "1.0M",
@@ -4292,19 +4173,9 @@
      "blended_per_m": 1.3125
     },
     {
-     "provider": "Sail Research",
-     "speed_tok_s": 11.0,
-     "first_token_s": 68.0,
-     "in_per_m": 0.75,
-     "out_per_m": 3.0,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 1.3125
-    },
-    {
      "provider": "DigitalOcean",
-     "speed_tok_s": 82.0,
-     "first_token_s": 0.88,
+     "speed_tok_s": 106.0,
+     "first_token_s": 0.57,
      "in_per_m": 0.91,
      "out_per_m": 2.86,
      "context": "1.0M",
@@ -4313,8 +4184,8 @@
     },
     {
      "provider": "Inceptron",
-     "speed_tok_s": 76.0,
-     "first_token_s": 0.6,
+     "speed_tok_s": 140.0,
+     "first_token_s": 0.71,
      "in_per_m": 1.0,
      "out_per_m": 3.5,
      "context": "1.0M",
@@ -4323,8 +4194,8 @@
     },
     {
      "provider": "River",
-     "speed_tok_s": 71.0,
-     "first_token_s": 0.86,
+     "speed_tok_s": 117.0,
+     "first_token_s": 0.69,
      "in_per_m": 1.12,
      "out_per_m": 3.52,
      "context": "1.0M",
@@ -4332,9 +4203,19 @@
      "blended_per_m": 1.72
     },
     {
+     "provider": "Crusoe",
+     "speed_tok_s": 67.0,
+     "first_token_s": 0.63,
+     "in_per_m": 1.19,
+     "out_per_m": 3.74,
+     "context": "786k",
+     "quant": "fp4",
+     "blended_per_m": 1.8275
+    },
+    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 58.0,
-     "first_token_s": 0.88,
+     "speed_tok_s": 56.0,
+     "first_token_s": 0.7,
      "in_per_m": 1.19,
      "out_per_m": 3.74,
      "context": "1M",
@@ -4342,9 +4223,19 @@
      "blended_per_m": 1.8275
     },
     {
+     "provider": "Reka AI",
+     "speed_tok_s": 44.0,
+     "first_token_s": 1.12,
+     "in_per_m": 1.15,
+     "out_per_m": 4.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 1.8625
+    },
+    {
      "provider": "Friendli",
-     "speed_tok_s": 73.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 92.0,
+     "first_token_s": 0.36,
      "in_per_m": 1.26,
      "out_per_m": 3.96,
      "context": "1.0M",
@@ -4353,28 +4244,28 @@
     },
     {
      "provider": "Morph",
-     "speed_tok_s": 76.0,
-     "first_token_s": 0.77,
-     "in_per_m": 1.07,
-     "out_per_m": 5.0,
+     "speed_tok_s": 20.0,
+     "first_token_s": 0.6,
+     "in_per_m": 1.03,
+     "out_per_m": 4.83,
      "context": "1.0M",
      "quant": "fp8",
-     "blended_per_m": 2.0525
+     "blended_per_m": 1.98
     },
     {
-     "provider": "Nebius Token Factory",
-     "speed_tok_s": 116.0,
-     "first_token_s": 0.46,
+     "provider": "Together",
+     "speed_tok_s": 131.0,
+     "first_token_s": 0.73,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
-     "quant": "fp4",
+     "quant": null,
      "blended_per_m": 2.15
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 116.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 122.0,
+     "first_token_s": 1.13,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4382,9 +4273,9 @@
      "blended_per_m": 2.15
     },
     {
-     "provider": "Together",
-     "speed_tok_s": 115.0,
-     "first_token_s": 0.4,
+     "provider": "Modal",
+     "speed_tok_s": 120.0,
+     "first_token_s": 0.43,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4392,19 +4283,39 @@
      "blended_per_m": 2.15
     },
     {
-     "provider": "Modal",
-     "speed_tok_s": 100.0,
-     "first_token_s": 0.41,
+     "provider": "Baseten (fp4)",
+     "speed_tok_s": 112.0,
+     "first_token_s": 0.68,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
-     "quant": null,
+     "quant": "fp4",
+     "blended_per_m": 2.15
+    },
+    {
+     "provider": "Nebius Token Factory",
+     "speed_tok_s": 108.0,
+     "first_token_s": 0.53,
+     "in_per_m": 1.4,
+     "out_per_m": 4.4,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 2.15
+    },
+    {
+     "provider": "Baseten (fp4)",
+     "speed_tok_s": 102.0,
+     "first_token_s": 0.8,
+     "in_per_m": 1.4,
+     "out_per_m": 4.4,
+     "context": "1.0M",
+     "quant": "fp4",
      "blended_per_m": 2.15
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 94.0,
-     "first_token_s": 0.75,
+     "speed_tok_s": 98.0,
+     "first_token_s": 0.8,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1M",
@@ -4412,49 +4323,9 @@
      "blended_per_m": 2.15
     },
     {
-     "provider": "Baseten (fp4)",
-     "speed_tok_s": 90.0,
-     "first_token_s": 1.11,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 2.15
-    },
-    {
-     "provider": "Baseten (fp4)",
-     "speed_tok_s": 80.0,
-     "first_token_s": 0.79,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 2.15
-    },
-    {
-     "provider": "SambaNova",
-     "speed_tok_s": 78.0,
-     "first_token_s": 2.84,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 2.15
-    },
-    {
-     "provider": "Crusoe",
-     "speed_tok_s": 75.0,
-     "first_token_s": 0.6,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "786k",
-     "quant": "fp4",
-     "blended_per_m": 2.15
-    },
-    {
      "provider": "Mistral",
-     "speed_tok_s": 72.0,
-     "first_token_s": 1.16,
+     "speed_tok_s": 96.0,
+     "first_token_s": 0.78,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4463,8 +4334,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 70.0,
-     "first_token_s": 1.34,
+     "speed_tok_s": 81.0,
+     "first_token_s": 0.83,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4473,8 +4344,8 @@
     },
     {
      "provider": "Z.ai",
-     "speed_tok_s": 57.0,
-     "first_token_s": 1.38,
+     "speed_tok_s": 77.0,
+     "first_token_s": 1.14,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4482,9 +4353,29 @@
      "blended_per_m": 2.15
     },
     {
+     "provider": "Featherless",
+     "speed_tok_s": 68.0,
+     "first_token_s": 1.0,
+     "in_per_m": 1.4,
+     "out_per_m": 4.4,
+     "context": "262k",
+     "quant": null,
+     "blended_per_m": 2.15
+    },
+    {
+     "provider": "SambaNova",
+     "speed_tok_s": 37.0,
+     "first_token_s": 3.54,
+     "in_per_m": 1.4,
+     "out_per_m": 4.4,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 2.15
+    },
+    {
      "provider": "Makora",
-     "speed_tok_s": 81.0,
-     "first_token_s": 0.33,
+     "speed_tok_s": 90.0,
+     "first_token_s": 0.89,
      "in_per_m": 1.5,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4493,8 +4384,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 64.0,
-     "first_token_s": 1.33,
+     "speed_tok_s": 114.0,
+     "first_token_s": 0.8,
      "in_per_m": 1.54,
      "out_per_m": 4.84,
      "context": "1.0M",
@@ -4503,8 +4394,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 102.0,
-     "first_token_s": 1.89,
+     "speed_tok_s": 94.0,
+     "first_token_s": 2.97,
      "in_per_m": 1.68,
      "out_per_m": 5.28,
      "context": "1.0M",
@@ -4513,8 +4404,8 @@
     },
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 87.0,
-     "first_token_s": 0.83,
+     "speed_tok_s": 76.0,
+     "first_token_s": 0.73,
      "in_per_m": 1.68,
      "out_per_m": 5.28,
      "context": "1M",
@@ -4523,8 +4414,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 121.0,
-     "first_token_s": 0.48,
+     "speed_tok_s": 132.0,
+     "first_token_s": 0.45,
      "in_per_m": 1.75,
      "out_per_m": 5.5,
      "context": "1.0M",
@@ -4533,8 +4424,8 @@
     },
     {
      "provider": "Baseten (fp8)",
-     "speed_tok_s": 208.0,
-     "first_token_s": 0.55,
+     "speed_tok_s": 151.0,
+     "first_token_s": 0.63,
      "in_per_m": 2.1,
      "out_per_m": 6.6,
      "context": "1.0M",
@@ -4543,8 +4434,8 @@
     },
     {
      "provider": "Baseten (fp8)",
-     "speed_tok_s": 193.0,
-     "first_token_s": 0.65,
+     "speed_tok_s": 150.0,
+     "first_token_s": 0.55,
      "in_per_m": 2.1,
      "out_per_m": 6.6,
      "context": "1.0M",
@@ -4552,33 +4443,23 @@
      "blended_per_m": 3.225
     },
     {
+     "provider": "Parasail",
+     "speed_tok_s": 133.0,
+     "first_token_s": 1.09,
+     "in_per_m": 2.1,
+     "out_per_m": 6.6,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 3.225
+    },
+    {
      "provider": "Fireworks",
-     "speed_tok_s": 161.0,
-     "first_token_s": 0.74,
+     "speed_tok_s": 102.0,
+     "first_token_s": 2.63,
      "in_per_m": 2.1,
      "out_per_m": 6.6,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 3.225
-    },
-    {
-     "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 137.0,
-     "first_token_s": 0.28,
-     "in_per_m": 2.1,
-     "out_per_m": 6.6,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 3.225
-    },
-    {
-     "provider": "Parasail",
-     "speed_tok_s": 110.0,
-     "first_token_s": 0.92,
-     "in_per_m": 2.1,
-     "out_per_m": 6.6,
-     "context": "1.0M",
-     "quant": "fp4",
      "blended_per_m": 3.225
     }
    ]
@@ -4595,7 +4476,7 @@
    "released_at": "2025-12-02",
    "freshness": {
     "score": 3,
-    "age_months": 11.8
+    "age_months": 11.9
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -4630,8 +4511,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 150.0,
-     "first_token_s": 0.32,
+     "speed_tok_s": 175.0,
+     "first_token_s": 0.3,
      "in_per_m": 0.1,
      "out_per_m": 0.1,
      "context": "131k",
@@ -4640,8 +4521,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 149.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 169.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.11,
      "out_per_m": 0.11,
      "context": "131k",
@@ -4662,7 +4543,7 @@
    "released_at": "2025-12-02",
    "freshness": {
     "score": 3,
-    "age_months": 11.8
+    "age_months": 11.9
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -4697,8 +4578,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 91.0,
-     "first_token_s": 0.3,
+     "speed_tok_s": 115.0,
+     "first_token_s": 0.31,
      "in_per_m": 0.15,
      "out_per_m": 0.15,
      "context": "262k",
@@ -4707,8 +4588,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 79.0,
-     "first_token_s": 0.48,
+     "speed_tok_s": 114.0,
+     "first_token_s": 0.34,
      "in_per_m": 0.165,
      "out_per_m": 0.165,
      "context": "262k",
@@ -4729,7 +4610,7 @@
    "released_at": "2025-12-02",
    "freshness": {
     "score": 3,
-    "age_months": 11.8
+    "age_months": 11.9
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -4764,8 +4645,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 118.0,
-     "first_token_s": 0.37,
+     "speed_tok_s": 96.0,
+     "first_token_s": 0.39,
      "in_per_m": 0.2,
      "out_per_m": 0.2,
      "context": "262k",
@@ -4774,8 +4655,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 115.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 111.0,
+     "first_token_s": 0.38,
      "in_per_m": 0.22,
      "out_per_m": 0.22,
      "context": "262k",
@@ -4796,7 +4677,7 @@
    "released_at": "2026-08-11",
    "freshness": {
     "score": 4,
-    "age_months": 3.5
+    "age_months": 3.6
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -4818,10 +4699,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.07,
+    "in_per_m": 0.05,
     "out_per_m": 0.2,
-    "blended_per_m": 0.1025,
-    "perf_per_dollar": 53.6585
+    "blended_per_m": 0.0875,
+    "perf_per_dollar": 62.8571
    },
    "self_host": {
     "vram_q2_gb": 10.9,
@@ -4835,8 +4716,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 89.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 54.0,
+     "first_token_s": 1.43,
      "in_per_m": 0.02,
      "out_per_m": 0.096,
      "context": "262k",
@@ -4845,8 +4726,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 249.0,
-     "first_token_s": 0.51,
+     "speed_tok_s": 197.0,
+     "first_token_s": 0.36,
      "in_per_m": 0.06,
      "out_per_m": 0.16,
      "context": "262k",
@@ -4855,8 +4736,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 195.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 233.0,
+     "first_token_s": 0.58,
      "in_per_m": 0.05,
      "out_per_m": 0.2,
      "context": "262k",
@@ -4865,8 +4746,8 @@
     },
     {
      "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 750.0,
-     "first_token_s": 0.07,
+     "speed_tok_s": 773.0,
+     "first_token_s": 0.13,
      "in_per_m": 0.07,
      "out_per_m": 0.2,
      "context": "1.0M",
@@ -4875,13 +4756,23 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 296.0,
-     "first_token_s": 0.3,
+     "speed_tok_s": 179.0,
+     "first_token_s": 0.28,
      "in_per_m": 0.07,
      "out_per_m": 0.2,
      "context": "262k",
      "quant": "bf16",
      "blended_per_m": 0.1025
+    },
+    {
+     "provider": "Venice",
+     "speed_tok_s": 308.0,
+     "first_token_s": 0.64,
+     "in_per_m": 0.075,
+     "out_per_m": 0.3,
+     "context": "262k",
+     "quant": "fp4",
+     "blended_per_m": 0.13125
     }
    ]
   },
@@ -4897,7 +4788,7 @@
    "released_at": "2026-11-21",
    "freshness": {
     "score": 5,
-    "age_months": 0.1
+    "age_months": 0.3
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -4914,10 +4805,10 @@
     "gpqa_diamond": null
    },
    "pricing": {
-    "in_per_m": 0.075,
-    "out_per_m": 0.3,
-    "blended_per_m": 0.13125,
-    "perf_per_dollar": 153.1429
+    "in_per_m": 0.06,
+    "out_per_m": 0.24,
+    "blended_per_m": 0.105,
+    "perf_per_dollar": 191.4286
    },
    "self_host": {
     "vram_q2_gb": 9.7,
@@ -4930,9 +4821,19 @@
    },
    "providers": [
     {
+     "provider": "Darkbloom",
+     "speed_tok_s": 43.0,
+     "first_token_s": 3.41,
+     "in_per_m": 0.026,
+     "out_per_m": 0.105,
+     "context": "1.0M",
+     "quant": "nvfp4",
+     "blended_per_m": 0.04575
+    },
+    {
      "provider": "Prime Intellect",
-     "speed_tok_s": 247.0,
-     "first_token_s": 0.3,
+     "speed_tok_s": 100.0,
+     "first_token_s": 1.34,
      "in_per_m": 0.037,
      "out_per_m": 0.15,
      "context": "1.0M",
@@ -4940,29 +4841,19 @@
      "blended_per_m": 0.06525
     },
     {
-     "provider": "DeepInfra",
-     "speed_tok_s": 214.0,
-     "first_token_s": 0.2,
-     "in_per_m": 0.075,
-     "out_per_m": 0.3,
+     "provider": "Prime Intellect",
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.59,
+     "in_per_m": 0.06,
+     "out_per_m": 0.24,
      "context": "1.0M",
      "quant": "fp4",
-     "blended_per_m": 0.13125
+     "blended_per_m": 0.105
     },
     {
-     "provider": "Relace",
-     "speed_tok_s": 211.0,
-     "first_token_s": 0.84,
-     "in_per_m": 0.075,
-     "out_per_m": 0.3,
-     "context": "131k",
-     "quant": "fp4",
-     "blended_per_m": 0.13125
-    },
-    {
-     "provider": "Prime Intellect",
-     "speed_tok_s": 102.0,
-     "first_token_s": 0.66,
+     "provider": "DeepInfra",
+     "speed_tok_s": 369.0,
+     "first_token_s": 0.23,
      "in_per_m": 0.075,
      "out_per_m": 0.3,
      "context": "1.0M",
@@ -4971,18 +4862,18 @@
     },
     {
      "provider": "io.net",
-     "speed_tok_s": 70.0,
-     "first_token_s": 1.79,
-     "in_per_m": 0.12,
-     "out_per_m": 0.5,
+     "speed_tok_s": 123.0,
+     "first_token_s": 1.35,
+     "in_per_m": 0.08,
+     "out_per_m": 0.35,
      "context": "262k",
      "quant": "nvfp4",
-     "blended_per_m": 0.215
+     "blended_per_m": 0.1475
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 185.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 236.0,
+     "first_token_s": 0.66,
      "in_per_m": 0.15,
      "out_per_m": 0.6,
      "context": "1.0M",
@@ -5003,7 +4894,7 @@
    "released_at": "2026-04-27",
    "freshness": {
     "score": 3,
-    "age_months": 7.0
+    "age_months": 7.1
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5037,9 +4928,19 @@
    },
    "providers": [
     {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 300.0,
+     "first_token_s": 0.32,
+     "in_per_m": 0.054,
+     "out_per_m": 0.407,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.14225
+    },
+    {
      "provider": "Darkbloom",
-     "speed_tok_s": 62.0,
-     "first_token_s": 0.35,
+     "speed_tok_s": 47.0,
+     "first_token_s": 1.62,
      "in_per_m": 0.05,
      "out_per_m": 0.7,
      "context": "262k",
@@ -5047,19 +4948,29 @@
      "blended_per_m": 0.2125
     },
     {
-     "provider": "DeepInfra",
-     "speed_tok_s": 27.0,
-     "first_token_s": 1.5,
-     "in_per_m": 0.08,
-     "out_per_m": 0.76,
+     "provider": "Prime Intellect",
+     "speed_tok_s": 269.0,
+     "first_token_s": 0.83,
+     "in_per_m": 0.107,
+     "out_per_m": 0.799,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.25
+     "blended_per_m": 0.28
+    },
+    {
+     "provider": "Ambient",
+     "speed_tok_s": 102.0,
+     "first_token_s": 0.74,
+     "in_per_m": 0.1,
+     "out_per_m": 0.88,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.295
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 62.0,
-     "first_token_s": 0.48,
+     "speed_tok_s": 158.0,
+     "first_token_s": 0.37,
      "in_per_m": 0.1,
      "out_per_m": 0.89,
      "context": "262k",
@@ -5068,18 +4979,8 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 31.0,
-     "first_token_s": 0.87,
-     "in_per_m": 0.1,
-     "out_per_m": 0.9,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.3
-    },
-    {
-     "provider": "Ambient",
-     "speed_tok_s": 19.0,
-     "first_token_s": 1.0,
+     "speed_tok_s": 71.0,
+     "first_token_s": 0.45,
      "in_per_m": 0.1,
      "out_per_m": 0.9,
      "context": "262k",
@@ -5088,8 +4989,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 31.0,
-     "first_token_s": 0.83,
+     "speed_tok_s": 161.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.1,
      "out_per_m": 0.95,
      "context": "262k",
@@ -5098,8 +4999,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 21.0,
-     "first_token_s": 1.86,
+     "speed_tok_s": 135.0,
+     "first_token_s": 0.58,
      "in_per_m": 0.1,
      "out_per_m": 1.0,
      "context": "256k",
@@ -5108,8 +5009,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 28.0,
-     "first_token_s": 0.86,
+     "speed_tok_s": 156.0,
+     "first_token_s": 0.63,
      "in_per_m": 0.15,
      "out_per_m": 1.43,
      "context": "262k",
@@ -5118,18 +5019,18 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 142.0,
-     "first_token_s": 0.5,
-     "in_per_m": 0.186,
-     "out_per_m": 1.66,
+     "speed_tok_s": 289.0,
+     "first_token_s": 0.45,
+     "in_per_m": 0.24,
+     "out_per_m": 1.8,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.5545
+     "blended_per_m": 0.63
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 29.0,
-     "first_token_s": 1.02,
+     "speed_tok_s": 35.0,
+     "first_token_s": 0.93,
      "in_per_m": 0.24,
      "out_per_m": 1.8,
      "context": "262k",
@@ -5150,7 +5051,7 @@
    "released_at": "2025-08-05",
    "freshness": {
     "score": 2,
-    "age_months": 15.7
+    "age_months": 15.8
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5168,10 +5069,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.03,
-    "out_per_m": 0.13,
-    "blended_per_m": 0.055,
-    "perf_per_dollar": 180.0
+    "in_per_m": 0.075,
+    "out_per_m": 0.3,
+    "blended_per_m": 0.13125,
+    "perf_per_dollar": 75.4286
    },
    "self_host": {
     "vram_q2_gb": 7.9,
@@ -5185,8 +5086,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 81.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 79.0,
+     "first_token_s": 0.63,
      "in_per_m": 0.017,
      "out_per_m": 0.085,
      "context": "131k",
@@ -5196,7 +5097,7 @@
     {
      "provider": "AkashML",
      "speed_tok_s": 90.0,
-     "first_token_s": 0.53,
+     "first_token_s": 0.75,
      "in_per_m": 0.018,
      "out_per_m": 0.09,
      "context": "131k",
@@ -5205,8 +5106,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 185.0,
-     "first_token_s": 0.17,
+     "speed_tok_s": 145.0,
+     "first_token_s": 0.21,
      "in_per_m": 0.03,
      "out_per_m": 0.13,
      "context": "131k",
@@ -5215,8 +5116,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 68.0,
-     "first_token_s": 0.96,
+     "speed_tok_s": 104.0,
+     "first_token_s": 0.3,
      "in_per_m": 0.03,
      "out_per_m": 0.14,
      "context": "131k",
@@ -5225,8 +5126,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 95.0,
-     "first_token_s": 1.74,
+     "speed_tok_s": 186.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.03,
      "out_per_m": 0.15,
      "context": "131k",
@@ -5235,8 +5136,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 46.0,
-     "first_token_s": 0.93,
+     "speed_tok_s": 68.0,
+     "first_token_s": 0.56,
      "in_per_m": 0.04,
      "out_per_m": 0.18,
      "context": "131k",
@@ -5245,8 +5146,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 269.0,
-     "first_token_s": 0.39,
+     "speed_tok_s": 390.0,
+     "first_token_s": 0.36,
      "in_per_m": 0.07,
      "out_per_m": 0.15,
      "context": "131k",
@@ -5255,8 +5156,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 138.0,
-     "first_token_s": 0.49,
+     "speed_tok_s": 166.0,
+     "first_token_s": 0.43,
      "in_per_m": 0.07,
      "out_per_m": 0.15,
      "context": "131k",
@@ -5265,8 +5166,8 @@
     },
     {
      "provider": "Groq",
-     "speed_tok_s": 357.0,
-     "first_token_s": 0.17,
+     "speed_tok_s": 462.0,
+     "first_token_s": 0.24,
      "in_per_m": 0.075,
      "out_per_m": 0.3,
      "context": "131k",
@@ -5275,13 +5176,13 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 196.0,
-     "first_token_s": 0.34,
-     "in_per_m": 0.181,
-     "out_per_m": 0.272,
+     "speed_tok_s": 236.0,
+     "first_token_s": 0.24,
+     "in_per_m": 0.2,
+     "out_per_m": 0.3,
      "context": "131k",
      "quant": "fp4",
-     "blended_per_m": 0.20375
+     "blended_per_m": 0.225
     }
    ]
   },
@@ -5297,7 +5198,7 @@
    "released_at": "2025-12-14",
    "freshness": {
     "score": 3,
-    "age_months": 11.4
+    "age_months": 11.5
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5332,8 +5233,8 @@
    "providers": [
     {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 84.0,
-     "first_token_s": 0.53,
+     "speed_tok_s": 182.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.06,
      "out_per_m": 0.24,
      "context": "262k",
@@ -5354,7 +5255,7 @@
    "released_at": "2026-10-13",
    "freshness": {
     "score": 5,
-    "age_months": 1.4
+    "age_months": 1.5
    },
    "benchmarks": {
     "aa_intelligence": null,
@@ -5379,7 +5280,7 @@
     {
      "provider": "Liquid",
      "speed_tok_s": 295.0,
-     "first_token_s": 0.29,
+     "first_token_s": 0.3,
      "in_per_m": 0.05,
      "out_per_m": 0.7,
      "context": "128k",
@@ -5400,7 +5301,7 @@
    "released_at": "2026-08-09",
    "freshness": {
     "score": 4,
-    "age_months": 3.5
+    "age_months": 3.7
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5422,10 +5323,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.35,
-    "out_per_m": 1.5,
-    "blended_per_m": 0.6375,
-    "perf_per_dollar": 9.8824
+    "in_per_m": 0.3,
+    "out_per_m": 1.2,
+    "blended_per_m": 0.525,
+    "perf_per_dollar": 12.0
    },
    "self_host": {
     "vram_q2_gb": 10.9,
@@ -5438,9 +5339,9 @@
    },
    "providers": [
     {
-     "provider": "DeepInfra",
-     "speed_tok_s": 141.0,
-     "first_token_s": 0.31,
+     "provider": "ModelRun [by Modular]",
+     "speed_tok_s": 84.0,
+     "first_token_s": 0.96,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "131k",
@@ -5448,9 +5349,9 @@
      "blended_per_m": 0.525
     },
     {
-     "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 88.0,
-     "first_token_s": 1.01,
+     "provider": "DeepInfra",
+     "speed_tok_s": 49.0,
+     "first_token_s": 0.58,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "131k",
@@ -5459,8 +5360,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 94.0,
-     "first_token_s": 0.24,
+     "speed_tok_s": 93.0,
+     "first_token_s": 0.38,
      "in_per_m": 0.35,
      "out_per_m": 1.5,
      "context": "131k",
@@ -5469,8 +5370,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 94.0,
-     "first_token_s": 0.32,
+     "speed_tok_s": 89.0,
+     "first_token_s": 0.3,
      "in_per_m": 0.438,
      "out_per_m": 1.88,
      "context": "131k",
@@ -5491,7 +5392,7 @@
    "released_at": "2025-12-09",
    "freshness": {
     "score": 3,
-    "age_months": 11.5
+    "age_months": 11.7
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5526,8 +5427,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 91.0,
-     "first_token_s": 1.24,
+     "speed_tok_s": 93.0,
+     "first_token_s": 0.57,
      "in_per_m": 0.4,
      "out_per_m": 2.0,
      "context": "262k",
@@ -5548,7 +5449,7 @@
    "released_at": "2026-02-25",
    "freshness": {
     "score": 3,
-    "age_months": 9.0
+    "age_months": 9.1
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5583,8 +5484,8 @@
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 26.0,
-     "first_token_s": 5.89,
+     "speed_tok_s": 22.0,
+     "first_token_s": 12.0,
      "in_per_m": 0.195,
      "out_per_m": 1.56,
      "context": "262k",
@@ -5592,19 +5493,9 @@
      "blended_per_m": 0.53625
     },
     {
-     "provider": "Chutes",
-     "speed_tok_s": 47.0,
-     "first_token_s": 3.51,
-     "in_per_m": 0.2,
-     "out_per_m": 1.75,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.5875
-    },
-    {
      "provider": "SiliconFlow",
-     "speed_tok_s": 24.0,
-     "first_token_s": 1.12,
+     "speed_tok_s": 10.0,
+     "first_token_s": 6.87,
      "in_per_m": 0.25,
      "out_per_m": 2.0,
      "context": "262k",
@@ -5613,8 +5504,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 49.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 46.0,
+     "first_token_s": 1.36,
      "in_per_m": 0.26,
      "out_per_m": 2.6,
      "context": "262k",
@@ -5623,8 +5514,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 44.0,
-     "first_token_s": 0.52,
+     "speed_tok_s": 39.0,
+     "first_token_s": 1.03,
      "in_per_m": 0.39,
      "out_per_m": 3.9,
      "context": "262k",
@@ -5645,7 +5536,7 @@
    "released_at": "2026-10-02",
    "freshness": {
     "score": 5,
-    "age_months": 1.8
+    "age_months": 1.9
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5679,8 +5570,8 @@
    "providers": [
     {
      "provider": "Ant Digital",
-     "speed_tok_s": 76.0,
-     "first_token_s": 1.52,
+     "speed_tok_s": 75.0,
+     "first_token_s": 1.8,
      "in_per_m": 0.075,
      "out_per_m": 0.225,
      "context": "1.0M",
@@ -5701,7 +5592,7 @@
    "released_at": "2026-03-11",
    "freshness": {
     "score": 3,
-    "age_months": 8.5
+    "age_months": 8.6
    },
    "benchmarks": {
     "aa_intelligence": {
@@ -5736,8 +5627,8 @@
    "providers": [
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 147.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 176.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.075,
      "out_per_m": 0.4,
      "context": "262k",
@@ -5746,8 +5637,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 148.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 254.0,
+     "first_token_s": 0.32,
      "in_per_m": 0.113,
      "out_per_m": 0.6,
      "context": "262k",
