@@ -30,6 +30,29 @@ function esc(s) {
 	return div.innerHTML;
 }
 
+/* Description helpers */
+
+function hasDesc(m) {
+	return m.description && m.description.trim().length > 0;
+}
+
+function descTooltip(m) {
+	if (!hasDesc(m)) return "";
+	const d = esc(m.description.trim());
+	return ' data-desc="' + d + '"';
+}
+
+function descBadge(m) {
+	if (!hasDesc(m)) return "";
+	return '<span class="desc-badge" title="' + esc(m.description.trim()) + '">💬</span>';
+}
+
+function descCell(m) {
+	if (!hasDesc(m)) return '<span class="na">--</span>';
+	const d = esc(m.description.trim());
+	return '<span class="cell-desc" title="' + d + '">' + (d.length > 80 ? d.slice(0, 77) + "…" : d) + "</span>";
+}
+
 async function loadDataset() {
 	const resp = await fetch(DATA_URL);
 	if (!resp.ok) throw new Error("data/models.json introuvable (" + resp.status + ")");
@@ -64,13 +87,13 @@ function freshDotsText(m) {
 
 function modelLink(m) {
 	const dots = m.freshness ? freshDots(m) : "";
-	return '<a class="cell-main" href="providers.html#model=' + encodeURIComponent(m.id) + '">' +
-		esc(m.name) + '</a>' + dots;
+	return '<a class="cell-main" href="providers.html#model=' + encodeURIComponent(m.id) + '"' + descTooltip(m) + '>' +
+		esc(m.name) + '</a>' + dots + descBadge(m);
 }
 
 function modelNameWithDots(m) {
 	const dots = m.freshness ? freshDots(m) : "";
-	return esc(m.name) + dots;
+	return esc(m.name) + dots + (hasDesc(m) ? ' <span class="desc-badge" title="' + esc(m.description.trim()) + '">💬</span>' : "");
 }
 
 function barCell(value, max, cssClass) {
@@ -122,11 +145,12 @@ function renderDashboard(dataset) {
 			return v != null ? v.toFixed(1) : "?";
 		};
 		const badges = pick.open_weights ? '<span class="badge open">OPEN</span>' : "";
+		const desc = hasDesc(pick) ? '<div class="k-desc" title="' + esc(pick.description.trim()) + '">' + esc(pick.description.trim()) + '</div>' : "";
 		const altLine = alts.length
 			? '<div class="pick-alt">sinon : ' +
 			  alts
-					.map((m) => '<a href="providers.html#model=' + encodeURIComponent(m.id) + '">' +
-						esc(m.name) + "</a>")
+					.map((m) => '<a href="providers.html#model=' + encodeURIComponent(m.id) + '"' + descTooltip(m) + '>' +
+						esc(m.name) + "</a>" + descBadge(m))
 					.join(" · ") + "</div>"
 			: "";
 		return (
@@ -134,7 +158,7 @@ function renderDashboard(dataset) {
 			'<div class="k-name">' + modelLink(pick) + badges + "</div>" +
 			'<div class="k-value">' + (extra.num ?? shownVal(pick)) +
 			'<span class="accent">' + extra.unit + "</span></div>" +
-			'<div class="k-sub">' + extra.sub + "</div>" + altLine + "</div>"
+			'<div class="k-sub">' + extra.sub + "</div>" + desc + altLine + "</div>"
 		);
 	}
 
@@ -268,7 +292,9 @@ function renderModelsTable(dataset) {
 					"<tr>" +
 					"<td>" + modelLink(m) +
 					(m.open_weights ? '<span class="badge open">OPEN</span>' : "") +
-					'<div class="cell-sub">' + esc(m.id) + "</div></td>" +
+					'<div class="cell-sub">' + esc(m.id) + "</div>" +
+					(hasDesc(m) ? '<div class="cell-desc-full" title="' + esc(m.description.trim()) + '">' + esc(m.description.trim()) + '</div>' : "") +
+					"</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' + esc(m.lab) + "</td>" +
 					'<td class="num dim">' + fmt.context(m.context_tokens) + "</td>" +
 					'<td class="num">' + (p ? fmt.price(p.in_per_m) : '<span class="na">--</span>') + "</td>" +
@@ -451,6 +477,11 @@ function renderProviders(dataset) {
 				" (" + m.freshness.age_months + " mois)</b></div>"
 			);
 		}
+		if (hasDesc(m)) {
+			parts.push(
+				'<div class="stat-row desc-row"><span>Description</span><b>' + esc(m.description.trim()) + "</b></div>"
+			);
+		}
 		parts.push(
 			'<div class="stat-row"><span>Offres publiées</span><b>' + offers.length +
 			(offers.length ? " dont " + labOffers.length + " via l'API du labo" : "") + "</b></div>"
@@ -626,7 +657,9 @@ function renderHosting(dataset) {
 				return (
 					"<tr>" +
 					"<td>" + modelLink(m) +
-					'<div class="cell-sub">' + esc(m.id) + "</div></td>" +
+					'<div class="cell-sub">' + esc(m.id) + "</div>" +
+					(hasDesc(m) ? '<div class="cell-desc-full" title="' + esc(m.description.trim()) + '">' + esc(m.description.trim()) + '</div>' : "") +
+					"</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' + esc(m.lab) + "</td>" +
 					'<td class="num">' + params + "</td>" +
 					vramCells +

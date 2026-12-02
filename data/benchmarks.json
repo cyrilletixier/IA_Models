@@ -14,6 +14,7 @@
    "openrouter_id": "anthropic/claude-fable-5.2",
    "name": "Claude Fable 5.2",
    "lab": "Anthropic",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 64.8,
@@ -37,6 +38,7 @@
    "openrouter_id": "openai/gpt-6.2-astra",
    "name": "GPT-6.2 Astra",
    "lab": "OpenAI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 62.2,
@@ -60,6 +62,7 @@
    "openrouter_id": "google/gemini-4-neon",
    "name": "Gemini 4 Neon",
    "lab": "Google",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 61.5,
@@ -83,6 +86,7 @@
    "openrouter_id": "google/gemini-4-carbon",
    "name": "Gemini 4 Carbon",
    "lab": "Google",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 60.1,
@@ -106,6 +110,7 @@
    "openrouter_id": "anthropic/claude-opus-5.5",
    "name": "Claude Opus 5.5",
    "lab": "Anthropic",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 59.1,
@@ -129,6 +134,7 @@
    "openrouter_id": "openai/gpt-6.2-sol",
    "name": "GPT-6.2 Sol",
    "lab": "OpenAI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 57.3,
@@ -148,6 +154,7 @@
    "openrouter_id": "openai/gpt-6-astra",
    "name": "GPT-6 Astra",
    "lab": "OpenAI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 56.9,
@@ -171,6 +178,7 @@
    "openrouter_id": "anthropic/claude-sonnet-5.5",
    "name": "Claude Sonnet 5.5",
    "lab": "Anthropic",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 56.0,
@@ -194,6 +202,7 @@
    "openrouter_id": "openai/gpt-6.1-terra",
    "name": "GPT-6.1 Terra",
    "lab": "OpenAI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 51.4,
@@ -217,6 +226,7 @@
    "openrouter_id": "openai/gpt-6.1-sol",
    "name": "GPT-6.1 Sol",
    "lab": "OpenAI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.7,
@@ -240,6 +250,7 @@
    "openrouter_id": "google/gemini-4-hydrogen",
    "name": "Gemini 4 Hydrogen",
    "lab": "Google",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.1,
@@ -263,6 +274,7 @@
    "openrouter_id": "google/gemini-4-argon",
    "name": "Gemini 4 Argon",
    "lab": "Google",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 52.6,
@@ -286,6 +298,7 @@
    "openrouter_id": "moonshotai/kimi-k3.1-pro",
    "name": "Kimi K3.1 Pro",
    "lab": "Moonshot AI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 55.1,
@@ -312,6 +325,7 @@
    "openrouter_id": "qwen/qwen4-max",
    "name": "Qwen4 Max",
    "lab": "Alibaba",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 42.8,
@@ -335,6 +349,7 @@
    "openrouter_id": "x-ai/grok-4.7",
    "name": "Grok 4.7",
    "lab": "SpaceXAI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 46.5,
@@ -358,6 +373,7 @@
    "openrouter_id": "anthropic/claude-haiku-5.5",
    "name": "Claude Haiku 5.5",
    "lab": "Anthropic",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 43.4,
@@ -381,6 +397,7 @@
    "openrouter_id": "openai/gpt-6-luna",
    "name": "GPT-6 Luna",
    "lab": "OpenAI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 38.1,
@@ -404,6 +421,7 @@
    "openrouter_id": "mistralai/mistral-large-4-0",
    "name": "Mistral Large 4",
    "lab": "Mistral AI",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 38.4,
@@ -430,6 +448,7 @@
    "openrouter_id": "deepseek/deepseek-v4.1-flash",
    "name": "DeepSeek V4.1 Flash",
    "lab": "DeepSeek",
+   "description": "",
    "benchmarks": {
     "aa_intelligence": {
      "value": 39.5,
@@ -452,6 +471,7 @@
    "openrouter_id": "qwen/qwen3.5-9b",
    "name": "Qwen3.5 9B",
    "lab": "Alibaba",
+   "description": "",
    "open_weights": true,
    "params_total_b": 9,
    "params_active_b": null,
@@ -474,6 +494,7 @@
    "openrouter_id": "qwen/qwen3.8-27b",
    "name": "Qwen3.8 27B",
    "lab": "Alibaba",
+   "description": "",
    "open_weights": true,
    "params_total_b": 27,
    "params_active_b": null,
@@ -496,6 +517,7 @@
    "openrouter_id": "qwen/qwen3.5-35b-a3b",
    "name": "Qwen3.5 35B A3B",
    "lab": "Alibaba",
+   "description": "",
    "open_weights": true,
    "params_total_b": 35,
    "params_active_b": 3,
@@ -518,6 +540,7 @@
    "openrouter_id": "qwen/qwen3.5-122b-a10b",
    "name": "Qwen3.5 122B A10B",
    "lab": "Alibaba",
+   "description": "",
    "open_weights": true,
    "params_total_b": 122,
    "params_active_b": 10,
@@ -536,6 +559,7 @@
    "openrouter_id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B",
    "lab": "Google",
+   "description": "",
    "open_weights": true,
    "params_total_b": 30.7,
    "params_active_b": null,
@@ -562,6 +586,7 @@
    "openrouter_id": "google/gemma-4-26b-a4b-it",
    "name": "Gemma 4 26B A4B",
    "lab": "Google",
+   "description": "",
    "open_weights": true,
    "params_total_b": 25.2,
    "params_active_b": 3.8,
@@ -588,6 +613,7 @@
    "openrouter_id": "ibm-granite/granite-4.2-8b",
    "name": "Granite 4.2 8B",
    "lab": "IBM",
+   "description": "",
    "open_weights": true,
    "params_total_b": 8,
    "params_active_b": null,
@@ -606,6 +632,7 @@
    "openrouter_id": "inclusionai/ling-3.0-tiny",
    "name": "Ling 3.0 Tiny",
    "lab": "inclusionAI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 7.9,
    "params_active_b": 1.3,
@@ -624,6 +651,7 @@
    "openrouter_id": "inclusionai/ling-3.0-flash",
    "name": "Ling 3.0 Flash",
    "lab": "inclusionAI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 124,
    "params_active_b": 5.1,
@@ -642,6 +670,7 @@
    "openrouter_id": "cohere/command-a",
    "name": "Command A",
    "lab": "Cohere",
+   "description": "",
    "open_weights": true,
    "params_total_b": 111,
    "params_active_b": null,
@@ -660,6 +689,7 @@
    "openrouter_id": "xiaomi/mimo-v2.6-flash",
    "name": "MiMo V2.6 Flash",
    "lab": "Xiaomi",
+   "description": "",
    "open_weights": true,
    "params_total_b": 309,
    "params_active_b": 15,
@@ -682,6 +712,7 @@
    "openrouter_id": "stepfun/step-5-preview",
    "name": "Step 5 Preview",
    "lab": "StepFun",
+   "description": "",
    "open_weights": true,
    "params_total_b": 600,
    "params_active_b": 27,
@@ -700,6 +731,7 @@
    "openrouter_id": "z-ai/glm-5.3",
    "name": "GLM 5.3",
    "lab": "Z.ai",
+   "description": "",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,
@@ -726,6 +758,7 @@
    "openrouter_id": "mistralai/ministral-3b-2512",
    "name": "Ministral 3 3B",
    "lab": "Mistral AI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 3,
    "params_active_b": null,
@@ -750,6 +783,7 @@
    "openrouter_id": "mistralai/ministral-8b-2512",
    "name": "Ministral 3 8B",
    "lab": "Mistral AI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 8,
    "params_active_b": null,
@@ -774,6 +808,7 @@
    "openrouter_id": "mistralai/ministral-14b-2512",
    "name": "Ministral 3 14B",
    "lab": "Mistral AI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 14,
    "params_active_b": null,
@@ -798,6 +833,7 @@
    "openrouter_id": "nvidia/nemotron-3.5-lightning",
    "name": "Nemotron 3.5 Lightning",
    "lab": "NVIDIA",
+   "description": "",
    "open_weights": true,
    "params_total_b": 30,
    "params_active_b": 3,
@@ -826,6 +862,7 @@
    "openrouter_id": "thinkingmachines/inkling-2-mini",
    "name": "Inkling 2 Mini",
    "lab": "Thinking Machines",
+   "description": "",
    "open_weights": true,
    "params_total_b": 26.4,
    "params_active_b": 3.4,
@@ -849,6 +886,7 @@
    "openrouter_id": "qwen/qwen3.6-35b-a3b",
    "name": "Qwen3.6 35B A3B",
    "lab": "Alibaba",
+   "description": "",
    "open_weights": true,
    "params_total_b": 35,
    "params_active_b": 3,
@@ -873,6 +911,7 @@
    "openrouter_id": "openai/gpt-oss-20b",
    "name": "GPT-OSS 20B",
    "lab": "OpenAI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 21,
    "params_active_b": 3.6,
@@ -897,6 +936,7 @@
    "openrouter_id": "nvidia/nemotron-3-nano-30b-a3b",
    "name": "Nemotron 3 Nano 30B A3B",
    "lab": "NVIDIA",
+   "description": "",
    "open_weights": true,
    "params_total_b": 30,
    "params_active_b": 3,
@@ -921,6 +961,7 @@
    "openrouter_id": "liquid/lfm-2.5-24b-a2b",
    "name": "LFM 2.5 24B A2B",
    "lab": "Liquid AI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 24,
    "params_active_b": 2.45,
@@ -935,6 +976,7 @@
    "openrouter_id": "meta/muse-glimmer-30b",
    "name": "Muse Glimmer 30B",
    "lab": "Meta",
+   "description": "",
    "open_weights": true,
    "params_total_b": 30,
    "params_active_b": null,
@@ -963,6 +1005,7 @@
    "openrouter_id": "mistralai/devstral-2512",
    "name": "Devstral 2",
    "lab": "Mistral AI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 123,
    "params_active_b": null,
@@ -987,6 +1030,7 @@
    "openrouter_id": "qwen/qwen3.5-27b",
    "name": "Qwen3.5 27B",
    "lab": "Alibaba",
+   "description": "",
    "open_weights": true,
    "params_total_b": 27,
    "params_active_b": null,
@@ -1011,6 +1055,7 @@
    "openrouter_id": "inclusionai/ling-3.1-flash",
    "name": "Ling 3.1 Flash",
    "lab": "inclusionAI",
+   "description": "",
    "open_weights": true,
    "params_total_b": 560,
    "params_active_b": 25,
@@ -1034,6 +1079,7 @@
    "openrouter_id": "nvidia/nemotron-3-super-120b-a12b",
    "name": "Nemotron 3 Super 120B A12B",
    "lab": "NVIDIA",
+   "description": "",
    "open_weights": true,
    "params_total_b": 120,
    "params_active_b": 12,
