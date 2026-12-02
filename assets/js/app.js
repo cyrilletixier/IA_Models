@@ -45,10 +45,12 @@ function bmValue(m, key) {
 
 function freshDots(m) {
 	if (!m.freshness) return '<span class="na">--</span>';
-	let out = '<span class="dots" title="sorti le ' + (m.released_at || "?") + ", " +
-		m.freshness.age_months + ' mois">';
+	const s = Math.min(5, Math.max(0, Math.round(m.freshness.score)));
+	const released = m.released_at || "?";
+	const age = m.freshness.age_months;
+	let out = '<span class="dots" role="img" aria-label="fraîcheur ' + s + ' sur 5, sorti le ' + released + ', ' + age + ' mois" title="sorti le ' + released + ', ' + age + ' mois">';
 	for (let i = 1; i <= 5; i++) {
-		out += '<span class="dot-f' + (i <= m.freshness.score ? " on" : "") + '">●</span>';
+		out += '<span class="dot-f' + (i <= s ? " on" : "") + '">●</span>';
 	}
 	return out + "</span>";
 }
@@ -56,14 +58,19 @@ function freshDots(m) {
 /* Retourne les dots sous forme texte pour les <select> (ex: "●●○○○") */
 function freshDotsText(m) {
 	if (!m.freshness) return "";
-	const score = m.freshness.score;
-	return "●".repeat(score) + "○".repeat(5 - score) + " ";
+	const s = Math.min(5, Math.max(0, Math.round(m.freshness.score)));
+	return "●".repeat(s) + "○".repeat(5 - s) + " ";
 }
 
 function modelLink(m) {
 	const dots = m.freshness ? freshDots(m) : "";
 	return '<a class="cell-main" href="providers.html#model=' + encodeURIComponent(m.id) + '">' +
 		esc(m.name) + '</a>' + dots;
+}
+
+function modelNameWithDots(m) {
+	const dots = m.freshness ? freshDots(m) : "";
+	return esc(m.name) + dots;
 }
 
 function barCell(value, max, cssClass) {
@@ -159,7 +166,7 @@ function renderDashboard(dataset) {
 
 	/* top perf/$ */
 	const valueRank = valueTop.slice(0, 8);
-	const tbody = document.querySelector("#top-value tbody");
+	const tbody = document.queryquerSelector("#top-value tbody");
 	if (tbody) {
 		tbody.innerHTML = valueRank
 			.map(
@@ -360,7 +367,7 @@ function renderCosts(dataset) {
 				return (
 					"<tr><td class=\"faint\">" + (i + 1) + "</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' +
-					modelLink(m) +
+					modelLink(m) + "</td>" +
 					'<td class="num dim">' + fmt.context(m.context_tokens) + "</td>" +
 					'<td class="num"><div class="bar-cell">' +
 					'<div class="bar analyse"><span style="width:' + pct + '%"></span></div>' +
@@ -436,7 +443,7 @@ function renderProviders(dataset) {
 			? offers.reduce((a, b) => ((b.blended_per_m ?? Infinity) < (a.blended_per_m ?? Infinity) ? b : a))
 			: null;
 		const parts = [];
-		parts.push('<div class="stat-row"><span>Modèle</span><b>' + modelLink(m) + "</b></div>");
+		parts.push('<div class="stat-row"><span>Modèle</span><b>' + modelNameWithDots(m) + "</b></div>");
 		parts.push('<div class="stat-row"><span>Labo</span><b>' + esc(m.lab) + "</b></div>");
 		if (m.released_at) {
 			parts.push(
