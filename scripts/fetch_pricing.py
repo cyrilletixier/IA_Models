@@ -6,7 +6,8 @@ garde les champs utiles et ecrit data/raw/openrouter_models.json.
 
 Sortie par modele :
   id, name, context_length, pricing (prompt/completion en $/token),
-  open_weights (hauteur: hugging_face_id non null), supported_parameters.
+  open_weights (hauteur: hugging_face_id non null), supported_parameters,
+  description (texte court du modele).
 
 Usage :
     python3 scripts/fetch_pricing.py [--out data/raw/openrouter_models.json]
@@ -52,6 +53,7 @@ def slim(entry: dict) -> dict:
         },
         "open_weights": bool(entry.get("hugging_face_id")),
         "supported_parameters": sorted(entry.get("supported_parameters") or []),
+        "description": entry.get("description", ""),
     }
 
 
