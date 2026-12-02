@@ -45,17 +45,32 @@ function bmValue(m, key) {
 
 function freshDots(m) {
 	if (!m.freshness) return '<span class="na">--</span>';
-	let out = '<span class="dots" title="sorti le ' + (m.released_at || "?") + ", " +
-		m.freshness.age_months + ' mois">';
+	const s = Math.min(5, Math.max(0, Math.round(m.freshness.score)));
+	const released = m.released_at || "?";
+	const age = m.freshness.age_months;
+	let out = '<span class="dots" role="img" aria-label="fraîcheur ' + s + ' sur 5, sorti le ' + released + ', ' + age + ' mois" title="sorti le ' + released + ', ' + age + ' mois">';
 	for (let i = 1; i <= 5; i++) {
-		out += '<span class="dot-f' + (i <= m.freshness.score ? " on" : "") + '">●</span>';
+		out += '<span class="dot-f' + (i <= s ? " on" : "") + '">●</span>';
 	}
 	return out + "</span>";
 }
 
+/* Retourne les dots sous forme texte pour les <select> (ex: "●●○○○") */
+function freshDotsText(m) {
+	if (!m.freshness) return "";
+	const s = Math.min(5, Math.max(0, Math.round(m.freshness.score)));
+	return "●".repeat(s) + "○".repeat(5 - s) + " ";
+}
+
 function modelLink(m) {
+	const dots = m.freshness ? freshDots(m) : "";
 	return '<a class="cell-main" href="providers.html#model=' + encodeURIComponent(m.id) + '">' +
-		esc(m.name) + "</a>";
+		esc(m.name) + '</a>' + dots;
+}
+
+function modelNameWithDots(m) {
+	const dots = m.freshness ? freshDots(m) : "";
+	return esc(m.name) + dots;
 }
 
 function barCell(value, max, cssClass) {
@@ -106,9 +121,7 @@ function renderDashboard(dataset) {
 			const v = key === "__extra" ? null : bmValue(m, key);
 			return v != null ? v.toFixed(1) : "?";
 		};
-		const badges =
-			(pick.open_weights ? '<span class="badge open">OPEN</span>' : "") +
-			(pick.freshness ? ' <span class="dots">' + freshDots(pick).replace(/^<span[^>]*>|<\/span>$/g, "") + "</span>" : "");
+		const badges = pick.open_weights ? '<span class="badge open">OPEN</span>' : "";
 		const altLine = alts.length
 			? '<div class="pick-alt">sinon : ' +
 			  alts
@@ -182,7 +195,6 @@ const COLUMNS = [
 	{ key: "gpqa_diamond", label: "Analyse (GPQA)", sortable: true, num: true },
 	{ key: "aa_intelligence", label: "Global (AA)", sortable: true, num: true },
 	{ key: "perf_per_dollar", label: "Perf / $", sortable: true, num: true },
-	{ key: "freshness", label: "Fraîcheur", sortable: true },
 ];
 
 function sortValue(m, key) {
@@ -197,7 +209,6 @@ function sortValue(m, key) {
 		case "gpqa_diamond": return bmValue(m, "gpqa_diamond") ?? -1;
 		case "aa_intelligence": return bmValue(m, "aa_intelligence") ?? -1;
 		case "perf_per_dollar": return m.pricing && m.pricing.perf_per_dollar ? m.pricing.perf_per_dollar : -1;
-		case "freshness": return m.freshness ? m.freshness.score : -1;
 		default: return 0;
 	}
 }
@@ -276,8 +287,7 @@ function renderModelsTable(dataset) {
 					(p && p.perf_per_dollar
 						? '<span class="pos">' + p.perf_per_dollar.toFixed(2) + "</span>"
 						: '<span class="na">--</span>') +
-					"</td>" +
-					'<td class="num">' + freshDots(m) + "</td></tr>"
+					"</td></tr>"
 				);
 			})
 			.join("");
@@ -357,7 +367,7 @@ function renderCosts(dataset) {
 				return (
 					"<tr><td class=\"faint\">" + (i + 1) + "</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' +
-					'<span class="cell-main">' + esc(m.name) + "</span></td>" +
+					modelLink(m) + "</td>" +
 					'<td class="num dim">' + fmt.context(m.context_tokens) + "</td>" +
 					'<td class="num"><div class="bar-cell">' +
 					'<div class="bar analyse"><span style="width:' + pct + '%"></span></div>' +
@@ -402,7 +412,7 @@ function renderProviders(dataset) {
 	);
 
 	select.innerHTML = models
-		.map((m) => '<option value="' + esc(m.id) + '">' + esc(m.name) + " — " + esc(m.lab) + "</option>")
+		.map((m) => '<option value="' + esc(m.id) + '">' + freshDotsText(m) + esc(m.name) + " — " + esc(m.lab) + "</option>")
 		.join("");
 
 	function hashTarget() {
@@ -433,12 +443,12 @@ function renderProviders(dataset) {
 			? offers.reduce((a, b) => ((b.blended_per_m ?? Infinity) < (a.blended_per_m ?? Infinity) ? b : a))
 			: null;
 		const parts = [];
-		parts.push('<div class="stat-row"><span>Modèle</span><b>' + esc(m.name) + "</b></div>");
+		parts.push('<div class="stat-row"><span>Modèle</span><b>' + modelNameWithDots(m) + "</b></div>");
 		parts.push('<div class="stat-row"><span>Labo</span><b>' + esc(m.lab) + "</b></div>");
 		if (m.released_at) {
 			parts.push(
 				'<div class="stat-row"><span>Sorti le</span><b>' + esc(m.released_at) +
-				" (" + m.freshness.age_months + " mois)</b> " + freshDots(m) + "</div>"
+				" (" + m.freshness.age_months + " mois)</b></div>"
 			);
 		}
 		parts.push(
@@ -694,7 +704,7 @@ function renderHardware(dataset) {
 	modelSelect.innerHTML = models
 		.slice()
 		.sort((a, b) => (bmValue(b, "aa_intelligence") ?? -1) - (bmValue(a, "aa_intelligence") ?? -1))
-		.map((m) => '<option value="' + esc(m.id) + '">' + esc(m.name) + "</option>")
+		.map((m) => '<option value="' + esc(m.id) + '">' + freshDotsText(m) + esc(m.name) + "</option>")
 		.join("");
 
 	quantSelect.innerHTML = QUANTA
