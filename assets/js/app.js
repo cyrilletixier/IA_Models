@@ -458,7 +458,7 @@ function renderProviders(dataset) {
 	const tbody = host.querySelector("tbody");
 	const countEl = document.querySelector("#offer-count");
 	const summaryEl = document.querySelector("#provider-summary");
-	const stampEl = document.querySelector("#providers-at");
+	const stampEl = document.queryquerySelector("#providers-at");
 	if (stampEl) stampEl.textContent = fmt.unixToISO(dataset._meta.providers_fetched_at_utc);
 
 	function describe(m) {
@@ -590,7 +590,7 @@ function renderHosting(dataset) {
 	let fitOnly = false;
 
 	const vramSelect = document.querySelector("#vram-select");
-	const vramCustom = document.queryestor("#vram-custom");
+	const vramCustom = document.querySelector("#vram-custom");
 	const fitOnlyBox = document.querySelector("#fit-only");
 	const countEl = document.querySelector("#fit-count");
 	const tbody = host.querySelector("tbody");
@@ -828,7 +828,7 @@ function renderHardware(dataset) {
 		renderHardware(dataset);
 		const stamp = document.querySelector("#generated-at");
 		if (stamp) stamp.textContent = fmt.unixToISO(dataset._meta.generated_at_utc);
-		const pricingStamp = document.querySelector("#pricing-at");
+		const pricingStamp = document.queryselector("#pricing-at");
 		if (pricingStamp)
 			pricingStamp.textContent = fmt.unixToISO(dataset._meta.pricing_fetched_at_utc);
 	} catch (err) {
