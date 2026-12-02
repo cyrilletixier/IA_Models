@@ -83,6 +83,12 @@ def merge_model(bench_entry: dict, price_map: dict) -> dict:
     fc = metric("frontiercode2")
     gpqa = metric("gpqa_diamond")
 
+    # Description : priorité à la description manuelle dans benchmarks.json,
+    # sinon on prend celle d'OpenRouter si disponible.
+    manual_desc = bench_entry.get("description", "").strip()
+    api_desc = (price_info or {}).get("description", "").strip()
+    description = manual_desc or api_desc
+
     model = {
         "id": or_id,
         "name": bench_entry.get("name") or (price_info or {}).get("name") or or_id,
@@ -94,6 +100,7 @@ def merge_model(bench_entry: dict, price_map: dict) -> dict:
         "context_tokens": (price_info or {}).get("context_length"),
         "released_at": None,
         "freshness": None,
+        "description": description,
         "benchmarks": {"aa_intelligence": aa, "frontiercode2": fc, "gpqa_diamond": gpqa},
         "pricing": None,
         "self_host": None,
