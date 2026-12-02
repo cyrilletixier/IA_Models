@@ -166,7 +166,7 @@ function renderDashboard(dataset) {
 
 	/* top perf/$ */
 	const valueRank = valueTop.slice(0, 8);
-	const tbody = document.queryquerSelector("#top-value tbody");
+	const tbody = document.querySelector("#top-value tbody");
 	if (tbody) {
 		tbody.innerHTML = valueRank
 			.map(
