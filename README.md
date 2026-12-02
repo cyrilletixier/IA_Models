@@ -70,9 +70,11 @@ snapshot publié) et un score de fraîcheur recalculé à chaque build :
 | 2 | moins de 2 ans |
 | 1 | plus de 2 ans |
 
-Affiché en points (1 à 5) sur la page modèles et en date + points dans la synthèse
-fournisseurs. Cliquer un nom de modèle (dashboard, modèles, auto-hébergement) ouvre
-la page fournisseurs filtrée sur ce modèle (`providers.html#model=<id>`).
+**Affichage :**
+- **Points colorés (●●○○○)** à côté du nom du modèle sur **toutes les pages** (dashboard, modèles, coûts, fournisseurs, auto-hébergement, hardware).
+- **Version texte (●●○○○)** dans les listes déroulantes (pages fournisseurs et hardware) pour lisibilité.
+- **Accessibilité** : `aria-label="fraîcheur X sur 5, sorti le …"` sur le conteneur des points.
+- **Navigation** : cliquer un nom de modèle (dashboard, modèles, coûts, auto-hébergement) ouvre la page fournisseurs filtrée sur ce modèle (`providers.html#model=<id>`). Sur la page fournisseurs, le nom n'est pas un lien (déjà sur la page).
 
 ## Auto-hébergement
 
