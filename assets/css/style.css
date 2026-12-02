@@ -63,7 +63,7 @@ a:hover { text-decoration: underline; }
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	font-weight: 700;
+	font-weight: 700
 	letter-spacing: 1px;
 	color: var(--text);
 }
