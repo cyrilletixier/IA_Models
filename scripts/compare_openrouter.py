@@ -141,9 +141,9 @@ def main():
         if len(other_models) > 30:
             print(f"  ... and {len(other_models) - 30} more models")
     
-    # Our models on OpenRouter with pricing
+    # Our models on OpenRouter with pricing AND descriptions
     print(f"\n{'='*60}")
-    print(f"OUR 46 MODELS ON OPENROUTER WITH PRICING ({len(in_both)})")
+    print(f"OUR 46 MODELS ON OPENROUTER WITH PRICING & DESCRIPTIONS ({len(in_both)})")
     print(f"{'='*60}")
     for mid in sorted(in_both):
         m = or_models[mid]
@@ -152,7 +152,23 @@ def main():
         completion = m.get("pricing", {}).get("completion", 0)
         ctx = m.get("context_length", 0)
         ow = " [open]" if m.get("open_weights") else ""
-        print(f"  {mid} ({name}){ow}: ctx={ctx:,}, prompt=${prompt:.6f}, completion=${completion:.6f}")
+        desc = m.get("description", "")
+        desc_str = f" - {desc[:120]}..." if desc and len(desc) > 120 else f" - {desc}" if desc else ""
+        print(f"  {mid} ({name}){ow}: ctx={ctx:,}, prompt=${prompt:.6f}, completion=${completion:.6f}{desc_str}")
+    
+    # Full descriptions for our 46 models
+    print(f"\n{'='*60}")
+    print(f"FULL DESCRIPTIONS FOR OUR 46 MODELS")
+    print(f"{'='*60}")
+    for mid in sorted(in_both):
+        m = or_models[mid]
+        name = next(m2["name"] for m2 in our_models if m2["openrouter_id"] == mid)
+        desc = m.get("description", "")
+        if desc:
+            print(f"\n{mid} ({name}):")
+            print(f"  {desc}")
+        else:
+            print(f"\n{mid} ({name}): [no description available]")
 
 
 if __name__ == "__main__":
