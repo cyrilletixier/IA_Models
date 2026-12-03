@@ -123,10 +123,20 @@ data/benchmarks.json (curation, sourcée, datée) ──────┤
                                     Site statique (fetch client-side)
 ```
 
+Descriptions des modèles (champ `description` dans `benchmarks.json`) :
+
+```bash
+python3 scripts/generate_descriptions.py          # dry-run (défaut)
+python3 scripts/generate_descriptions.py --write  # écrit dans benchmarks.json
+python3 scripts/generate_descriptions.py --write --force  # écrase descriptions existantes
+```
+
 Tout Python stdlib, aucune dépendance :
 
 ```bash
 python3 scripts/fetch_pricing.py   # snapshot OpenRouter -> data/raw/
+python3 scripts/fetch_providers.py # fetch fournisseurs -> data/providers.json
+python3 scripts/generate_descriptions.py --write  # génère descriptions -> data/benchmarks.json
 python3 scripts/build_dataset.py  # fusion + calcul des indices -> data/models.json
 ```
 
@@ -140,6 +150,8 @@ python3 scripts/build_dataset.py  # fusion + calcul des indices -> data/models.j
   `benchmarks.json`, champ `benchleader_slug`) et collecte, pour chaque modèle, chaque offre
   qui le route via OpenRouter : fournisseur, prix propres in/out, vitesse, latence premier
   token, quantisation. Une page échouée garde les données du fetch précédent.
+- `scripts/generate_descriptions.py` : génère les descriptions en français à partir des
+  benchmarks, métadonnées (prix, contexte, fraîcheur) et tailles de modèles.
 - `scripts/build_dataset.py` : fusionne le tout et calcule prix mélangé, perf/$ et
   VRAM d'auto-hébergement à partir de `params_total_b`.
 - `data/raw/` est ignoré par git : le snapshot est régénérable à tout moment via le script
