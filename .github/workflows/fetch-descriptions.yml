@@ -1,0 +1,27 @@
+name: fetch-descriptions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Fetch OpenRouter descriptions
+        run: python3 scripts/fetch_descriptions.py
+
+      - name: Upload descriptions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openrouter-descriptions
+          path: data/raw/descriptions.json
+          retention-days: 7
