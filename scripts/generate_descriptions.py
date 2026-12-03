@@ -182,7 +182,8 @@ def format_benchmarks(aa: float | None, fc2: float | None, gpqa: float | None) -
     parts = []
     if aa is not None:
         parts.append(f"AA Intelligence {aa:.1f}")
-    if fc2 is not None:  # on affiche même 0.0 si présent (donnée explicite)
+    # I2: skip 0.0 values (use truthiness, not None check)
+    if fc2:
         parts.append(f"FrontierCode2 {fc2:.1f}")
     if gpqa is not None:
         parts.append(f"GPQA Diamond {gpqa:.1f}")
