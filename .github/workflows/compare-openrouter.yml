@@ -1,0 +1,33 @@
+name: compare-openrouter
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - compare-openrouter-models
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run fetch_pricing.py
+        run: python3 scripts/fetch_pricing.py
+
+      - name: Run compare_openrouter.py
+        run: python3 scripts/compare_openrouter.py
+
+      - name: Upload comparison output
+        uses: actions/upload-artifact@v4
+        with:
+          name: openrouter-comparison
+          path: |
+            data/raw/openrouter_models.json
