@@ -109,25 +109,34 @@ acheter un meuble sans les dimensions.
 
 ```
 OpenRouter API ──▶ scripts/fetch_pricing.py ──▶ data/raw/openrouter_models.json (ignoré)
-                                                      │
+                    │
+                    ├─▶ scripts/fetch_descriptions.py ──▶ data/raw/descriptions.json (ignoré)
+                    │
 BenchLeader ──────▶ scripts/fetch_providers.py ──▶ data/providers.json
 (pages modèles,   (prix/vitesse par fournisseur,  (committé)
  prix par offre)    tolère les pages absentes)
                                                       │
 data/benchmarks.json (curation, sourcée, datée) ──────┤
-                                                      ▼
-                                        scripts/build_dataset.py
-                                                      ▼
-                                              data/models.json
-                                                      ▼
-                                    Site statique (fetch client-side)
+                   ▲                                 ▼
+                   │                    scripts/build_dataset.py
+                   │                                 ▼
+        scripts/generate_descriptions.py ◀────── data/models.json
+           (descriptions FR)                          ▼
+                                              Site statique (fetch client-side)
 ```
 
 Tout Python stdlib, aucune dépendance :
 
 ```bash
-python3 scripts/fetch_pricing.py   # snapshot OpenRouter -> data/raw/
-python3 scripts/build_dataset.py  # fusion + calcul des indices -> data/models.json
+# 1. Snapshot prix et descriptions OpenRouter
+python3 scripts/fetch_pricing.py
+python3 scripts/fetch_descriptions.py
+
+# 2. (Optionnel) Générer descriptions FR depuis benchmarks + metadata
+python3 scripts/generate_descriptions.py --write
+
+# 3. Rebuild dataset final
+python3 scripts/build_dataset.py
 ```
 
 - `data/benchmarks.json` : benchmarks curatés à la main, chaque métrique avec son réglage
@@ -136,19 +145,26 @@ python3 scripts/build_dataset.py  # fusion + calcul des indices -> data/models.j
   meilleur score publié du modèle, tous réglages de raisonnement confondus.
 - `scripts/fetch_pricing.py` : récupère les prix et contextes en direct sur l'API publique
   OpenRouter (aucune clé requise).
+- `scripts/fetch_descriptions.py` : récupère les descriptions courtes des modèles depuis
+  l'API OpenRouter et les mappe par `openrouter_id` dans `data/raw/descriptions.json`.
 - `scripts/fetch_providers.py` : parse les pages modèles BenchLeader (slug par entrée dans
   `benchmarks.json`, champ `benchleader_slug`) et collecte, pour chaque modèle, chaque offre
   qui le route via OpenRouter : fournisseur, prix propres in/out, vitesse, latence premier
   token, quantisation. Une page échouée garde les données du fetch précédent.
+- `scripts/generate_descriptions.py` : génère des descriptions en français pour tous les
+  modèles à partir des benchmarks, métadonnées (contexte, prix, fraîcheur) et tailles.
+  Utilise `--write` pour appliquer, `--force` pour forcer l'écrasement.
 - `scripts/build_dataset.py` : fusionne le tout et calcule prix mélangé, perf/$ et
   VRAM d'auto-hébergement à partir de `params_total_b`.
-- `data/raw/` est ignoré par git : le snapshot est régénérable à tout moment via le script
-  et la CI le refait à chaque run.
+- `data/raw/` est ignoré par git : les snapshots sont régénérables à tout moment via les scripts
+  et la CI les refait à chaque run.
 
 ## Automatisation
 
 - `.github/workflows/update-data.yml` : cron hebdomadaire, re-fetch des prix OpenRouter,
   re-build du dataset et commit si le diff est non vide.
+- `.github/workflows/fetch-descriptions.yml` : workflow manuel pour récupérer les
+  descriptions OpenRouter (artefact `openrouter-descriptions` dispo 7 jours).
 - `.github/workflows/deploy-pages.yml` : à chaque push sur `main`, déploie le site sur
   GitHub Pages (artifact du dépôt entier, `.nojekyll`).
 
@@ -162,6 +178,8 @@ chaque push sur main déploie automatiquement, sans intervention.
    `params_active_b` pour un MoE) si la taille est publiée.
 2. Les prix et contexte arrivent tout seuls au prochain run du pipeline ; badge OPEN,
    tailles et VRAM suivent les champs de l'entrée.
+3. (Optionnel) Lancer `generate_descriptions.py --write` pour peupler le champ
+   `description` dans `benchmarks.json`, puis `build_dataset.py`.
 
 ## Roadmap
 
@@ -172,6 +190,6 @@ chaque push sur main déploie automatiquement, sans intervention.
 
 ## Sources
 
-- Prix et contextes : [OpenRouter](https://openrouter.ai/api/v1/models) (API publique)
+- Prix, contextes et descriptions : [OpenRouter](https://openrouter.ai/api/v1/models) (API publique)
 - Benchmarks : Artificial Analysis (AA Intelligence Index v5.0.1, FrontierCode 2.0) et
   Epoch AI Benchmarking Hub (GPQA Diamond), agrégés par BenchLeader, données du 2026-11-25
