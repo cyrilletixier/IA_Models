@@ -118,6 +118,155 @@ function renderStatusBar(dataset) {
 		esc(dataset._meta.generated_at_utc.slice(0, 10));
 }
 
+/* ---------- hardware detection ---------- */
+
+/* Mapping GPU connu -> VRAM (Go) */
+const GPU_VRAM_MAP = {
+	// NVIDIA GeForce RTX 50 series
+	"rtx 5090": 32, "rtx 5080": 16, "rtx 5070 ti": 16, "rtx 5070": 12,
+	// NVIDIA GeForce RTX 40 series
+	"rtx 4090": 24, "rtx 4080 super": 16, "rtx 4080": 16, "rtx 4070 ti super": 16, "rtx 4070 ti": 12, "rtx 4070 super": 12, "rtx 4070": 12, "rtx 4060 ti": 16, "rtx 4060": 8,
+	// NVIDIA GeForce RTX 30 series
+	"rtx 3090 ti": 24, "rtx 3090": 24, "rtx 3080 ti": 12, "rtx 3080": 10, "rtx 3070 ti": 8, "rtx 3070": 8, "rtx 3060 ti": 8, "rtx 3060": 12, "rtx 3050": 8,
+	// NVIDIA GeForce RTX 20 series
+	"rtx 2080 ti": 11, "rtx 2080 super": 8, "rtx 2080": 8, "rtx 2070 super": 8, "rtx 2070": 8, "rtx 2060 super": 8, "rtx 2060": 6,
+	// NVIDIA GeForce GTX 16/10 series
+	"gtx 1660 ti": 6, "gtx 1660 super": 6, "gtx 1660": 6, "gtx 1650 super": 4, "gtx 1650": 4,
+	"gtx 1080 ti": 11, "gtx 1080": 8, "gtx 1070 ti": 8, "gtx 1070": 8, "gtx 1060": 6, "gtx 1050 ti": 4, "gtx 1050": 2,
+	// NVIDIA Titan
+	"titan rtx": 24, "titan v": 12, "titan xp": 12, "titan x": 12,
+	// NVIDIA Professional
+	"rtx a6000": 48, "rtx a5000": 24, "rtx a4000": 16, "rtx a2000": 12, "rtx a400": 4,
+	"rtx 6000 ada": 48, "rtx 5000 ada": 32, "rtx 4500 ada": 24, "rtx 4000 ada": 20, "rtx 2000 ada": 16,
+	"a100": 80, "a100 40gb": 40, "a100 80gb": 80,
+	"h100": 80, "h100 80gb": 80,
+	"l40": 48, "l40s": 48,
+	"l4": 24, "l4 24gb": 24,
+	"tesla v100": 32, "tesla v100 32gb": 32, "tesla v100 16gb": 16,
+	"tesla p100": 16, "tesla p40": 24, "tesla t4": 16,
+	// AMD Radeon RX 7000/6000 series
+	"rx 7900 xtx": 24, "rx 7900 xt": 20, "rx 7900 gre": 16,
+	"rx 7800 xt": 16, "rx 7700 xt": 12,
+	"rx 7600 xt": 16, "rx 7600": 8,
+	"rx 6950 xt": 16, "rx 6900 xt": 16, "rx 6800 xt": 16, "rx 6800": 16,
+	"rx 6750 xt": 12, "rx 6700 xt": 12, "rx 6650 xt": 8, "rx 6600 xt": 8, "rx 6600": 8,
+	"rx 6500 xt": 4, "rx 6400": 4,
+	// AMD Radeon Pro
+	"radeon pro w7900": 48, "radeon pro w7800": 32, "radeon pro w6800": 32,
+	// Intel Arc
+	"arc a770": 16, "arc a750": 8, "arc a580": 8, "arc a380": 6,
+	"arc b580": 12, "arc b570": 10,
+	// Apple Silicon (unified memory, report as VRAM equivalent)
+	"apple m1": 8, "apple m1 pro": 16, "apple m1 max": 32, "apple m1 ultra": 64,
+	"apple m2": 8, "apple m2 pro": 16, "apple m2 max": 32, "apple m2 ultra": 96,
+	"apple m3": 8, "apple m3 pro": 18, "apple m3 max": 48, "apple m3 ultra": 96,
+	"apple m4": 16, "apple m4 pro": 24, "apple m4 max": 64, "apple m4 ultra": 128,
+};
+
+function normalizeGpuName(renderer) {
+	const s = renderer.toLowerCase();
+	let name = s
+		.replace(/^angle\s*\(/, "")
+		.replace(/direct3d\d+.*$/, "")
+		.replace(/vs_\d+.*$/, "")
+		.replace(/ps_\d+.*$/, "")
+		.replace(/\(.*?\)/g, "")
+		.replace(/\[.*?\]/g, "")
+		.trim();
+	name = name.replace(/\s+/g, " ");
+	return name;
+}
+
+function estimateVramFromGpuName(gpuName) {
+	const name = gpuName.toLowerCase();
+	for (const [key, vram] of Object.entries(GPU_VRAM_MAP)) {
+		if (name.includes(key)) {
+			return vram;
+		}
+	}
+	if (name.includes("rtx 50")) return 16;
+	if (name.includes("rtx 40")) return 12;
+	if (name.includes("rtx 30")) return 10;
+	if (name.includes("rtx 20")) return 8;
+	if (name.includes("gtx 16")) return 6;
+	if (name.includes("gtx 10")) return 6;
+	if (name.includes("rx 79")) return 20;
+	if (name.includes("rx 78")) return 16;
+	if (name.includes("rx 77")) return 12;
+	if (name.includes("rx 76")) return 8;
+	if (name.includes("rx 6")) return 12;
+	if (name.includes("arc a7")) return 16;
+	if (name.includes("arc a5")) return 8;
+	if (name.includes("arc a3")) return 6;
+	if (name.includes("arc b5")) return 12;
+	if (name.includes("apple m1")) return 16;
+	if (name.includes("apple m2")) return 16;
+	if (name.includes("apple m3")) return 18;
+	if (name.includes("apple m4")) return 24;
+	return null;
+}
+
+async function detectHardware() {
+	const result = {
+		gpu: null,
+		vram: null,
+		cpuCores: null,
+		ram: null,
+		fromWebGL: false,
+		fromNavigator: false,
+	};
+
+	// 1. GPU + VRAM via WebGL
+	try {
+		const canvas = document.createElement("canvas");
+		const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+		if (gl) {
+			const debugRenderer = gl.getExtension("WEBGL_debug_renderer_info");
+			if (debugRenderer) {
+				const renderer = gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL);
+				if (renderer) {
+					result.gpu = normalizeGpuName(renderer);
+					result.fromWebGL = true;
+				}
+			}
+
+			let vramBytes = null;
+			const videoMemExt = gl.getExtension("WEBGL_video_memory") || gl.getExtension("WEBGL_debug_memory");
+			if (videoMemExt) {
+				if (videoMemExt.TOTAL_GPU_MEMORY_CHROMIUM !== undefined) {
+					vramBytes = gl.getParameter(videoMemExt.TOTAL_GPU_MEMORY_CHROMIUM);
+				} else if (videoMemExt.GPU_MEMORY_SIZE_CHROMIUM !== undefined) {
+					vramBytes = gl.getParameter(videoMemExt.GPU_MEMORY_SIZE_CHROMIUM);
+				}
+			}
+
+			if (vramBytes && vramBytes > 0) {
+				result.vram = Math.round(vramBytes / (1024 * 1024 * 1024));
+			} else if (result.gpu) {
+				result.vram = estimateVramFromGpuName(result.gpu);
+			}
+		}
+	} catch (e) {
+		console.debug("Détection WebGL échouée:", e);
+	}
+
+	// 2. CPU / RAM via Navigator API
+	try {
+		if (navigator.hardwareConcurrency) {
+			result.cpuCores = navigator.hardwareConcurrency;
+			result.fromNavigator = true;
+		}
+		if (navigator.deviceMemory) {
+			result.ram = navigator.deviceMemory;
+			result.fromNavigator = true;
+		}
+	} catch (e) {
+		console.debug("Détection Navigator échouée:", e);
+	}
+
+	return result;
+}
+
 /* ---------- page dashboard : que prendre ? ---------- */
 
 function renderDashboard(dataset) {
@@ -334,7 +483,7 @@ function renderModelsTable(dataset) {
 		if (key === sortKey) sortDir = -sortDir;
 		else {
 			sortKey = key;
-			sortDir = -1; /* defaut : meilleur en haut */
+			sortDir = -1;
 		}
 		draw();
 	});
@@ -409,7 +558,6 @@ function renderCosts(dataset) {
 
 /* ---------- page fournisseurs ---------- */
 
-/* fournisseurs qui sont l'API native du labo */
 const LAB_PROVIDER = {
 	"Anthropic": "Anthropic",
 	"OpenAI": "OpenAI",
@@ -577,7 +725,7 @@ function quantDefs(dataset) {
 		.filter((q) => q.label && q.bpp != null);
 }
 
-const VRAM_PRESETS = [6, 8, 12, 16, 24, 32, 48, 64, 96];
+const VRAM_PRESETS = [4, 6, 8, 10, 12, 16, 20, 24, 32, 48, 64, 80, 96];
 
 function renderHosting(dataset) {
 	const host = document.querySelector("#hosting-table");
@@ -594,6 +742,7 @@ function renderHosting(dataset) {
 	const fitOnlyBox = document.querySelector("#fit-only");
 	const countEl = document.querySelector("#fit-count");
 	const tbody = host.querySelector("tbody");
+	const detectedEl = document.querySelector("#detected-hardware");
 
 	function hashVram() {
 		const match = (location.hash || "").match(/vram=([\d.]+)/);
@@ -604,14 +753,53 @@ function renderHosting(dataset) {
 		if (!VRAM_PRESETS.includes(vram)) customMode = true;
 	}
 
-	vramSelect.innerHTML =
-		VRAM_PRESETS.map((v) => '<option value="' + v + '"' + (!customMode && v === vram ? " selected" : "") + ">" + v + " Go</option>").join("") +
-		'<option value="custom"' + (customMode ? " selected" : "") + ">autre…</option>";
-	if (customMode) {
-		vramCustom.hidden = false;
-		vramCustom.value = String(vram);
-	} else {
-		vramCustom.hidden = true;
+	// Détection automatique du matériel
+	let detectedVram = null;
+	let detectedInfo = null;
+
+	async function runDetection() {
+		const hw = await detectHardware();
+		detectedInfo = hw;
+
+		// Affiche le badge de détection
+		if (detectedEl) {
+			if (hw.gpu || hw.cpuCores || hw.ram) {
+				let badge = "Détecté : ";
+				const parts = [];
+				if (hw.gpu) parts.push(hw.gpu);
+				if (hw.vram) parts.push(hw.vram + " Go VRAM");
+				if (hw.cpuCores) parts.push(hw.cpuCores + " cœurs CPU");
+				if (hw.ram) parts.push(hw.ram + " Go RAM");
+				badge += parts.join(" · ");
+				detectedEl.textContent = badge;
+				detectedEl.style.display = "block";
+			} else {
+				detectedEl.textContent = "Détection automatique indisponible — sélectionnez manuellement";
+				detectedEl.style.display = "block";
+			}
+		}
+
+		// Pré-sélectionne la VRAM détectée si disponible et pas de hash
+		if (hw.vram && hashVram() == null) {
+			detectedVram = hw.vram;
+			const closest = VRAM_PRESETS.find(p => p >= hw.vram) || VRAM_PRESETS[VRAM_PRESETS.length - 1];
+			vram = closest;
+			customMode = !VRAM_PRESETS.includes(vram);
+			updateSelect();
+			draw();
+		}
+	}
+
+	function updateSelect() {
+		vramSelect.innerHTML =
+			VRAM_PRESETS.map((v) => '<option value="' + v + '"' + (!customMode && v === vram ? " selected" : "") + ">" + v + " Go</option>").join("") +
+			'<option value="custom"' + (customMode ? " selected" : "") + ">autre…</option>";
+		if (customMode) {
+			vramCustom.hidden = false;
+			vramCustom.value = String(vram);
+		} else {
+			vramCustom.hidden = true;
+		}
 	}
 
 	function currentVram() {
@@ -711,6 +899,9 @@ function renderHosting(dataset) {
 		}
 		draw();
 	});
+
+	// Lance la détection
+	runDetection();
 
 	draw();
 }
