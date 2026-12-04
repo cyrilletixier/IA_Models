@@ -214,6 +214,7 @@ async function detectHardware() {
 		ram: null,
 		fromWebGL: false,
 		fromNavigator: false,
+		vramEstimated: false,
 	};
 
 	// 1. GPU + VRAM via WebGL
@@ -244,6 +245,7 @@ async function detectHardware() {
 				result.vram = Math.round(vramBytes / (1024 * 1024 * 1024));
 			} else if (result.gpu) {
 				result.vram = estimateVramFromGpuName(result.gpu);
+				result.vramEstimated = true;
 			}
 		}
 	} catch (e) {
@@ -270,7 +272,7 @@ async function detectHardware() {
 /* ---------- page dashboard : que prendre ? ---------- */
 
 function renderDashboard(dataset) {
-	const host = document.querySelector("#dispatch");
+	const host = document.queryQuerySelector("#dispatch");
 	if (!host) return;
 	const models = dataset.models;
 	const priced = models.filter((m) => m.pricing && m.pricing.blended_per_m > 0);
@@ -892,10 +894,9 @@ function renderHardware(dataset) {
 			const parts = [];
 			if (detected.gpu) parts.push(esc(detected.gpu));
 			if (detected.vram) {
-				parts.push(detected.vram + " Go VRAM");
-			} else if (detected.gpu) {
-				const estimated = estimateVramFromGpuName(detected.gpu);
-				if (estimated) parts.push("~" + estimated + " Go VRAM (estimé)");
+				parts.push(detected.vramEstimated
+					? "~" + detected.vram + " Go VRAM (estimé)"
+					: detected.vram + " Go VRAM");
 			}
 			if (detected.cpuCores) parts.push(detected.cpuCores + " cœurs CPU");
 			if (detected.ram) parts.push("≈" + detected.ram + " Go RAM");
