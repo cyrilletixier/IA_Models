@@ -491,7 +491,7 @@ function renderModelsTable(dataset) {
 	const search = document.querySelector("#model-search");
 	if (search) search.addEventListener("input", () => { query = search.value.trim(); draw(); });
 
-	const select = document.querySelector("#lab-filter");
+	const select = document.queryestore("#lab-filter");
 	if (select) {
 		select.innerHTML =
 			'<option value="">Tous les labos</option>' +
@@ -742,7 +742,6 @@ function renderHosting(dataset) {
 	const fitOnlyBox = document.querySelector("#fit-only");
 	const countEl = document.querySelector("#fit-count");
 	const tbody = host.querySelector("tbody");
-	const detectedEl = document.querySelector("#detected-hardware");
 
 	function hashVram() {
 		const match = (location.hash || "").match(/vram=([\d.]+)/);
@@ -751,43 +750,6 @@ function renderHosting(dataset) {
 	if (hashVram() != null) {
 		vram = hashVram();
 		if (!VRAM_PRESETS.includes(vram)) customMode = true;
-	}
-
-	// Détection automatique du matériel
-	let detectedVram = null;
-	let detectedInfo = null;
-
-	async function runDetection() {
-		const hw = await detectHardware();
-		detectedInfo = hw;
-
-		// Affiche le badge de détection
-		if (detectedEl) {
-			if (hw.gpu || hw.cpuCores || hw.ram) {
-				let badge = "Détecté : ";
-				const parts = [];
-				if (hw.gpu) parts.push(hw.gpu);
-				if (hw.vram) parts.push(hw.vram + " Go VRAM");
-				if (hw.cpuCores) parts.push(hw.cpuCores + " cœurs CPU");
-				if (hw.ram) parts.push(hw.ram + " Go RAM");
-				badge += parts.join(" · ");
-				detectedEl.textContent = badge;
-				detectedEl.style.display = "block";
-			} else {
-				detectedEl.textContent = "Détection automatique indisponible — sélectionnez manuellement";
-				detectedEl.style.display = "block";
-			}
-		}
-
-		// Pré-sélectionne la VRAM détectée si disponible et pas de hash
-		if (hw.vram && hashVram() == null) {
-			detectedVram = hw.vram;
-			const closest = VRAM_PRESETS.find(p => p >= hw.vram) || VRAM_PRESETS[VRAM_PRESETS.length - 1];
-			vram = closest;
-			customMode = !VRAM_PRESETS.includes(vram);
-			updateSelect();
-			draw();
-		}
 	}
 
 	function updateSelect() {
@@ -900,9 +862,7 @@ function renderHosting(dataset) {
 		draw();
 	});
 
-	// Lance la détection
-	runDetection();
-
+	updateSelect();
 	draw();
 }
 
@@ -924,6 +884,32 @@ function renderHardware(dataset) {
 	const quantSelect = document.querySelector("#hw-quant");
 	const countEl = document.querySelector("#hw-fit-count");
 	const tbody = host.querySelector("tbody");
+	const bannerEl = document.querySelector("#hardware-detected-banner");
+
+	// Détection matérielle au tout début
+	detectHardware().then((detected) => {
+		if (bannerEl && (detected.gpu || detected.cpuCores || detected.ram)) {
+			const parts = [];
+			if (detected.gpu) parts.push(detected.gpu);
+			if (detected.vram) parts.push(detected.vram + " Go VRAM");
+			if (detected.cpuCores) parts.push(detected.cpuCores + " cœurs CPU");
+			if (detected.ram) parts.push(detected.ram + " Go RAM");
+
+			let targetVram = detected.vram;
+			if (!targetVram && detected.gpu) {
+				targetVram = estimateVramFromGpuName(detected.gpu);
+			}
+			let linkHtml = "";
+			if (targetVram) {
+				const closest = VRAM_PRESETS.find((p) => p >= targetVram) || VRAM_PRESETS[VRAM_PRESETS.length - 1];
+				linkHtml = ' <a class="hw-banner-link" href="hosting.html#vram=' + closest + '">Voir les modèles compatibles →</a>';
+			}
+
+			bannerEl.innerHTML =
+				'🖥️ <strong>Matériel détecté :</strong> ' + parts.join(" · ") + linkHtml;
+			bannerEl.hidden = false;
+		}
+	});
 
 	modelSelect.innerHTML = models
 		.slice()
