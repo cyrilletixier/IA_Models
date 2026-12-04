@@ -491,7 +491,7 @@ function renderModelsTable(dataset) {
 	const search = document.querySelector("#model-search");
 	if (search) search.addEventListener("input", () => { query = search.value.trim(); draw(); });
 
-	const select = document.queryestore("#lab-filter");
+	const select = document.querySelector("#lab-filter");
 	if (select) {
 		select.innerHTML =
 			'<option value="">Tous les labos</option>' +
@@ -890,10 +890,15 @@ function renderHardware(dataset) {
 	detectHardware().then((detected) => {
 		if (bannerEl && (detected.gpu || detected.cpuCores || detected.ram)) {
 			const parts = [];
-			if (detected.gpu) parts.push(detected.gpu);
-			if (detected.vram) parts.push(detected.vram + " Go VRAM");
+			if (detected.gpu) parts.push(esc(detected.gpu));
+			if (detected.vram) {
+				parts.push(detected.vram + " Go VRAM");
+			} else if (detected.gpu) {
+				const estimated = estimateVramFromGpuName(detected.gpu);
+				if (estimated) parts.push("~" + estimated + " Go VRAM (estimé)");
+			}
 			if (detected.cpuCores) parts.push(detected.cpuCores + " cœurs CPU");
-			if (detected.ram) parts.push(detected.ram + " Go RAM");
+			if (detected.ram) parts.push("≈" + detected.ram + " Go RAM");
 
 			let targetVram = detected.vram;
 			if (!targetVram && detected.gpu) {
@@ -901,15 +906,14 @@ function renderHardware(dataset) {
 			}
 			let linkHtml = "";
 			if (targetVram) {
-				const closest = VRAM_PRESETS.find((p) => p >= targetVram) || VRAM_PRESETS[VRAM_PRESETS.length - 1];
-				linkHtml = ' <a class="hw-banner-link" href="hosting.html#vram=' + closest + '">Voir les modèles compatibles →</a>';
+				linkHtml = ' <a class="hw-banner-link" href="hosting.html#vram=' + targetVram + '">Voir les modèles compatibles →</a>';
 			}
 
-			bannerEl.innerHTML =
-				'🖥️ <strong>Matériel détecté :</strong> ' + parts.join(" · ") + linkHtml;
+			const textHtml = '<span><span aria-hidden="true">🖥️</span> <strong>Matériel détecté :</strong> ' + parts.join(" · ") + '</span>';
+			bannerEl.innerHTML = textHtml + linkHtml;
 			bannerEl.hidden = false;
 		}
-	});
+	}).catch((e) => console.debug("Détection matérielle indisponible:", e));
 
 	modelSelect.innerHTML = models
 		.slice()
