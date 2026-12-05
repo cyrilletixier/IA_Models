@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "generated_at_utc": "2026-11-29T13:24:16Z",
-  "pricing_fetched_at_utc": "2026-11-29T13:24:06Z",
+  "generated_at_utc": "2026-12-05T23:13:09Z",
+  "pricing_fetched_at_utc": "2026-12-05T23:13:01Z",
   "benchmarks_updated": "2026-11-25",
-  "providers_fetched_at_utc": "2026-11-29T13:24:16Z",
+  "providers_fetched_at_utc": "2026-12-05T23:13:09Z",
   "providers_source": "BenchLeader pages modeles, section 'API pricing: where to run it' : prix propres de chaque fournisseur routant le modele via OpenRouter",
   "hardware": {
    "updated": "2026-11-25",
@@ -91,8 +91,9 @@
    "released_at": "2026-11-09",
    "freshness": {
     "score": 5,
-    "age_months": 0.7
+    "age_months": 0.9
    },
+   "description": "Claude Fable 5.2 est un modèle haut de gamme d'Anthropic (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût élevé. Scores : AA Intelligence 64.8, FrontierCode2 49.1, GPQA Diamond 93.9.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 64.8,
@@ -120,18 +121,8 @@
    "providers": [
     {
      "provider": "Anthropic",
-     "speed_tok_s": 81.0,
-     "first_token_s": 3.88,
-     "in_per_m": 8.0,
-     "out_per_m": 40.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 16.0
-    },
-    {
-     "provider": "Azure",
-     "speed_tok_s": 81.0,
-     "first_token_s": 4.65,
+     "speed_tok_s": 80.0,
+     "first_token_s": 4.32,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1M",
@@ -140,8 +131,18 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 79.0,
-     "first_token_s": 4.05,
+     "speed_tok_s": 73.0,
+     "first_token_s": 4.35,
+     "in_per_m": 8.0,
+     "out_per_m": 40.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 16.0
+    },
+    {
+     "provider": "Azure",
+     "speed_tok_s": 71.0,
+     "first_token_s": 4.41,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1M",
@@ -150,8 +151,8 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 191.0,
-     "first_token_s": 2.26,
+     "speed_tok_s": 90.0,
+     "first_token_s": 1.84,
      "in_per_m": 16.0,
      "out_per_m": 80.0,
      "context": "1M",
@@ -172,8 +173,9 @@
    "released_at": "2026-11-17",
    "freshness": {
     "score": 5,
-    "age_months": 0.4
+    "age_months": 0.6
    },
+   "description": "GPT-6.2 Astra est un modèle haut de gamme d'OpenAI (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût élevé. Scores : AA Intelligence 62.2, FrontierCode2 49.0, GPQA Diamond 96.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 62.2,
@@ -200,9 +202,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 56.0,
-     "first_token_s": 1.1,
+     "provider": "Azure",
+     "speed_tok_s": 51.0,
+     "first_token_s": 4.08,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1.1M",
@@ -210,9 +212,9 @@
      "blended_per_m": 16.0
     },
     {
-     "provider": "Azure",
-     "speed_tok_s": 50.0,
-     "first_token_s": 4.05,
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 44.0,
+     "first_token_s": 2.44,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1.1M",
@@ -221,8 +223,18 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 39.0,
-     "first_token_s": 3.4,
+     "speed_tok_s": 33.0,
+     "first_token_s": 5.91,
+     "in_per_m": 8.0,
+     "out_per_m": 40.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 16.0
+    },
+    {
+     "provider": "OpenAI",
+     "speed_tok_s": 31.0,
+     "first_token_s": 6.19,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1.1M",
@@ -231,8 +243,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 45.0,
-     "first_token_s": 7.59,
+     "speed_tok_s": 42.0,
+     "first_token_s": 4.03,
      "in_per_m": 8.8,
      "out_per_m": 44.0,
      "context": "1.1M",
@@ -253,8 +265,9 @@
    "released_at": "2026-11-18",
    "freshness": {
     "score": 5,
-    "age_months": 0.4
+    "age_months": 0.6
    },
+   "description": "Gemini 4 Neon est un modèle haut de gamme de Google (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 61.5, FrontierCode2 44.4, GPQA Diamond 96.3.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 61.5,
@@ -282,8 +295,8 @@
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 68.0,
-     "first_token_s": 4.18,
+     "speed_tok_s": 93.0,
+     "first_token_s": 3.73,
      "in_per_m": 1.5,
      "out_per_m": 7.5,
      "context": "1.0M",
@@ -291,19 +304,9 @@
      "blended_per_m": 3.0
     },
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 57.0,
-     "first_token_s": 5.49,
-     "in_per_m": 3.0,
-     "out_per_m": 15.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 6.0
-    },
-    {
      "provider": "Google AI Studio",
-     "speed_tok_s": 50.0,
-     "first_token_s": 8.55,
+     "speed_tok_s": 74.0,
+     "first_token_s": 4.02,
      "in_per_m": 3.0,
      "out_per_m": 15.0,
      "context": "1.0M",
@@ -312,8 +315,18 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 78.0,
-     "first_token_s": 3.88,
+     "speed_tok_s": 59.0,
+     "first_token_s": 4.29,
+     "in_per_m": 3.0,
+     "out_per_m": 15.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 6.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 55.0,
+     "first_token_s": 4.49,
      "in_per_m": 3.3,
      "out_per_m": 16.5,
      "context": "1.0M",
@@ -322,13 +335,13 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 63.0,
-     "first_token_s": 3.54,
-     "in_per_m": 3.3,
-     "out_per_m": 16.5,
+     "speed_tok_s": 48.0,
+     "first_token_s": 6.75,
+     "in_per_m": 5.4,
+     "out_per_m": 27.0,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 6.6
+     "blended_per_m": 10.8
     }
    ]
   },
@@ -344,8 +357,9 @@
    "released_at": "2026-11-10",
    "freshness": {
     "score": 5,
-    "age_months": 0.6
+    "age_months": 0.8
    },
+   "description": "Gemini 4 Carbon est un modèle haut de gamme de Google (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 60.1, FrontierCode2 40.6, GPQA Diamond 96.5.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 60.1,
@@ -364,62 +378,62 @@
     }
    },
    "pricing": {
-    "in_per_m": 2.0,
-    "out_per_m": 10.0,
-    "blended_per_m": 4.0,
-    "perf_per_dollar": 15.025
+    "in_per_m": 4.0,
+    "out_per_m": 20.0,
+    "blended_per_m": 8.0,
+    "perf_per_dollar": 7.5125
    },
    "self_host": null,
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 26.0,
-     "first_token_s": 4.37,
-     "in_per_m": 1.0,
-     "out_per_m": 5.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 2.0
-    },
-    {
-     "provider": "Google AI Studio",
-     "speed_tok_s": 52.0,
-     "first_token_s": 4.99,
+     "speed_tok_s": 49.0,
+     "first_token_s": 4.44,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
      "quant": null,
      "blended_per_m": 4.0
+    },
+    {
+     "provider": "Google AI Studio",
+     "speed_tok_s": 58.0,
+     "first_token_s": 5.4,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 8.0
     },
     {
      "provider": "Google Vertex",
      "speed_tok_s": 33.0,
-     "first_token_s": 7.17,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
+     "first_token_s": 7.09,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 4.0
+     "blended_per_m": 8.0
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 41.0,
-     "first_token_s": 10.0,
-     "in_per_m": 2.2,
-     "out_per_m": 11.0,
+     "speed_tok_s": 53.0,
+     "first_token_s": 6.11,
+     "in_per_m": 4.4,
+     "out_per_m": 22.0,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 4.4
+     "blended_per_m": 8.8
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 37.0,
-     "first_token_s": 6.15,
-     "in_per_m": 3.6,
-     "out_per_m": 18.0,
+     "speed_tok_s": 27.0,
+     "first_token_s": 7.84,
+     "in_per_m": 7.2,
+     "out_per_m": 36.0,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 7.2
+     "blended_per_m": 14.4
     }
    ]
   },
@@ -435,8 +449,9 @@
    "released_at": "2026-09-22",
    "freshness": {
     "score": 4,
-    "age_months": 2.2
+    "age_months": 2.4
    },
+   "description": "Claude Opus 5.5 est un modèle haut de gamme d'Anthropic (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 59.1, FrontierCode2 46.9, GPQA Diamond 90.6.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 59.1,
@@ -464,8 +479,18 @@
    "providers": [
     {
      "provider": "Azure",
-     "speed_tok_s": 95.0,
-     "first_token_s": 2.25,
+     "speed_tok_s": 100.0,
+     "first_token_s": 2.57,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 8.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 93.0,
+     "first_token_s": 3.1,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1M",
@@ -474,7 +499,7 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 85.0,
+     "speed_tok_s": 84.0,
      "first_token_s": 2.5,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
@@ -484,8 +509,18 @@
     },
     {
      "provider": "Claude Platform on AWS",
-     "speed_tok_s": 80.0,
-     "first_token_s": 2.73,
+     "speed_tok_s": 83.0,
+     "first_token_s": 2.8,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 8.0
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 81.0,
+     "first_token_s": 3.62,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1M",
@@ -494,28 +529,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 80.0,
-     "first_token_s": 2.88,
-     "in_per_m": 4.0,
-     "out_per_m": 20.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 8.0
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 66.0,
-     "first_token_s": 4.34,
-     "in_per_m": 4.0,
-     "out_per_m": 20.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 8.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 87.0,
-     "first_token_s": 2.6,
+     "speed_tok_s": 101.0,
+     "first_token_s": 2.78,
      "in_per_m": 4.4,
      "out_per_m": 22.0,
      "context": "1M",
@@ -524,8 +539,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 79.0,
-     "first_token_s": 3.78,
+     "speed_tok_s": 82.0,
+     "first_token_s": 3.15,
      "in_per_m": 4.4,
      "out_per_m": 22.0,
      "context": "1M",
@@ -534,8 +549,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 78.0,
-     "first_token_s": 2.71,
+     "speed_tok_s": 50.0,
+     "first_token_s": 0.89,
      "in_per_m": 4.4,
      "out_per_m": 22.0,
      "context": "1M",
@@ -544,8 +559,8 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 204.0,
-     "first_token_s": 1.75,
+     "speed_tok_s": 146.0,
+     "first_token_s": 1.39,
      "in_per_m": 8.0,
      "out_per_m": 40.0,
      "context": "1M",
@@ -566,8 +581,9 @@
    "released_at": "2026-11-17",
    "freshness": {
     "score": 5,
-    "age_months": 0.4
+    "age_months": 0.6
    },
+   "description": "GPT-6.2 Sol est un modèle haut de gamme d'OpenAI (poids fermés). Il excelle en code, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 57.3, FrontierCode2 44.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 57.3,
@@ -590,19 +606,9 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "Azure",
-     "speed_tok_s": 124.0,
-     "first_token_s": 2.76,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 78.0,
-     "first_token_s": 1.57,
+     "speed_tok_s": 79.0,
+     "first_token_s": 0.94,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -610,9 +616,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "Google Vertex",
+     "provider": "OpenAI",
      "speed_tok_s": 73.0,
-     "first_token_s": 1.36,
+     "first_token_s": 3.62,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -622,7 +628,17 @@
     {
      "provider": "OpenAI",
      "speed_tok_s": 61.0,
-     "first_token_s": 1.7,
+     "first_token_s": 2.38,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 59.0,
+     "first_token_s": 2.07,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -631,8 +647,28 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 75.0,
-     "first_token_s": 5.16,
+     "speed_tok_s": 43.0,
+     "first_token_s": 4.85,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Azure",
+     "speed_tok_s": 51.0,
+     "first_token_s": 3.35,
+     "in_per_m": 2.2,
+     "out_per_m": 11.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 4.4
+    },
+    {
+     "provider": "Azure",
+     "speed_tok_s": 72.0,
+     "first_token_s": 5.92,
      "in_per_m": 2.4,
      "out_per_m": 12.0,
      "context": "1.1M",
@@ -641,8 +677,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 69.0,
-     "first_token_s": 0.88,
+     "speed_tok_s": 113.0,
+     "first_token_s": 5.01,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.1M",
@@ -651,8 +687,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 73.0,
-     "first_token_s": 1.01,
+     "speed_tok_s": 203.0,
+     "first_token_s": 0.87,
      "in_per_m": 6.0,
      "out_per_m": 30.0,
      "context": "1.1M",
@@ -673,8 +709,9 @@
    "released_at": "2026-09-04",
    "freshness": {
     "score": 4,
-    "age_months": 2.8
+    "age_months": 3.0
    },
+   "description": "GPT-6 Astra est un modèle haut de gamme d'OpenAI (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, premium. Scores : AA Intelligence 56.9, FrontierCode2 42.4, GPQA Diamond 95.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 56.9,
@@ -701,8 +738,28 @@
    "self_host": null,
    "providers": [
     {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 65.0,
+     "provider": "OpenAI",
+     "speed_tok_s": 62.0,
+     "first_token_s": 1.74,
+     "in_per_m": 5.0,
+     "out_per_m": 25.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 10.0
+    },
+    {
+     "provider": "OpenAI",
+     "speed_tok_s": 50.0,
+     "first_token_s": 2.79,
+     "in_per_m": 10.0,
+     "out_per_m": 50.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 20.0
+    },
+    {
+     "provider": "Azure",
+     "speed_tok_s": 48.0,
      "first_token_s": 10.0,
      "in_per_m": 10.0,
      "out_per_m": 50.0,
@@ -712,18 +769,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 38.0,
-     "first_token_s": 3.47,
-     "in_per_m": 10.0,
-     "out_per_m": 50.0,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 20.0
-    },
-    {
-     "provider": "Azure",
-     "speed_tok_s": 27.0,
-     "first_token_s": 2.54,
+     "speed_tok_s": 30.0,
+     "first_token_s": 8.39,
      "in_per_m": 10.0,
      "out_per_m": 50.0,
      "context": "1.1M",
@@ -744,8 +791,9 @@
    "released_at": "2026-09-28",
    "freshness": {
     "score": 4,
-    "age_months": 2.0
+    "age_months": 2.2
    },
+   "description": "Claude Sonnet 5.5 est un modèle haut de gamme d'Anthropic (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 56.0, FrontierCode2 41.9, GPQA Diamond 95.6.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 56.0,
@@ -773,18 +821,8 @@
    "providers": [
     {
      "provider": "Azure",
-     "speed_tok_s": 124.0,
-     "first_token_s": 0.81,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Google Vertex",
      "speed_tok_s": 117.0,
-     "first_token_s": 1.46,
+     "first_token_s": 0.72,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1M",
@@ -793,28 +831,8 @@
     },
     {
      "provider": "Claude Platform on AWS",
-     "speed_tok_s": 111.0,
-     "first_token_s": 1.0,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Anthropic",
-     "speed_tok_s": 106.0,
-     "first_token_s": 1.64,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 89.0,
-     "first_token_s": 2.78,
+     "speed_tok_s": 113.0,
+     "first_token_s": 1.49,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1M",
@@ -823,28 +841,58 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 112.0,
-     "first_token_s": 0.71,
-     "in_per_m": 2.2,
-     "out_per_m": 11.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 4.4
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 110.0,
-     "first_token_s": 2.16,
-     "in_per_m": 2.2,
-     "out_per_m": 11.0,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 4.4
-    },
-    {
-     "provider": "Amazon Bedrock",
      "speed_tok_s": 109.0,
-     "first_token_s": 1.17,
+     "first_token_s": 1.82,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Anthropic",
+     "speed_tok_s": 97.0,
+     "first_token_s": 1.62,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 90.0,
+     "first_token_s": 2.55,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 133.0,
+     "first_token_s": 1.77,
+     "in_per_m": 2.2,
+     "out_per_m": 11.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 4.4
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 115.0,
+     "first_token_s": 1.93,
+     "in_per_m": 2.2,
+     "out_per_m": 11.0,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 4.4
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 106.0,
+     "first_token_s": 1.14,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1M",
@@ -854,7 +902,7 @@
     {
      "provider": "Azure",
      "speed_tok_s": 102.0,
-     "first_token_s": 2.28,
+     "first_token_s": 2.33,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1M",
@@ -862,9 +910,9 @@
      "blended_per_m": 4.4
     },
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 98.0,
-     "first_token_s": 0.69,
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 101.0,
+     "first_token_s": 2.6,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1M",
@@ -885,8 +933,9 @@
    "released_at": "2026-10-26",
    "freshness": {
     "score": 5,
-    "age_months": 1.1
+    "age_months": 1.3
    },
+   "description": "GPT-6.1 Terra est un modèle milieu de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 51.4, FrontierCode2 42.1, GPQA Diamond 94.3.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 51.4,
@@ -914,8 +963,8 @@
    "providers": [
     {
      "provider": "OpenAI",
-     "speed_tok_s": 57.0,
-     "first_token_s": 1.76,
+     "speed_tok_s": 75.0,
+     "first_token_s": 1.31,
      "in_per_m": 0.5,
      "out_per_m": 2.5,
      "context": "1.1M",
@@ -923,9 +972,9 @@
      "blended_per_m": 1.0
     },
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 86.0,
-     "first_token_s": 0.94,
+     "provider": "OpenAI",
+     "speed_tok_s": 72.0,
+     "first_token_s": 1.94,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -934,8 +983,18 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 70.0,
-     "first_token_s": 2.41,
+     "speed_tok_s": 66.0,
+     "first_token_s": 2.94,
+     "in_per_m": 1.0,
+     "out_per_m": 5.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 2.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 55.0,
+     "first_token_s": 1.22,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -944,8 +1003,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 54.0,
-     "first_token_s": 2.15,
+     "speed_tok_s": 55.0,
+     "first_token_s": 1.21,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -953,9 +1012,19 @@
      "blended_per_m": 2.0
     },
     {
+     "provider": "Azure",
+     "speed_tok_s": 73.0,
+     "first_token_s": 1.11,
+     "in_per_m": 1.1,
+     "out_per_m": 5.5,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 2.2
+    },
+    {
      "provider": "Amazon Bedrock",
      "speed_tok_s": 71.0,
-     "first_token_s": 0.62,
+     "first_token_s": 0.71,
      "in_per_m": 1.1,
      "out_per_m": 5.5,
      "context": "1.1M",
@@ -964,18 +1033,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 68.0,
-     "first_token_s": 2.19,
-     "in_per_m": 1.1,
-     "out_per_m": 5.5,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 2.2
-    },
-    {
-     "provider": "Azure",
-     "speed_tok_s": 60.0,
-     "first_token_s": 1.04,
+     "speed_tok_s": 63.0,
+     "first_token_s": 1.89,
      "in_per_m": 1.2,
      "out_per_m": 6.0,
      "context": "1.1M",
@@ -984,8 +1043,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 83.0,
-     "first_token_s": 1.07,
+     "speed_tok_s": 100.0,
+     "first_token_s": 0.82,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -1006,8 +1065,9 @@
    "released_at": "2026-09-29",
    "freshness": {
     "score": 4,
-    "age_months": 2.0
+    "age_months": 2.2
    },
+   "description": "GPT-6.1 Sol est un modèle milieu de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.7, FrontierCode2 40.6, GPQA Diamond 95.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.7,
@@ -1035,8 +1095,8 @@
    "providers": [
     {
      "provider": "OpenAI",
-     "speed_tok_s": 57.0,
-     "first_token_s": 8.14,
+     "speed_tok_s": 67.0,
+     "first_token_s": 8.04,
      "in_per_m": 1.0,
      "out_per_m": 5.0,
      "context": "1.1M",
@@ -1045,8 +1105,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 55.0,
-     "first_token_s": 2.42,
+     "speed_tok_s": 59.0,
+     "first_token_s": 1.96,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -1055,8 +1115,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 45.0,
-     "first_token_s": 3.76,
+     "speed_tok_s": 48.0,
+     "first_token_s": 2.25,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -1064,9 +1124,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "Azure",
-     "speed_tok_s": 38.0,
-     "first_token_s": 4.47,
+     "provider": "OpenAI",
+     "speed_tok_s": 43.0,
+     "first_token_s": 1.52,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.1M",
@@ -1076,7 +1136,17 @@
     {
      "provider": "Azure",
      "speed_tok_s": 40.0,
-     "first_token_s": 2.99,
+     "first_token_s": 2.24,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Azure",
+     "speed_tok_s": 42.0,
+     "first_token_s": 3.29,
      "in_per_m": 2.2,
      "out_per_m": 11.0,
      "context": "1.1M",
@@ -1086,7 +1156,7 @@
     {
      "provider": "Azure",
      "speed_tok_s": 39.0,
-     "first_token_s": 1.33,
+     "first_token_s": 1.41,
      "in_per_m": 2.4,
      "out_per_m": 12.0,
      "context": "1.1M",
@@ -1095,8 +1165,18 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 74.0,
-     "first_token_s": 0.77,
+     "speed_tok_s": 90.0,
+     "first_token_s": 4.34,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 8.0
+    },
+    {
+     "provider": "OpenAI",
+     "speed_tok_s": 84.0,
+     "first_token_s": 2.93,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.1M",
@@ -1117,8 +1197,9 @@
    "released_at": "2026-11-12",
    "freshness": {
     "score": 5,
-    "age_months": 0.6
+    "age_months": 0.8
    },
+   "description": "Gemini 4 Hydrogen est un modèle milieu de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.1, FrontierCode2 39.0, GPQA Diamond 96.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.1,
@@ -1146,8 +1227,8 @@
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 131.0,
-     "first_token_s": 2.46,
+     "speed_tok_s": 135.0,
+     "first_token_s": 2.26,
      "in_per_m": 0.75,
      "out_per_m": 3.75,
      "context": "1.0M",
@@ -1155,19 +1236,9 @@
      "blended_per_m": 1.5
     },
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 135.0,
-     "first_token_s": 1.96,
-     "in_per_m": 1.5,
-     "out_per_m": 7.5,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 3.0
-    },
-    {
      "provider": "Google AI Studio",
-     "speed_tok_s": 112.0,
-     "first_token_s": 2.91,
+     "speed_tok_s": 161.0,
+     "first_token_s": 1.94,
      "in_per_m": 1.5,
      "out_per_m": 7.5,
      "context": "1.0M",
@@ -1176,8 +1247,18 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 146.0,
-     "first_token_s": 1.86,
+     "speed_tok_s": 125.0,
+     "first_token_s": 2.28,
+     "in_per_m": 1.5,
+     "out_per_m": 7.5,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 3.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 148.0,
+     "first_token_s": 1.77,
      "in_per_m": 1.65,
      "out_per_m": 8.25,
      "context": "1.0M",
@@ -1186,8 +1267,18 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 105.0,
-     "first_token_s": 1.93,
+     "speed_tok_s": 128.0,
+     "first_token_s": 2.36,
+     "in_per_m": 1.65,
+     "out_per_m": 8.25,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 3.3
+    },
+    {
+     "provider": "Google AI Studio",
+     "speed_tok_s": 98.0,
+     "first_token_s": 2.26,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1195,9 +1286,9 @@
      "blended_per_m": 5.4
     },
     {
-     "provider": "Google AI Studio",
-     "speed_tok_s": 99.0,
-     "first_token_s": 2.23,
+     "provider": "Google Vertex",
+     "speed_tok_s": 94.0,
+     "first_token_s": 2.13,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1218,8 +1309,9 @@
    "released_at": "2026-10-13",
    "freshness": {
     "score": 5,
-    "age_months": 1.5
+    "age_months": 1.7
    },
+   "description": "Gemini 4 Argon est un modèle milieu de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 52.6, FrontierCode2 25.7, GPQA Diamond 96.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 52.6,
@@ -1238,72 +1330,62 @@
     }
    },
    "pricing": {
-    "in_per_m": 2.0,
-    "out_per_m": 10.0,
-    "blended_per_m": 4.0,
-    "perf_per_dollar": 13.15
+    "in_per_m": 4.0,
+    "out_per_m": 20.0,
+    "blended_per_m": 8.0,
+    "perf_per_dollar": 6.575
    },
    "self_host": null,
    "providers": [
     {
      "provider": "Google AI Studio",
-     "speed_tok_s": 43.0,
-     "first_token_s": 5.91,
-     "in_per_m": 1.0,
-     "out_per_m": 5.0,
+     "speed_tok_s": 50.0,
+     "first_token_s": 7.5,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 2.0
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 33.0,
+     "first_token_s": 4.29,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 8.0
     },
     {
      "provider": "Google AI Studio",
+     "speed_tok_s": 23.0,
+     "first_token_s": 7.76,
+     "in_per_m": 4.0,
+     "out_per_m": 20.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 8.0
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 21.0,
+     "first_token_s": 5.47,
+     "in_per_m": 4.4,
+     "out_per_m": 22.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 8.8
+    },
+    {
+     "provider": "Google Vertex",
      "speed_tok_s": 39.0,
-     "first_token_s": 5.86,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
+     "first_token_s": 6.87,
+     "in_per_m": 7.2,
+     "out_per_m": 36.0,
      "context": "1.0M",
      "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 20.0,
-     "first_token_s": 10.0,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 49.0,
-     "first_token_s": 3.16,
-     "in_per_m": 2.2,
-     "out_per_m": 11.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.4
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 41.0,
-     "first_token_s": 5.7,
-     "in_per_m": 3.6,
-     "out_per_m": 18.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 7.2
-    },
-    {
-     "provider": "Google AI Studio",
-     "speed_tok_s": 18.0,
-     "first_token_s": 4.36,
-     "in_per_m": 3.6,
-     "out_per_m": 18.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 7.2
+     "blended_per_m": 14.4
     }
    ]
   },
@@ -1319,8 +1401,9 @@
    "released_at": "2026-10-23",
    "freshness": {
     "score": 5,
-    "age_months": 1.2
+    "age_months": 1.4
    },
+   "description": "Kimi K3.1 Pro est un modèle milieu de gamme de Moonshot AI (poids ouverts). Il excelle en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 55.1, FrontierCode2 25.4, GPQA Diamond 94.2.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 55.1,
@@ -1340,16 +1423,26 @@
    },
    "pricing": {
     "in_per_m": 0.253,
-    "out_per_m": 8.8,
-    "blended_per_m": 2.38975,
-    "perf_per_dollar": 23.0568
+    "out_per_m": 8.1,
+    "blended_per_m": 2.21475,
+    "perf_per_dollar": 24.8787
    },
    "self_host": null,
    "providers": [
     {
+     "provider": "Wafer",
+     "speed_tok_s": 91.0,
+     "first_token_s": 0.52,
+     "in_per_m": 0.253,
+     "out_per_m": 8.1,
+     "context": "1.0M",
+     "quant": "mxfp4",
+     "blended_per_m": 2.21475
+    },
+    {
      "provider": "Relace",
-     "speed_tok_s": 90.0,
-     "first_token_s": 1.35,
+     "speed_tok_s": 84.0,
+     "first_token_s": 1.01,
      "in_per_m": 0.24,
      "out_per_m": 8.15,
      "context": "1.0M",
@@ -1357,29 +1450,19 @@
      "blended_per_m": 2.2175
     },
     {
-     "provider": "Wafer",
-     "speed_tok_s": 100.0,
-     "first_token_s": 1.13,
-     "in_per_m": 0.253,
-     "out_per_m": 8.8,
+     "provider": "Doubleword",
+     "speed_tok_s": 76.0,
+     "first_token_s": 0.69,
+     "in_per_m": 1.34,
+     "out_per_m": 6.7,
      "context": "1.0M",
      "quant": "mxfp4",
-     "blended_per_m": 2.38975
-    },
-    {
-     "provider": "Decart",
-     "speed_tok_s": 49.0,
-     "first_token_s": 1.41,
-     "in_per_m": 1.24,
-     "out_per_m": 6.2,
-     "context": "1.0M",
-     "quant": "mxfp4",
-     "blended_per_m": 2.48
+     "blended_per_m": 2.68
     },
     {
      "provider": "Pareto Inference",
-     "speed_tok_s": 58.0,
-     "first_token_s": 0.95,
+     "speed_tok_s": 57.0,
+     "first_token_s": 0.71,
      "in_per_m": 1.4,
      "out_per_m": 7.0,
      "context": "1.0M",
@@ -1387,9 +1470,29 @@
      "blended_per_m": 2.8
     },
     {
+     "provider": "Sail Research",
+     "speed_tok_s": 74.0,
+     "first_token_s": 0.63,
+     "in_per_m": 1.2,
+     "out_per_m": 9.35,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 3.2375
+    },
+    {
+     "provider": "Sail Research",
+     "speed_tok_s": 69.0,
+     "first_token_s": 1.17,
+     "in_per_m": 1.2,
+     "out_per_m": 9.35,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 3.2375
+    },
+    {
      "provider": "Morph",
-     "speed_tok_s": 70.0,
-     "first_token_s": 2.14,
+     "speed_tok_s": 59.0,
+     "first_token_s": 0.73,
      "in_per_m": 1.38,
      "out_per_m": 9.0,
      "context": "1.0M",
@@ -1397,9 +1500,29 @@
      "blended_per_m": 3.285
     },
     {
+     "provider": "inference.net",
+     "speed_tok_s": 106.0,
+     "first_token_s": 0.31,
+     "in_per_m": 1.8,
+     "out_per_m": 9.0,
+     "context": "1.0M",
+     "quant": "mxfp4",
+     "blended_per_m": 3.6
+    },
+    {
+     "provider": "inference.net",
+     "speed_tok_s": 104.0,
+     "first_token_s": 0.34,
+     "in_per_m": 1.8,
+     "out_per_m": 9.0,
+     "context": "1.0M",
+     "quant": "mxfp4",
+     "blended_per_m": 3.6
+    },
+    {
      "provider": "Wafer",
-     "speed_tok_s": 108.0,
-     "first_token_s": 0.97,
+     "speed_tok_s": 89.0,
+     "first_token_s": 0.49,
      "in_per_m": 1.8,
      "out_per_m": 9.0,
      "context": "1.0M",
@@ -1407,9 +1530,9 @@
      "blended_per_m": 3.6
     },
     {
-     "provider": "inference.net",
+     "provider": "Nex AGI",
      "speed_tok_s": 80.0,
-     "first_token_s": 0.69,
+     "first_token_s": 0.8,
      "in_per_m": 1.8,
      "out_per_m": 9.0,
      "context": "1.0M",
@@ -1417,9 +1540,9 @@
      "blended_per_m": 3.6
     },
     {
-     "provider": "inference.net",
-     "speed_tok_s": 73.0,
-     "first_token_s": 0.77,
+     "provider": "Particle AI",
+     "speed_tok_s": 70.0,
+     "first_token_s": 0.5,
      "in_per_m": 1.8,
      "out_per_m": 9.0,
      "context": "1.0M",
@@ -1428,8 +1551,8 @@
     },
     {
      "provider": "DigitalOcean",
-     "speed_tok_s": 72.0,
-     "first_token_s": 1.34,
+     "speed_tok_s": 83.0,
+     "first_token_s": 0.87,
      "in_per_m": 1.9,
      "out_per_m": 9.5,
      "context": "1.0M",
@@ -1438,8 +1561,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 62.0,
-     "first_token_s": 1.11,
+     "speed_tok_s": 48.0,
+     "first_token_s": 1.2,
      "in_per_m": 1.9,
      "out_per_m": 9.5,
      "context": "1.0M",
@@ -1449,7 +1572,7 @@
     {
      "provider": "AkashML",
      "speed_tok_s": 54.0,
-     "first_token_s": 2.29,
+     "first_token_s": 0.72,
      "in_per_m": 1.75,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1459,7 +1582,7 @@
     {
      "provider": "Makora",
      "speed_tok_s": 55.0,
-     "first_token_s": 1.32,
+     "first_token_s": 0.37,
      "in_per_m": 2.0,
      "out_per_m": 9.49,
      "context": "1.0M",
@@ -1468,8 +1591,8 @@
     },
     {
      "provider": "Modal",
-     "speed_tok_s": 96.0,
-     "first_token_s": 0.5,
+     "speed_tok_s": 133.0,
+     "first_token_s": 0.35,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1477,19 +1600,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "Reka AI",
-     "speed_tok_s": 94.0,
-     "first_token_s": 1.35,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 92.0,
-     "first_token_s": 0.62,
+     "speed_tok_s": 133.0,
+     "first_token_s": 0.46,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1498,8 +1611,8 @@
     },
     {
      "provider": "PrimaLabs",
-     "speed_tok_s": 89.0,
-     "first_token_s": 1.52,
+     "speed_tok_s": 120.0,
+     "first_token_s": 0.69,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1507,19 +1620,19 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "Doubleword",
-     "speed_tok_s": 83.0,
-     "first_token_s": 1.31,
+     "provider": "Baseten",
+     "speed_tok_s": 111.0,
+     "first_token_s": 0.53,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
-     "quant": "mxfp4",
+     "quant": "fp8",
      "blended_per_m": 4.0
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 78.0,
-     "first_token_s": 1.21,
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.65,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1527,19 +1640,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "River",
-     "speed_tok_s": 72.0,
-     "first_token_s": 1.01,
-     "in_per_m": 2.0,
-     "out_per_m": 10.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 4.0
-    },
-    {
-     "provider": "Fireworks",
-     "speed_tok_s": 47.0,
-     "first_token_s": 1.09,
+     "provider": "Reka AI",
+     "speed_tok_s": 82.0,
+     "first_token_s": 0.47,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1548,8 +1651,28 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 44.0,
-     "first_token_s": 1.31,
+     "speed_tok_s": 69.0,
+     "first_token_s": 0.62,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "Fireworks",
+     "speed_tok_s": 56.0,
+     "first_token_s": 1.1,
+     "in_per_m": 2.0,
+     "out_per_m": 10.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 4.0
+    },
+    {
+     "provider": "River",
+     "speed_tok_s": 45.0,
+     "first_token_s": 0.66,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1558,8 +1681,8 @@
     },
     {
      "provider": "Moonshot AI",
-     "speed_tok_s": 24.0,
-     "first_token_s": 3.29,
+     "speed_tok_s": 33.0,
+     "first_token_s": 3.62,
      "in_per_m": 2.0,
      "out_per_m": 10.0,
      "context": "1.0M",
@@ -1567,19 +1690,9 @@
      "blended_per_m": 4.0
     },
     {
-     "provider": "io.net",
-     "speed_tok_s": 89.0,
-     "first_token_s": 1.89,
-     "in_per_m": 2.28,
-     "out_per_m": 11.4,
-     "context": "600k",
-     "quant": "fp4",
-     "blended_per_m": 4.56
-    },
-    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 29.0,
-     "first_token_s": 1.46,
+     "speed_tok_s": 39.0,
+     "first_token_s": 0.83,
      "in_per_m": 2.3,
      "out_per_m": 11.5,
      "context": "1.0M",
@@ -1588,8 +1701,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 65.0,
-     "first_token_s": 1.28,
+     "speed_tok_s": 85.0,
+     "first_token_s": 0.64,
      "in_per_m": 2.5,
      "out_per_m": 12.5,
      "context": "1.0M",
@@ -1598,8 +1711,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 95.0,
-     "first_token_s": 0.64,
+     "speed_tok_s": 127.0,
+     "first_token_s": 0.29,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1608,8 +1721,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 88.0,
-     "first_token_s": 0.72,
+     "speed_tok_s": 119.0,
+     "first_token_s": 0.29,
      "in_per_m": 2.7,
      "out_per_m": 13.5,
      "context": "1.0M",
@@ -1618,8 +1731,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 146.0,
-     "first_token_s": 2.21,
+     "speed_tok_s": 191.0,
+     "first_token_s": 1.46,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.0M",
@@ -1628,8 +1741,8 @@
     },
     {
      "provider": "Moonshot AI",
-     "speed_tok_s": 58.0,
-     "first_token_s": 2.67,
+     "speed_tok_s": 128.0,
+     "first_token_s": 2.58,
      "in_per_m": 4.0,
      "out_per_m": 20.0,
      "context": "1.0M",
@@ -1638,8 +1751,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 65.0,
-     "first_token_s": 3.19,
+     "speed_tok_s": 112.0,
+     "first_token_s": 0.95,
      "in_per_m": 4.4,
      "out_per_m": 22.0,
      "context": "1.0M",
@@ -1648,8 +1761,8 @@
     },
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 52.0,
-     "first_token_s": 2.83,
+     "speed_tok_s": 72.0,
+     "first_token_s": 2.15,
      "in_per_m": 4.6,
      "out_per_m": 23.0,
      "context": "1.0M",
@@ -1670,8 +1783,9 @@
    "released_at": "2026-11-16",
    "freshness": {
     "score": 5,
-    "age_months": 0.4
+    "age_months": 0.6
    },
+   "description": "Qwen4 Max est un modèle milieu de gamme d'Alibaba (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 42.8, FrontierCode2 26.4, GPQA Diamond 94.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 42.8,
@@ -1699,8 +1813,8 @@
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 68.0,
-     "first_token_s": 1.92,
+     "speed_tok_s": 78.0,
+     "first_token_s": 1.84,
      "in_per_m": 1.43,
      "out_per_m": 4.28,
      "context": "1M",
@@ -1721,8 +1835,9 @@
    "released_at": "2026-09-21",
    "freshness": {
     "score": 4,
-    "age_months": 2.3
+    "age_months": 2.5
    },
+   "description": "Grok 4.7 est un modèle milieu de gamme de SpaceXAI (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 500k, très récent, coût modéré. Scores : AA Intelligence 46.5, FrontierCode2 28.9, GPQA Diamond 92.7.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 46.5,
@@ -1749,9 +1864,29 @@
    "self_host": null,
    "providers": [
     {
+     "provider": "SpaceXAI",
+     "speed_tok_s": 71.0,
+     "first_token_s": 1.49,
+     "in_per_m": 2.0,
+     "out_per_m": 6.0,
+     "context": "500k",
+     "quant": null,
+     "blended_per_m": 3.0
+    },
+    {
+     "provider": "SpaceXAI",
+     "speed_tok_s": 57.0,
+     "first_token_s": 2.06,
+     "in_per_m": 2.0,
+     "out_per_m": 6.0,
+     "context": "500k",
+     "quant": null,
+     "blended_per_m": 3.0
+    },
+    {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 133.0,
-     "first_token_s": 0.99,
+     "speed_tok_s": 8.0,
+     "first_token_s": 21.0,
      "in_per_m": 2.0,
      "out_per_m": 6.0,
      "context": "500k",
@@ -1760,43 +1895,13 @@
     },
     {
      "provider": "SpaceXAI",
-     "speed_tok_s": 72.0,
-     "first_token_s": 1.86,
-     "in_per_m": 2.0,
-     "out_per_m": 6.0,
+     "speed_tok_s": 105.0,
+     "first_token_s": 1.45,
+     "in_per_m": 2.2,
+     "out_per_m": 6.6,
      "context": "500k",
      "quant": null,
-     "blended_per_m": 3.0
-    },
-    {
-     "provider": "SpaceXAI",
-     "speed_tok_s": 68.0,
-     "first_token_s": 1.78,
-     "in_per_m": 2.0,
-     "out_per_m": 6.0,
-     "context": "500k",
-     "quant": null,
-     "blended_per_m": 3.0
-    },
-    {
-     "provider": "SpaceXAI",
-     "speed_tok_s": 88.0,
-     "first_token_s": 1.63,
-     "in_per_m": 4.0,
-     "out_per_m": 12.0,
-     "context": "500k",
-     "quant": null,
-     "blended_per_m": 6.0
-    },
-    {
-     "provider": "SpaceXAI",
-     "speed_tok_s": 79.0,
-     "first_token_s": 2.02,
-     "in_per_m": 4.0,
-     "out_per_m": 12.0,
-     "context": "500k",
-     "quant": null,
-     "blended_per_m": 6.0
+     "blended_per_m": 3.3
     }
    ]
   },
@@ -1812,8 +1917,9 @@
    "released_at": "2026-10-07",
    "freshness": {
     "score": 5,
-    "age_months": 1.7
+    "age_months": 1.9
    },
+   "description": "Claude Haiku 5.5 est un modèle milieu de gamme d'Anthropic (poids fermés). Il obtient de bons résultats en code correct, analyse avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 43.4, FrontierCode2 34.9, GPQA Diamond 89.7.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 43.4,
@@ -1841,28 +1947,8 @@
    "providers": [
     {
      "provider": "Azure",
-     "speed_tok_s": 174.0,
-     "first_token_s": 1.24,
-     "in_per_m": 0.1,
-     "out_per_m": 0.5,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.2
-    },
-    {
-     "provider": "Claude Platform on AWS",
-     "speed_tok_s": 163.0,
-     "first_token_s": 1.15,
-     "in_per_m": 0.1,
-     "out_per_m": 0.5,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.2
-    },
-    {
-     "provider": "Google Vertex",
-     "speed_tok_s": 157.0,
-     "first_token_s": 1.48,
+     "speed_tok_s": 204.0,
+     "first_token_s": 2.01,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1M",
@@ -1871,8 +1957,8 @@
     },
     {
      "provider": "Anthropic",
-     "speed_tok_s": 141.0,
-     "first_token_s": 1.13,
+     "speed_tok_s": 194.0,
+     "first_token_s": 2.47,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1M",
@@ -1880,9 +1966,9 @@
      "blended_per_m": 0.2
     },
     {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 112.0,
-     "first_token_s": 1.09,
+     "provider": "Claude Platform on AWS",
+     "speed_tok_s": 181.0,
+     "first_token_s": 1.51,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1M",
@@ -1891,7 +1977,37 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 180.0,
+     "speed_tok_s": 153.0,
+     "first_token_s": 1.1,
+     "in_per_m": 0.1,
+     "out_per_m": 0.5,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.2
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 140.0,
+     "first_token_s": 1.08,
+     "in_per_m": 0.1,
+     "out_per_m": 0.5,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.2
+    },
+    {
+     "provider": "Google Vertex",
+     "speed_tok_s": 198.0,
+     "first_token_s": 0.56,
+     "in_per_m": 0.11,
+     "out_per_m": 0.55,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.22
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 178.0,
      "first_token_s": 0.72,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
@@ -1901,8 +2017,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 139.0,
-     "first_token_s": 1.89,
+     "speed_tok_s": 165.0,
+     "first_token_s": 0.54,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
      "context": "1M",
@@ -1911,18 +2027,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 133.0,
-     "first_token_s": 0.94,
-     "in_per_m": 0.11,
-     "out_per_m": 0.55,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.22
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 107.0,
-     "first_token_s": 0.88,
+     "speed_tok_s": 147.0,
+     "first_token_s": 1.49,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
      "context": "1M",
@@ -1943,8 +2049,9 @@
    "released_at": "2026-09-22",
    "freshness": {
     "score": 4,
-    "age_months": 2.2
+    "age_months": 2.4
    },
+   "description": "GPT-6 Luna est un modèle milieu de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 38.1, FrontierCode2 25.2, GPQA Diamond 90.5.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 38.1,
@@ -1972,8 +2079,8 @@
    "providers": [
     {
      "provider": "OpenAI",
-     "speed_tok_s": 31.0,
-     "first_token_s": 7.81,
+     "speed_tok_s": 43.0,
+     "first_token_s": 5.25,
      "in_per_m": 0.05,
      "out_per_m": 0.25,
      "context": "1.1M",
@@ -1982,18 +2089,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 119.0,
-     "first_token_s": 1.25,
-     "in_per_m": 0.1,
-     "out_per_m": 0.5,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 0.2
-    },
-    {
-     "provider": "Amazon Bedrock",
-     "speed_tok_s": 99.0,
-     "first_token_s": 1.63,
+     "speed_tok_s": 121.0,
+     "first_token_s": 1.14,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1.1M",
@@ -2002,8 +2099,18 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 96.0,
-     "first_token_s": 1.64,
+     "speed_tok_s": 119.0,
+     "first_token_s": 1.84,
+     "in_per_m": 0.1,
+     "out_per_m": 0.5,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 0.2
+    },
+    {
+     "provider": "OpenAI",
+     "speed_tok_s": 113.0,
+     "first_token_s": 1.46,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1.1M",
@@ -2012,8 +2119,8 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 90.0,
-     "first_token_s": 2.79,
+     "speed_tok_s": 84.0,
+     "first_token_s": 2.16,
      "in_per_m": 0.1,
      "out_per_m": 0.5,
      "context": "1.1M",
@@ -2022,28 +2129,18 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 126.0,
-     "first_token_s": 0.89,
-     "in_per_m": 0.11,
-     "out_per_m": 0.55,
+     "speed_tok_s": 84.0,
+     "first_token_s": 1.52,
+     "in_per_m": 0.1,
+     "out_per_m": 0.5,
      "context": "1.1M",
      "quant": null,
-     "blended_per_m": 0.22
+     "blended_per_m": 0.2
     },
     {
-     "provider": "Google Vertex",
-     "speed_tok_s": 109.0,
-     "first_token_s": 1.51,
-     "in_per_m": 0.11,
-     "out_per_m": 0.55,
-     "context": "1.1M",
-     "quant": null,
-     "blended_per_m": 0.22
-    },
-    {
-     "provider": "Azure",
-     "speed_tok_s": 88.0,
-     "first_token_s": 2.85,
+     "provider": "Amazon Bedrock",
+     "speed_tok_s": 112.0,
+     "first_token_s": 0.78,
      "in_per_m": 0.11,
      "out_per_m": 0.55,
      "context": "1.1M",
@@ -2052,8 +2149,18 @@
     },
     {
      "provider": "Azure",
-     "speed_tok_s": 81.0,
-     "first_token_s": 1.07,
+     "speed_tok_s": 84.0,
+     "first_token_s": 2.42,
+     "in_per_m": 0.11,
+     "out_per_m": 0.55,
+     "context": "1.1M",
+     "quant": null,
+     "blended_per_m": 0.22
+    },
+    {
+     "provider": "Azure",
+     "speed_tok_s": 77.0,
+     "first_token_s": 1.21,
      "in_per_m": 0.12,
      "out_per_m": 0.6,
      "context": "1.1M",
@@ -2062,8 +2169,8 @@
     },
     {
      "provider": "OpenAI",
-     "speed_tok_s": 135.0,
-     "first_token_s": 0.82,
+     "speed_tok_s": 185.0,
+     "first_token_s": 0.25,
      "in_per_m": 0.2,
      "out_per_m": 1.0,
      "context": "1.1M",
@@ -2084,8 +2191,9 @@
    "released_at": "2026-10-06",
    "freshness": {
     "score": 5,
-    "age_months": 1.8
+    "age_months": 2.0
    },
+   "description": "Mistral Large 4 est un modèle milieu de gamme de Mistral AI (poids ouverts). Il obtient de bons résultats en analyse avec contexte 1M, très récent, bas coût. Scores : AA Intelligence 38.4, FrontierCode2 15.0, GPQA Diamond 88.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 38.4,
@@ -2113,8 +2221,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 74.0,
-     "first_token_s": 1.12,
+     "speed_tok_s": 104.0,
+     "first_token_s": 0.94,
      "in_per_m": 0.7,
      "out_per_m": 2.1,
      "context": "1.0M",
@@ -2123,8 +2231,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 64.0,
-     "first_token_s": 1.6,
+     "speed_tok_s": 108.0,
+     "first_token_s": 1.12,
      "in_per_m": 0.77,
      "out_per_m": 2.31,
      "context": "524k",
@@ -2145,8 +2253,9 @@
    "released_at": "2026-09-10",
    "freshness": {
     "score": 4,
-    "age_months": 2.6
+    "age_months": 2.8
    },
+   "description": "DeepSeek V4.1 Flash est un modèle milieu de gamme de DeepSeek (poids ouverts). Il obtient de bons résultats en analyse avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 39.5, GPQA Diamond 89.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 39.5,
@@ -2161,27 +2270,47 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.051,
-    "out_per_m": 0.567,
-    "blended_per_m": 0.18,
-    "perf_per_dollar": 219.4444
+    "in_per_m": 0.0503,
+    "out_per_m": 0.48,
+    "blended_per_m": 0.157725,
+    "perf_per_dollar": 250.4359
    },
    "self_host": null,
    "providers": [
     {
      "provider": "Baidu Qianfan",
-     "speed_tok_s": 76.0,
-     "first_token_s": 0.86,
-     "in_per_m": 0.051,
-     "out_per_m": 0.203,
+     "speed_tok_s": 108.0,
+     "first_token_s": 1.09,
+     "in_per_m": 0.05,
+     "out_per_m": 0.2,
      "context": "1.0M",
      "quant": "fp8",
-     "blended_per_m": 0.089
+     "blended_per_m": 0.0875
+    },
+    {
+     "provider": "Wafer",
+     "speed_tok_s": 190.0,
+     "first_token_s": 0.18,
+     "in_per_m": 0.05,
+     "out_per_m": 0.48,
+     "context": "1.0M",
+     "quant": "mxfp4",
+     "blended_per_m": 0.1575
+    },
+    {
+     "provider": "Alibaba Cloud Int.",
+     "speed_tok_s": 62.0,
+     "first_token_s": 0.73,
+     "in_per_m": 0.09,
+     "out_per_m": 0.36,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 0.1575
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 91.0,
-     "first_token_s": 1.31,
+     "speed_tok_s": 128.0,
+     "first_token_s": 1.19,
      "in_per_m": 0.112,
      "out_per_m": 0.336,
      "context": "1.0M",
@@ -2189,29 +2318,9 @@
      "blended_per_m": 0.168
     },
     {
-     "provider": "Wafer",
-     "speed_tok_s": 276.0,
-     "first_token_s": 0.26,
-     "in_per_m": 0.051,
-     "out_per_m": 0.567,
-     "context": "1.0M",
-     "quant": "mxfp4",
-     "blended_per_m": 0.18
-    },
-    {
-     "provider": "Open Inference",
-     "speed_tok_s": 177.0,
-     "first_token_s": 0.72,
-     "in_per_m": 0.06,
-     "out_per_m": 0.6,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 0.195
-    },
-    {
      "provider": "River",
-     "speed_tok_s": 184.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 169.0,
+     "first_token_s": 0.48,
      "in_per_m": 0.12,
      "out_per_m": 0.48,
      "context": "1.0M",
@@ -2220,8 +2329,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 114.0,
-     "first_token_s": 0.64,
+     "speed_tok_s": 143.0,
+     "first_token_s": 0.4,
      "in_per_m": 0.14,
      "out_per_m": 0.42,
      "context": "1.0M",
@@ -2230,8 +2339,8 @@
     },
     {
      "provider": "Relace",
-     "speed_tok_s": 182.0,
-     "first_token_s": 0.64,
+     "speed_tok_s": 186.0,
+     "first_token_s": 0.52,
      "in_per_m": 0.12,
      "out_per_m": 0.5,
      "context": "1.0M",
@@ -2240,8 +2349,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 162.0,
-     "first_token_s": 0.22,
+     "speed_tok_s": 142.0,
+     "first_token_s": 0.19,
      "in_per_m": 0.103,
      "out_per_m": 0.6,
      "context": "1.0M",
@@ -2250,8 +2359,8 @@
     },
     {
      "provider": "inference.net",
-     "speed_tok_s": 139.0,
-     "first_token_s": 0.23,
+     "speed_tok_s": 115.0,
+     "first_token_s": 0.2,
      "in_per_m": 0.103,
      "out_per_m": 0.6,
      "context": "1.0M",
@@ -2260,8 +2369,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 205.0,
-     "first_token_s": 0.54,
+     "speed_tok_s": 258.0,
+     "first_token_s": 0.55,
      "in_per_m": 0.13,
      "out_per_m": 0.59,
      "context": "1.0M",
@@ -2270,8 +2379,8 @@
     },
     {
      "provider": "Reka AI",
-     "speed_tok_s": 127.0,
-     "first_token_s": 0.18,
+     "speed_tok_s": 99.0,
+     "first_token_s": 0.21,
      "in_per_m": 0.12,
      "out_per_m": 0.64,
      "context": "1.0M",
@@ -2279,49 +2388,19 @@
      "blended_per_m": 0.25
     },
     {
-     "provider": "StreamLake",
-     "speed_tok_s": 83.0,
-     "first_token_s": 1.02,
-     "in_per_m": 0.147,
-     "out_per_m": 0.588,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.25725
-    },
-    {
      "provider": "Fireworks Spot",
-     "speed_tok_s": 109.0,
-     "first_token_s": 0.68,
+     "speed_tok_s": 152.0,
+     "first_token_s": 0.31,
      "in_per_m": 0.15,
      "out_per_m": 0.6,
      "context": "1.0M",
      "quant": null,
      "blended_per_m": 0.2625
-    },
-    {
-     "provider": "NovitaAI",
-     "speed_tok_s": 86.0,
-     "first_token_s": 0.68,
-     "in_per_m": 0.15,
-     "out_per_m": 0.6,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.2625
-    },
-    {
-     "provider": "Cloudflare",
-     "speed_tok_s": 113.0,
-     "first_token_s": 1.18,
-     "in_per_m": 0.1,
-     "out_per_m": 0.9,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 0.3
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 301.0,
-     "first_token_s": 0.26,
+     "speed_tok_s": 196.0,
+     "first_token_s": 0.18,
      "in_per_m": 0.19,
      "out_per_m": 0.65,
      "context": "1.0M",
@@ -2330,8 +2409,8 @@
     },
     {
      "provider": "Cohere",
-     "speed_tok_s": 160.0,
-     "first_token_s": 0.39,
+     "speed_tok_s": 190.0,
+     "first_token_s": 0.41,
      "in_per_m": 0.195,
      "out_per_m": 0.66,
      "context": "1.0M",
@@ -2339,19 +2418,9 @@
      "blended_per_m": 0.31125
     },
     {
-     "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 103.0,
-     "first_token_s": 0.7,
-     "in_per_m": 0.18,
-     "out_per_m": 0.72,
-     "context": "1M",
-     "quant": null,
-     "blended_per_m": 0.315
-    },
-    {
      "provider": "DeepInfra",
-     "speed_tok_s": 89.0,
-     "first_token_s": 0.9,
+     "speed_tok_s": 160.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.21,
      "out_per_m": 0.63,
      "context": "1.0M",
@@ -2360,8 +2429,8 @@
     },
     {
      "provider": "Ionstream",
-     "speed_tok_s": 158.0,
-     "first_token_s": 0.24,
+     "speed_tok_s": 165.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.2,
      "out_per_m": 0.7,
      "context": "1.0M",
@@ -2370,28 +2439,18 @@
     },
     {
      "provider": "Crusoe",
-     "speed_tok_s": 213.0,
-     "first_token_s": 0.35,
-     "in_per_m": 0.189,
-     "out_per_m": 0.78,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.33675
-    },
-    {
-     "provider": "Mancer",
-     "speed_tok_s": 74.0,
-     "first_token_s": 0.78,
+     "speed_tok_s": 258.0,
+     "first_token_s": 0.47,
      "in_per_m": 0.212,
-     "out_per_m": 0.75,
+     "out_per_m": 0.876,
      "context": "1.0M",
      "quant": "fp8",
-     "blended_per_m": 0.3465
+     "blended_per_m": 0.378
     },
     {
      "provider": "DigitalOcean",
-     "speed_tok_s": 203.0,
-     "first_token_s": 0.6,
+     "speed_tok_s": 205.0,
+     "first_token_s": 0.62,
      "in_per_m": 0.225,
      "out_per_m": 0.9,
      "context": "1.0M",
@@ -2399,19 +2458,9 @@
      "blended_per_m": 0.39375
     },
     {
-     "provider": "Nebius Token Factory",
-     "speed_tok_s": 183.0,
-     "first_token_s": 0.6,
-     "in_per_m": 0.24,
-     "out_per_m": 0.96,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.42
-    },
-    {
      "provider": "Makora",
-     "speed_tok_s": 170.0,
-     "first_token_s": 0.92,
+     "speed_tok_s": 160.0,
+     "first_token_s": 0.68,
      "in_per_m": 0.26,
      "out_per_m": 1.17,
      "context": "1.0M",
@@ -2419,19 +2468,9 @@
      "blended_per_m": 0.4875
     },
     {
-     "provider": "Baseten",
-     "speed_tok_s": 255.0,
-     "first_token_s": 0.44,
-     "in_per_m": 0.3,
-     "out_per_m": 1.2,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 0.525
-    },
-    {
      "provider": "Together",
-     "speed_tok_s": 238.0,
-     "first_token_s": 0.23,
+     "speed_tok_s": 297.0,
+     "first_token_s": 0.21,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2440,8 +2479,18 @@
     },
     {
      "provider": "Baseten",
-     "speed_tok_s": 223.0,
-     "first_token_s": 0.57,
+     "speed_tok_s": 218.0,
+     "first_token_s": 0.54,
+     "in_per_m": 0.3,
+     "out_per_m": 1.2,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 0.525
+    },
+    {
+     "provider": "Baseten",
+     "speed_tok_s": 207.0,
+     "first_token_s": 0.51,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2450,8 +2499,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 216.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 187.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2460,8 +2509,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 204.0,
-     "first_token_s": 0.85,
+     "speed_tok_s": 173.0,
+     "first_token_s": 0.71,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1M",
@@ -2469,9 +2518,19 @@
      "blended_per_m": 0.525
     },
     {
+     "provider": "Featherless",
+     "speed_tok_s": 169.0,
+     "first_token_s": 0.85,
+     "in_per_m": 0.3,
+     "out_per_m": 1.2,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.525
+    },
+    {
      "provider": "Fireworks",
-     "speed_tok_s": 175.0,
-     "first_token_s": 0.44,
+     "speed_tok_s": 166.0,
+     "first_token_s": 0.43,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2480,8 +2539,8 @@
     },
     {
      "provider": "Modal",
-     "speed_tok_s": 165.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 110.0,
+     "first_token_s": 0.4,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2490,8 +2549,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 138.0,
-     "first_token_s": 0.48,
+     "speed_tok_s": 79.0,
+     "first_token_s": 0.55,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2499,19 +2558,9 @@
      "blended_per_m": 0.525
     },
     {
-     "provider": "Featherless",
-     "speed_tok_s": 98.0,
-     "first_token_s": 1.16,
-     "in_per_m": 0.3,
-     "out_per_m": 1.2,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.525
-    },
-    {
      "provider": "SiliconFlow",
-     "speed_tok_s": 43.0,
-     "first_token_s": 1.81,
+     "speed_tok_s": 32.0,
+     "first_token_s": 1.58,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "1.0M",
@@ -2520,8 +2569,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 305.0,
-     "first_token_s": 0.18,
+     "speed_tok_s": 302.0,
+     "first_token_s": 0.23,
      "in_per_m": 0.375,
      "out_per_m": 1.5,
      "context": "1.0M",
@@ -2530,8 +2579,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 215.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 175.0,
+     "first_token_s": 0.41,
      "in_per_m": 0.45,
      "out_per_m": 1.8,
      "context": "1.0M",
@@ -2540,8 +2589,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 196.0,
-     "first_token_s": 0.29,
+     "speed_tok_s": 155.0,
+     "first_token_s": 0.35,
      "in_per_m": 0.45,
      "out_per_m": 1.8,
      "context": "1.0M",
@@ -2562,8 +2611,9 @@
    "released_at": "2026-03-10",
    "freshness": {
     "score": 3,
-    "age_months": 8.7
+    "age_months": 8.9
    },
+   "description": "Qwen3.5 9B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, 9B params, très bas coût. Scores : AA Intelligence 13.3, GPQA Diamond 79.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 13.3,
@@ -2595,38 +2645,48 @@
    "providers": [
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 53.0,
-     "first_token_s": 0.54,
-     "in_per_m": 0.077,
-     "out_per_m": 0.113,
+     "speed_tok_s": 154.0,
+     "first_token_s": 0.12,
+     "in_per_m": 0.034,
+     "out_per_m": 0.05,
      "context": "262k",
      "quant": "bf16",
-     "blended_per_m": 0.086
+     "blended_per_m": 0.038
     },
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 64.0,
-     "first_token_s": 0.52,
-     "in_per_m": 0.08,
-     "out_per_m": 0.13,
+     "speed_tok_s": 86.0,
+     "first_token_s": 0.34,
+     "in_per_m": 0.076,
+     "out_per_m": 0.112,
      "context": "262k",
      "quant": "fp4",
-     "blended_per_m": 0.0925
+     "blended_per_m": 0.085
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 40.0,
-     "first_token_s": 0.44,
-     "in_per_m": 0.1,
-     "out_per_m": 0.15,
+     "speed_tok_s": 27.0,
+     "first_token_s": 0.89,
+     "in_per_m": 0.08,
+     "out_per_m": 0.12,
      "context": "262k",
      "quant": "bf16",
-     "blended_per_m": 0.1125
+     "blended_per_m": 0.09
+    },
+    {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 128.0,
+     "first_token_s": 0.28,
+     "in_per_m": 0.081,
+     "out_per_m": 0.119,
+     "context": "262k",
+     "quant": "bf16",
+     "blended_per_m": 0.0905
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 29.0,
-     "first_token_s": 1.28,
+     "speed_tok_s": 38.0,
+     "first_token_s": 0.73,
      "in_per_m": 0.1,
      "out_per_m": 0.15,
      "context": "262k",
@@ -2634,9 +2694,19 @@
      "blended_per_m": 0.1125
     },
     {
+     "provider": "DeepInfra",
+     "speed_tok_s": 24.0,
+     "first_token_s": 0.66,
+     "in_per_m": 0.1,
+     "out_per_m": 0.15,
+     "context": "262k",
+     "quant": "bf16",
+     "blended_per_m": 0.1125
+    },
+    {
      "provider": "Parasail",
-     "speed_tok_s": 96.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.63,
      "in_per_m": 0.1,
      "out_per_m": 0.25,
      "context": "262k",
@@ -2645,8 +2715,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 30.0,
-     "first_token_s": 0.47,
+     "speed_tok_s": 14.0,
+     "first_token_s": 0.62,
      "in_per_m": 0.15,
      "out_per_m": 0.225,
      "context": "262k",
@@ -2655,8 +2725,8 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 126.0,
-     "first_token_s": 0.31,
+     "speed_tok_s": 178.0,
+     "first_token_s": 0.14,
      "in_per_m": 0.17,
      "out_per_m": 0.25,
      "context": "262k",
@@ -2665,8 +2735,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 117.0,
-     "first_token_s": 0.17,
+     "speed_tok_s": 143.0,
+     "first_token_s": 0.11,
      "in_per_m": 0.17,
      "out_per_m": 0.25,
      "context": "262k",
@@ -2687,8 +2757,9 @@
    "released_at": "2026-08-14",
    "freshness": {
     "score": 4,
-    "age_months": 3.5
+    "age_months": 3.7
    },
+   "description": "Qwen3.8 27B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 1M, 27B params, très récent, bas coût. Scores : AA Intelligence 33.7, FrontierCode2 14.9.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 33.7,
@@ -2720,18 +2791,18 @@
    "providers": [
     {
      "provider": "Chutes",
-     "speed_tok_s": 45.0,
-     "first_token_s": 2.57,
-     "in_per_m": 0.039,
-     "out_per_m": 1.25,
+     "speed_tok_s": 46.0,
+     "first_token_s": 1.92,
+     "in_per_m": 0.023,
+     "out_per_m": 0.75,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.34175
+     "blended_per_m": 0.20475
     },
     {
      "provider": "NEAR AI",
-     "speed_tok_s": 96.0,
-     "first_token_s": 0.55,
+     "speed_tok_s": 86.0,
+     "first_token_s": 1.3,
      "in_per_m": 0.04,
      "out_per_m": 1.35,
      "context": "262k",
@@ -2740,8 +2811,8 @@
     },
     {
      "provider": "StreamLake",
-     "speed_tok_s": 84.0,
-     "first_token_s": 0.85,
+     "speed_tok_s": 48.0,
+     "first_token_s": 0.75,
      "in_per_m": 0.175,
      "out_per_m": 1.05,
      "context": "1.0M",
@@ -2750,8 +2821,8 @@
     },
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 25.0,
-     "first_token_s": 1.83,
+     "speed_tok_s": 30.0,
+     "first_token_s": 1.49,
      "in_per_m": 0.035,
      "out_per_m": 1.5,
      "context": "262k",
@@ -2760,8 +2831,8 @@
     },
     {
      "provider": "Tenstorrent",
-     "speed_tok_s": 134.0,
-     "first_token_s": 0.51,
+     "speed_tok_s": 93.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.13,
      "out_per_m": 1.4,
      "context": "262k",
@@ -2769,19 +2840,19 @@
      "blended_per_m": 0.4475
     },
     {
-     "provider": "Mancer",
-     "speed_tok_s": 82.0,
-     "first_token_s": 1.3,
-     "in_per_m": 0.125,
-     "out_per_m": 1.5,
+     "provider": "Prime Intellect",
+     "speed_tok_s": 184.0,
+     "first_token_s": 0.34,
+     "in_per_m": 0.053,
+     "out_per_m": 1.74,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.46875
+     "blended_per_m": 0.47475
     },
     {
      "provider": "Ionstream",
-     "speed_tok_s": 60.0,
-     "first_token_s": 0.47,
+     "speed_tok_s": 16.0,
+     "first_token_s": 0.58,
      "in_per_m": 0.04,
      "out_per_m": 1.95,
      "context": "262k",
@@ -2789,19 +2860,19 @@
      "blended_per_m": 0.5175
     },
     {
-     "provider": "Prime Intellect",
-     "speed_tok_s": 117.0,
-     "first_token_s": 0.4,
-     "in_per_m": 0.06,
-     "out_per_m": 1.95,
+     "provider": "Reka AI",
+     "speed_tok_s": 146.0,
+     "first_token_s": 0.36,
+     "in_per_m": 0.2,
+     "out_per_m": 1.5,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.5325
+     "blended_per_m": 0.525
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 386.0,
-     "first_token_s": 0.49,
+     "speed_tok_s": 291.0,
+     "first_token_s": 0.35,
      "in_per_m": 0.06,
      "out_per_m": 1.96,
      "context": "262k",
@@ -2810,8 +2881,8 @@
     },
     {
      "provider": "River",
-     "speed_tok_s": 184.0,
-     "first_token_s": 0.7,
+     "speed_tok_s": 162.0,
+     "first_token_s": 0.66,
      "in_per_m": 0.1,
      "out_per_m": 2.0,
      "context": "262k",
@@ -2820,8 +2891,8 @@
     },
     {
      "provider": "Pearl Research",
-     "speed_tok_s": 128.0,
-     "first_token_s": 1.13,
+     "speed_tok_s": 71.0,
+     "first_token_s": 1.55,
      "in_per_m": 0.1,
      "out_per_m": 2.0,
      "context": "262k",
@@ -2830,8 +2901,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 48.0,
-     "first_token_s": 0.6,
+     "speed_tok_s": 46.0,
+     "first_token_s": 0.47,
      "in_per_m": 0.15,
      "out_per_m": 1.88,
      "context": "262k",
@@ -2840,8 +2911,8 @@
     },
     {
      "provider": "Modal",
-     "speed_tok_s": 130.0,
-     "first_token_s": 1.28,
+     "speed_tok_s": 161.0,
+     "first_token_s": 0.34,
      "in_per_m": 0.04,
      "out_per_m": 2.3,
      "context": "262k",
@@ -2850,8 +2921,8 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 36.0,
-     "first_token_s": 0.62,
+     "speed_tok_s": 64.0,
+     "first_token_s": 0.35,
      "in_per_m": 0.225,
      "out_per_m": 1.98,
      "context": "262k",
@@ -2860,18 +2931,18 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 18.0,
-     "first_token_s": 3.57,
+     "speed_tok_s": 102.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.231,
-     "out_per_m": 2.12,
+     "out_per_m": 2.11,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.70325
+     "blended_per_m": 0.70075
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 104.0,
-     "first_token_s": 0.66,
+     "speed_tok_s": 95.0,
+     "first_token_s": 0.38,
      "in_per_m": 0.24,
      "out_per_m": 2.2,
      "context": "262k",
@@ -2879,19 +2950,9 @@
      "blended_per_m": 0.73
     },
     {
-     "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 242.0,
-     "first_token_s": 0.22,
-     "in_per_m": 0.2,
-     "out_per_m": 2.5,
-     "context": "262k",
-     "quant": "fp4",
-     "blended_per_m": 0.775
-    },
-    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 62.0,
-     "first_token_s": 0.76,
+     "speed_tok_s": 87.0,
+     "first_token_s": 3.77,
      "in_per_m": 0.425,
      "out_per_m": 2.55,
      "context": "1M",
@@ -2900,8 +2961,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 31.0,
-     "first_token_s": 0.81,
+     "speed_tok_s": 25.0,
+     "first_token_s": 0.67,
      "in_per_m": 0.425,
      "out_per_m": 2.55,
      "context": "262k",
@@ -2910,8 +2971,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 66.0,
-     "first_token_s": 0.37,
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.23,
      "in_per_m": 0.4,
      "out_per_m": 3.0,
      "context": "262k",
@@ -2920,8 +2981,8 @@
     },
     {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 203.0,
-     "first_token_s": 0.61,
+     "speed_tok_s": 187.0,
+     "first_token_s": 0.64,
      "in_per_m": 0.45,
      "out_per_m": 3.0,
      "context": "1M",
@@ -2930,8 +2991,8 @@
     },
     {
      "provider": "Cerebras",
-     "speed_tok_s": 406.0,
-     "first_token_s": 0.28,
+     "speed_tok_s": 482.0,
+     "first_token_s": 0.24,
      "in_per_m": 0.99,
      "out_per_m": 1.49,
      "context": "66k",
@@ -2939,19 +3000,9 @@
      "blended_per_m": 1.115
     },
     {
-     "provider": "Reka AI",
-     "speed_tok_s": 193.0,
-     "first_token_s": 0.81,
-     "in_per_m": 0.45,
-     "out_per_m": 3.2,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 1.1375
-    },
-    {
      "provider": "Prime Intellect",
-     "speed_tok_s": 95.0,
-     "first_token_s": 1.2,
+     "speed_tok_s": 138.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.45,
      "out_per_m": 3.2,
      "context": "262k",
@@ -2960,8 +3011,8 @@
     },
     {
      "provider": "Cloudflare",
-     "speed_tok_s": 25.0,
-     "first_token_s": 5.49,
+     "speed_tok_s": 43.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.45,
      "out_per_m": 3.2,
      "context": "262k",
@@ -2982,8 +3033,9 @@
    "released_at": "2026-02-25",
    "freshness": {
     "score": 3,
-    "age_months": 9.1
+    "age_months": 9.3
    },
+   "description": "Qwen3.5 35B A3B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 19.3, GPQA Diamond 83.5.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 19.3,
@@ -3015,8 +3067,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 60.0,
-     "first_token_s": 1.46,
+     "speed_tok_s": 80.0,
+     "first_token_s": 1.47,
      "in_per_m": 0.065,
      "out_per_m": 0.75,
      "context": "262k",
@@ -3025,8 +3077,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 74.0,
-     "first_token_s": 0.47,
+     "speed_tok_s": 50.0,
+     "first_token_s": 0.44,
      "in_per_m": 0.14,
      "out_per_m": 1.0,
      "context": "262k",
@@ -3034,19 +3086,9 @@
      "blended_per_m": 0.355
     },
     {
-     "provider": "Parasail",
-     "speed_tok_s": 156.0,
-     "first_token_s": 0.6,
-     "in_per_m": 0.15,
-     "out_per_m": 1.0,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.3625
-    },
-    {
      "provider": "Venice",
-     "speed_tok_s": 102.0,
-     "first_token_s": 0.78,
+     "speed_tok_s": 138.0,
+     "first_token_s": 0.94,
      "in_per_m": 0.15,
      "out_per_m": 1.0,
      "context": "256k",
@@ -3054,9 +3096,19 @@
      "blended_per_m": 0.3625
     },
     {
+     "provider": "Parasail",
+     "speed_tok_s": 115.0,
+     "first_token_s": 0.94,
+     "in_per_m": 0.15,
+     "out_per_m": 1.0,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.3625
+    },
+    {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 105.0,
-     "first_token_s": 0.59,
+     "speed_tok_s": 128.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.163,
      "out_per_m": 1.3,
      "context": "262k",
@@ -3065,8 +3117,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 48.0,
-     "first_token_s": 0.76,
+     "speed_tok_s": 46.0,
+     "first_token_s": 0.93,
      "in_per_m": 0.24,
      "out_per_m": 1.8,
      "context": "262k",
@@ -3087,8 +3139,9 @@
    "released_at": "2026-02-25",
    "freshness": {
     "score": 3,
-    "age_months": 9.1
+    "age_months": 9.3
    },
+   "description": "Qwen3.5 122B A10B est un modèle haut de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (10B actifs/122B total), bas coût. Scores : AA Intelligence 17.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 17.8,
@@ -3116,8 +3169,8 @@
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 127.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 61.0,
+     "first_token_s": 1.02,
      "in_per_m": 0.26,
      "out_per_m": 2.08,
      "context": "262k",
@@ -3138,8 +3191,9 @@
    "released_at": "2026-04-02",
    "freshness": {
     "score": 3,
-    "age_months": 7.9
+    "age_months": 8.1
    },
+   "description": "Gemma 4 31B est un modèle milieu de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, 30.7B params, très bas coût. Scores : AA Intelligence 14.7, GPQA Diamond 75.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 14.7,
@@ -3174,19 +3228,19 @@
    },
    "providers": [
     {
-     "provider": "Prime Intellect",
-     "speed_tok_s": 26.0,
-     "first_token_s": 0.41,
-     "in_per_m": 0.105,
-     "out_per_m": 0.176,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.12275
+     "provider": "Chutes",
+     "speed_tok_s": 19.0,
+     "first_token_s": 2.45,
+     "in_per_m": 0.072,
+     "out_per_m": 0.222,
+     "context": "131k",
+     "quant": "fp4",
+     "blended_per_m": 0.1095
     },
     {
      "provider": "KT",
-     "speed_tok_s": 114.0,
-     "first_token_s": 0.64,
+     "speed_tok_s": 138.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.1,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3195,8 +3249,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 66.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 67.0,
+     "first_token_s": 0.27,
      "in_per_m": 0.1,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3204,9 +3258,19 @@
      "blended_per_m": 0.16
     },
     {
+     "provider": "Open Inference",
+     "speed_tok_s": 45.0,
+     "first_token_s": 0.98,
+     "in_per_m": 0.1,
+     "out_per_m": 0.34,
+     "context": "66k",
+     "quant": "bf16",
+     "blended_per_m": 0.16
+    },
+    {
      "provider": "Nextbit",
-     "speed_tok_s": 105.0,
-     "first_token_s": 0.41,
+     "speed_tok_s": 112.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.125,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3215,8 +3279,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 42.0,
-     "first_token_s": 0.65,
+     "speed_tok_s": 33.0,
+     "first_token_s": 0.74,
      "in_per_m": 0.12,
      "out_per_m": 0.36,
      "context": "256k",
@@ -3224,19 +3288,9 @@
      "blended_per_m": 0.18
     },
     {
-     "provider": "Chutes",
-     "speed_tok_s": 21.0,
-     "first_token_s": 2.48,
-     "in_per_m": 0.12,
-     "out_per_m": 0.37,
-     "context": "131k",
-     "quant": "fp4",
-     "blended_per_m": 0.1825
-    },
-    {
      "provider": "DeepInfra (fp8)",
-     "speed_tok_s": 26.0,
-     "first_token_s": 1.35,
+     "speed_tok_s": 28.0,
+     "first_token_s": 1.16,
      "in_per_m": 0.16,
      "out_per_m": 0.32,
      "context": "262k",
@@ -3245,8 +3299,8 @@
     },
     {
      "provider": "Friendli",
-     "speed_tok_s": 98.0,
-     "first_token_s": 0.4,
+     "speed_tok_s": 124.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.14,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3255,18 +3309,18 @@
     },
     {
      "provider": "Crusoe",
-     "speed_tok_s": 34.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 88.0,
+     "first_token_s": 0.34,
      "in_per_m": 0.14,
      "out_per_m": 0.4,
      "context": "260k",
-     "quant": "bf16",
+     "quant": null,
      "blended_per_m": 0.205
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 45.0,
-     "first_token_s": 0.68,
+     "speed_tok_s": 34.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.15,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3275,8 +3329,8 @@
     },
     {
      "provider": "DeepInfra (fp4)",
-     "speed_tok_s": 54.0,
-     "first_token_s": 0.41,
+     "speed_tok_s": 55.0,
+     "first_token_s": 0.54,
      "in_per_m": 0.135,
      "out_per_m": 0.51,
      "context": "262k",
@@ -3284,9 +3338,19 @@
      "blended_per_m": 0.22875
     },
     {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 49.0,
+     "first_token_s": 2.62,
+     "in_per_m": 0.2,
+     "out_per_m": 0.335,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.23375
+    },
+    {
      "provider": "DeepInfra (fp8)",
-     "speed_tok_s": 22.0,
-     "first_token_s": 0.77,
+     "speed_tok_s": 18.0,
+     "first_token_s": 0.93,
      "in_per_m": 0.2,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3295,8 +3359,8 @@
     },
     {
      "provider": "Modal",
-     "speed_tok_s": 137.0,
-     "first_token_s": 0.65,
+     "speed_tok_s": 169.0,
+     "first_token_s": 0.22,
      "in_per_m": 0.34,
      "out_per_m": 0.1,
      "context": "131k",
@@ -3305,8 +3369,8 @@
     },
     {
      "provider": "DeepInfra (fp8)",
-     "speed_tok_s": 23.0,
-     "first_token_s": 0.68,
+     "speed_tok_s": 18.0,
+     "first_token_s": 0.8,
      "in_per_m": 0.3,
      "out_per_m": 0.6,
      "context": "262k",
@@ -3315,8 +3379,8 @@
     },
     {
      "provider": "SambaNova",
-     "speed_tok_s": 158.0,
-     "first_token_s": 1.68,
+     "speed_tok_s": 147.0,
+     "first_token_s": 5.15,
      "in_per_m": 0.38,
      "out_per_m": 1.15,
      "context": "131k",
@@ -3324,19 +3388,9 @@
      "blended_per_m": 0.5725
     },
     {
-     "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 223.0,
-     "first_token_s": 0.13,
-     "in_per_m": 0.75,
-     "out_per_m": 1.0,
-     "context": "262k",
-     "quant": "fp4",
-     "blended_per_m": 0.8125
-    },
-    {
      "provider": "SiliconFlow",
-     "speed_tok_s": 44.0,
-     "first_token_s": 0.71,
+     "speed_tok_s": 57.0,
+     "first_token_s": 0.44,
      "in_per_m": 0.75,
      "out_per_m": 1.0,
      "context": "262k",
@@ -3357,8 +3411,9 @@
    "released_at": "2026-04-03",
    "freshness": {
     "score": 3,
-    "age_months": 7.9
+    "age_months": 8.1
    },
+   "description": "Gemma 4 26B A4B est un modèle milieu de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3.8B actifs/25.2B total), très bas coût. Scores : AA Intelligence 16.7, GPQA Diamond 73.2.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 16.7,
@@ -3393,29 +3448,29 @@
    },
    "providers": [
     {
-     "provider": "Prime Intellect",
-     "speed_tok_s": 86.0,
-     "first_token_s": 0.38,
-     "in_per_m": 0.05,
-     "out_per_m": 0.18,
-     "context": "262k",
-     "quant": "bf16",
-     "blended_per_m": 0.0825
-    },
-    {
      "provider": "Darkbloom",
-     "speed_tok_s": 64.0,
-     "first_token_s": 0.53,
-     "in_per_m": 0.05,
-     "out_per_m": 0.19,
+     "speed_tok_s": 75.0,
+     "first_token_s": 0.34,
+     "in_per_m": 0.047,
+     "out_per_m": 0.17,
      "context": "262k",
      "quant": "int4",
-     "blended_per_m": 0.085
+     "blended_per_m": 0.07775
+    },
+    {
+     "provider": "Prime Intellect",
+     "speed_tok_s": 158.0,
+     "first_token_s": 0.26,
+     "in_per_m": 0.048,
+     "out_per_m": 0.174,
+     "context": "262k",
+     "quant": "bf16",
+     "blended_per_m": 0.0795
     },
     {
      "provider": "Nextbit",
-     "speed_tok_s": 136.0,
-     "first_token_s": 0.31,
+     "speed_tok_s": 142.0,
+     "first_token_s": 0.23,
      "in_per_m": 0.068,
      "out_per_m": 0.225,
      "context": "262k",
@@ -3424,8 +3479,8 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 115.0,
-     "first_token_s": 0.52,
+     "speed_tok_s": 117.0,
+     "first_token_s": 0.43,
      "in_per_m": 0.07,
      "out_per_m": 0.24,
      "context": "131k",
@@ -3434,28 +3489,28 @@
     },
     {
      "provider": "io.net",
-     "speed_tok_s": 48.0,
-     "first_token_s": 0.81,
-     "in_per_m": 0.067,
-     "out_per_m": 0.29,
+     "speed_tok_s": 84.0,
+     "first_token_s": 0.63,
+     "in_per_m": 0.062,
+     "out_per_m": 0.267,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.12275
+     "blended_per_m": 0.11325
     },
     {
      "provider": "Makora",
-     "speed_tok_s": 116.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 176.0,
+     "first_token_s": 0.25,
      "in_per_m": 0.09,
-     "out_per_m": 0.28,
-     "context": "256k",
+     "out_per_m": 0.27,
+     "context": "262k",
      "quant": null,
-     "blended_per_m": 0.1375
+     "blended_per_m": 0.135
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 52.0,
-     "first_token_s": 0.33,
+     "speed_tok_s": 88.0,
+     "first_token_s": 0.26,
      "in_per_m": 0.07,
      "out_per_m": 0.34,
      "context": "262k",
@@ -3464,8 +3519,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 103.0,
-     "first_token_s": 0.24,
+     "speed_tok_s": 143.0,
+     "first_token_s": 0.2,
      "in_per_m": 0.1,
      "out_per_m": 0.3,
      "context": "262k",
@@ -3474,8 +3529,8 @@
     },
     {
      "provider": "Cloudflare",
-     "speed_tok_s": 50.0,
-     "first_token_s": 0.81,
+     "speed_tok_s": 48.0,
+     "first_token_s": 0.82,
      "in_per_m": 0.1,
      "out_per_m": 0.3,
      "context": "256k",
@@ -3484,8 +3539,8 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 74.0,
-     "first_token_s": 0.5,
+     "speed_tok_s": 113.0,
+     "first_token_s": 0.39,
      "in_per_m": 0.1,
      "out_per_m": 0.36,
      "context": "262k",
@@ -3494,8 +3549,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 73.0,
-     "first_token_s": 0.46,
+     "speed_tok_s": 89.0,
+     "first_token_s": 0.39,
      "in_per_m": 0.13,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3504,8 +3559,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 64.0,
-     "first_token_s": 0.58,
+     "speed_tok_s": 79.0,
+     "first_token_s": 0.62,
      "in_per_m": 0.13,
      "out_per_m": 0.4,
      "context": "256k",
@@ -3514,8 +3569,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 81.0,
-     "first_token_s": 0.72,
+     "speed_tok_s": 80.0,
+     "first_token_s": 0.89,
      "in_per_m": 0.14,
      "out_per_m": 0.4,
      "context": "262k",
@@ -3524,8 +3579,8 @@
     },
     {
      "provider": "Google Vertex",
-     "speed_tok_s": 42.0,
-     "first_token_s": 1.16,
+     "speed_tok_s": 37.0,
+     "first_token_s": 1.23,
      "in_per_m": 0.15,
      "out_per_m": 0.6,
      "context": "262k",
@@ -3534,8 +3589,8 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 120.0,
-     "first_token_s": 0.32,
+     "speed_tok_s": 106.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.2,
      "out_per_m": 0.72,
      "context": "262k",
@@ -3556,8 +3611,9 @@
    "released_at": "2026-08-31",
    "freshness": {
     "score": 4,
-    "age_months": 3.0
+    "age_months": 3.2
    },
+   "description": "Granite 4.2 8B est un modèle entrée de gamme d'IBM (poids ouverts). Il couvre en usage général avec contexte 131k, 8B params, très récent, très bas coût. Scores : AA Intelligence 11.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 11.1,
@@ -3585,23 +3641,13 @@
    "providers": [
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 115.0,
-     "first_token_s": 0.11,
+     "speed_tok_s": 54.0,
+     "first_token_s": 0.24,
      "in_per_m": 0.06,
      "out_per_m": 0.15,
      "context": "131k",
      "quant": "bf16",
      "blended_per_m": 0.0825
-    },
-    {
-     "provider": "DeepInfra",
-     "speed_tok_s": 87.0,
-     "first_token_s": 0.13,
-     "in_per_m": 0.06,
-     "out_per_m": 0.25,
-     "context": "131k",
-     "quant": "bf16",
-     "blended_per_m": 0.1075
     }
    ]
   },
@@ -3613,12 +3659,10 @@
    "open_weights": true,
    "params_total_b": 7.9,
    "params_active_b": 1.3,
-   "context_tokens": 262144,
-   "released_at": "2026-08-06",
-   "freshness": {
-    "score": 4,
-    "age_months": 3.8
-   },
+   "context_tokens": null,
+   "released_at": null,
+   "freshness": null,
+   "description": "Ling 3.0 Tiny est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (1.3B actifs/7.9B total), très récent, très bas coût. Scores : AA Intelligence 11.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 11.1,
@@ -3628,12 +3672,7 @@
     "frontiercode2": null,
     "gpqa_diamond": null
    },
-   "pricing": {
-    "in_per_m": 0.015,
-    "out_per_m": 0.045,
-    "blended_per_m": 0.0225,
-    "perf_per_dollar": 493.3333
-   },
+   "pricing": null,
    "self_host": {
     "vram_q2_gb": 3.6,
     "vram_q3_gb": 4.5,
@@ -3643,18 +3682,7 @@
     "vram_q8_gb": 10.2,
     "vram_fp16_gb": 18.3
    },
-   "providers": [
-    {
-     "provider": "Ant Digital",
-     "speed_tok_s": 97.0,
-     "first_token_s": 0.57,
-     "in_per_m": 0.015,
-     "out_per_m": 0.045,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.0225
-    }
-   ]
+   "providers": []
   },
   {
    "id": "inclusionai/ling-3.0-flash",
@@ -3668,8 +3696,9 @@
    "released_at": "2026-07-23",
    "freshness": {
     "score": 4,
-    "age_months": 4.2
+    "age_months": 4.4
    },
+   "description": "Ling 3.0 Flash est un modèle haut de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (5.1B actifs/124B total), très récent, très bas coût. Scores : AA Intelligence 20.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 20.1,
@@ -3697,8 +3726,8 @@
    "providers": [
     {
      "provider": "Ant Digital",
-     "speed_tok_s": 107.0,
-     "first_token_s": 1.01,
+     "speed_tok_s": 93.0,
+     "first_token_s": 0.69,
      "in_per_m": 0.021,
      "out_per_m": 0.063,
      "context": "262k",
@@ -3707,8 +3736,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 116.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 76.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.06,
      "out_per_m": 0.18,
      "context": "131k",
@@ -3729,8 +3758,9 @@
    "released_at": "2025-03-13",
    "freshness": {
     "score": 2,
-    "age_months": 20.6
+    "age_months": 20.8
    },
+   "description": "Command A est un modèle haut de gamme de Cohere (poids ouverts). Il couvre en usage général avec contexte 256k, 111B params, coût modéré. Scores : AA Intelligence 7.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 7.0,
@@ -3758,8 +3788,8 @@
    "providers": [
     {
      "provider": "Cohere",
-     "speed_tok_s": 77.0,
-     "first_token_s": 0.29,
+     "speed_tok_s": 56.0,
+     "first_token_s": 0.39,
      "in_per_m": 2.5,
      "out_per_m": 10.0,
      "context": "256k",
@@ -3780,8 +3810,9 @@
    "released_at": "2026-09-21",
    "freshness": {
     "score": 4,
-    "age_months": 2.3
+    "age_months": 2.5
    },
+   "description": "MiMo V2.6 Flash est un modèle haut de gamme de Xiaomi (poids ouverts). Il obtient de bons résultats en code correct avec contexte 1M, MoE (15B actifs/309B total), très récent, très bas coût. Scores : AA Intelligence 37.9, FrontierCode2 21.6.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 37.9,
@@ -3813,8 +3844,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 23.0,
-     "first_token_s": 5.09,
+     "speed_tok_s": 19.0,
+     "first_token_s": 4.15,
      "in_per_m": 0.1,
      "out_per_m": 0.28,
      "context": "66k",
@@ -3822,19 +3853,9 @@
      "blended_per_m": 0.145
     },
     {
-     "provider": "Makora",
-     "speed_tok_s": 132.0,
-     "first_token_s": 0.39,
-     "in_per_m": 0.14,
-     "out_per_m": 0.28,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.175
-    },
-    {
      "provider": "Cohere",
-     "speed_tok_s": 105.0,
-     "first_token_s": 0.62,
+     "speed_tok_s": 96.0,
+     "first_token_s": 0.73,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1.0M",
@@ -3843,8 +3864,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 59.0,
-     "first_token_s": 3.06,
+     "speed_tok_s": 83.0,
+     "first_token_s": 0.61,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1.0M",
@@ -3853,8 +3874,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 53.0,
-     "first_token_s": 5.32,
+     "speed_tok_s": 65.0,
+     "first_token_s": 3.67,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1M",
@@ -3863,8 +3884,8 @@
     },
     {
      "provider": "Xiaomi",
-     "speed_tok_s": 33.0,
-     "first_token_s": 2.83,
+     "speed_tok_s": 35.0,
+     "first_token_s": 2.48,
      "in_per_m": 0.14,
      "out_per_m": 0.28,
      "context": "1.0M",
@@ -3872,9 +3893,19 @@
      "blended_per_m": 0.175
     },
     {
+     "provider": "Makora",
+     "speed_tok_s": 109.0,
+     "first_token_s": 0.44,
+     "in_per_m": 0.15,
+     "out_per_m": 0.3,
+     "context": "1.0M",
+     "quant": "fp8",
+     "blended_per_m": 0.1875
+    },
+    {
      "provider": "Tenstorrent",
-     "speed_tok_s": 75.0,
-     "first_token_s": 0.52,
+     "speed_tok_s": 78.0,
+     "first_token_s": 0.6,
      "in_per_m": 0.165,
      "out_per_m": 0.33,
      "context": "1.0M",
@@ -3883,13 +3914,13 @@
     },
     {
      "provider": "Featherless",
-     "speed_tok_s": 176.0,
-     "first_token_s": 0.64,
-     "in_per_m": 0.15,
-     "out_per_m": 0.48,
+     "speed_tok_s": 168.0,
+     "first_token_s": 1.08,
+     "in_per_m": 0.25,
+     "out_per_m": 0.8,
      "context": "1.0M",
      "quant": "fp8",
-     "blended_per_m": 0.2325
+     "blended_per_m": 0.3875
     }
    ]
   },
@@ -3901,12 +3932,10 @@
    "open_weights": true,
    "params_total_b": 600,
    "params_active_b": 27,
-   "context_tokens": 1000000,
-   "released_at": "2026-10-08",
-   "freshness": {
-    "score": 5,
-    "age_months": 1.7
-   },
+   "context_tokens": null,
+   "released_at": null,
+   "freshness": null,
+   "description": "Step 5 Preview est un modèle haut de gamme de StepFun (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (27B actifs/600B total), très récent, bas coût. Scores : FrontierCode2 12.0.",
    "benchmarks": {
     "aa_intelligence": null,
     "frontiercode2": {
@@ -3916,11 +3945,7 @@
     },
     "gpqa_diamond": null
    },
-   "pricing": {
-    "in_per_m": 1.0,
-    "out_per_m": 2.7,
-    "blended_per_m": 1.425
-   },
+   "pricing": null,
    "self_host": {
     "vram_q2_gb": 199.0,
     "vram_q3_gb": 253.2,
@@ -3932,19 +3957,19 @@
    },
    "providers": [
     {
-     "provider": "Featherless",
-     "speed_tok_s": 132.0,
-     "first_token_s": 1.15,
+     "provider": "Together",
+     "speed_tok_s": 166.0,
+     "first_token_s": 0.67,
      "in_per_m": 1.0,
      "out_per_m": 2.7,
-     "context": "262k",
-     "quant": "fp8",
+     "context": "1.0M",
+     "quant": null,
      "blended_per_m": 1.425
     },
     {
      "provider": "StepFun",
-     "speed_tok_s": 78.0,
-     "first_token_s": 3.32,
+     "speed_tok_s": 104.0,
+     "first_token_s": 1.83,
      "in_per_m": 1.0,
      "out_per_m": 2.7,
      "context": "1M",
@@ -3965,8 +3990,9 @@
    "released_at": "2026-08-18",
    "freshness": {
     "score": 4,
-    "age_months": 3.4
+    "age_months": 3.6
    },
+   "description": "GLM 5.3 est un modèle entrée de gamme de Z.ai (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 44.8, FrontierCode2 21.6, GPQA Diamond 90.9.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 44.8,
@@ -3985,17 +4011,27 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.0699,
+    "in_per_m": 0.0697,
     "out_per_m": 1.4,
-    "blended_per_m": 0.402425,
-    "perf_per_dollar": 111.3251
+    "blended_per_m": 0.402275,
+    "perf_per_dollar": 111.3666
    },
    "self_host": null,
    "providers": [
     {
+     "provider": "Relace",
+     "speed_tok_s": 54.0,
+     "first_token_s": 0.56,
+     "in_per_m": 0.07,
+     "out_per_m": 1.32,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 0.3825
+    },
+    {
      "provider": "Wafer",
-     "speed_tok_s": 115.0,
-     "first_token_s": 0.38,
+     "speed_tok_s": 96.0,
+     "first_token_s": 0.31,
      "in_per_m": 0.07,
      "out_per_m": 1.4,
      "context": "1.0M",
@@ -4004,8 +4040,8 @@
     },
     {
      "provider": "Wafer",
-     "speed_tok_s": 110.0,
-     "first_token_s": 0.3,
+     "speed_tok_s": 99.0,
+     "first_token_s": 0.26,
      "in_per_m": 0.179,
      "out_per_m": 1.4,
      "context": "1.0M",
@@ -4013,9 +4049,19 @@
      "blended_per_m": 0.48425
     },
     {
+     "provider": "Pearl Research",
+     "speed_tok_s": 73.0,
+     "first_token_s": 0.82,
+     "in_per_m": 0.5,
+     "out_per_m": 1.5,
+     "context": "1M",
+     "quant": "fp4",
+     "blended_per_m": 0.75
+    },
+    {
      "provider": "DeepInfra",
-     "speed_tok_s": 34.0,
-     "first_token_s": 1.41,
+     "speed_tok_s": 71.0,
+     "first_token_s": 2.26,
      "in_per_m": 0.45,
      "out_per_m": 2.0,
      "context": "1.0M",
@@ -4024,8 +4070,8 @@
     },
     {
      "provider": "Cloudflare",
-     "speed_tok_s": 82.0,
-     "first_token_s": 1.0,
+     "speed_tok_s": 33.0,
+     "first_token_s": 2.4,
      "in_per_m": 0.56,
      "out_per_m": 1.76,
      "context": "1.0M",
@@ -4034,48 +4080,18 @@
     },
     {
      "provider": "Decart",
-     "speed_tok_s": 131.0,
-     "first_token_s": 0.5,
-     "in_per_m": 0.56,
-     "out_per_m": 1.82,
+     "speed_tok_s": 91.0,
+     "first_token_s": 0.66,
+     "in_per_m": 0.62,
+     "out_per_m": 1.99,
      "context": "1.0M",
      "quant": "fp4",
-     "blended_per_m": 0.875
-    },
-    {
-     "provider": "inference.net",
-     "speed_tok_s": 90.0,
-     "first_token_s": 0.29,
-     "in_per_m": 0.084,
-     "out_per_m": 3.6,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 0.963
-    },
-    {
-     "provider": "inference.net",
-     "speed_tok_s": 88.0,
-     "first_token_s": 0.43,
-     "in_per_m": 0.084,
-     "out_per_m": 3.6,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 0.963
-    },
-    {
-     "provider": "NovitaAI",
-     "speed_tok_s": 81.0,
-     "first_token_s": 0.97,
-     "in_per_m": 0.63,
-     "out_per_m": 1.98,
-     "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 0.9675
+     "blended_per_m": 0.9625
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 56.0,
-     "first_token_s": 0.94,
+     "speed_tok_s": 58.0,
+     "first_token_s": 1.15,
      "in_per_m": 0.7,
      "out_per_m": 1.9,
      "context": "1.0M",
@@ -4083,9 +4099,29 @@
      "blended_per_m": 1.0
     },
     {
+     "provider": "inference.net",
+     "speed_tok_s": 95.0,
+     "first_token_s": 0.32,
+     "in_per_m": 0.084,
+     "out_per_m": 3.78,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 1.008
+    },
+    {
+     "provider": "inference.net",
+     "speed_tok_s": 81.0,
+     "first_token_s": 0.32,
+     "in_per_m": 0.084,
+     "out_per_m": 3.78,
+     "context": "1.0M",
+     "quant": "fp4",
+     "blended_per_m": 1.008
+    },
+    {
      "provider": "DeepInfra",
-     "speed_tok_s": 78.0,
-     "first_token_s": 0.68,
+     "speed_tok_s": 18.0,
+     "first_token_s": 0.87,
      "in_per_m": 0.563,
      "out_per_m": 2.5,
      "context": "1.0M",
@@ -4094,8 +4130,8 @@
     },
     {
      "provider": "Doubleword",
-     "speed_tok_s": 58.0,
-     "first_token_s": 0.61,
+     "speed_tok_s": 49.0,
+     "first_token_s": 0.58,
      "in_per_m": 0.6,
      "out_per_m": 2.4,
      "context": "1.0M",
@@ -4104,8 +4140,8 @@
     },
     {
      "provider": "Tenstorrent",
-     "speed_tok_s": 95.0,
-     "first_token_s": 0.33,
+     "speed_tok_s": 116.0,
+     "first_token_s": 0.41,
      "in_per_m": 0.6,
      "out_per_m": 2.5,
      "context": "1.0M",
@@ -4113,9 +4149,9 @@
      "blended_per_m": 1.075
     },
     {
-     "provider": "Fireworks Spot",
-     "speed_tok_s": 90.0,
-     "first_token_s": 1.27,
+     "provider": "Fireworks",
+     "speed_tok_s": 70.0,
+     "first_token_s": 0.88,
      "in_per_m": 0.7,
      "out_per_m": 2.2,
      "context": "1.0M",
@@ -4123,19 +4159,19 @@
      "blended_per_m": 1.075
     },
     {
-     "provider": "Relace",
-     "speed_tok_s": 108.0,
-     "first_token_s": 0.52,
-     "in_per_m": 0.07,
-     "out_per_m": 4.38,
+     "provider": "Fireworks Spot",
+     "speed_tok_s": 66.0,
+     "first_token_s": 0.66,
+     "in_per_m": 0.7,
+     "out_per_m": 2.2,
      "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 1.1475
+     "quant": null,
+     "blended_per_m": 1.075
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 91.0,
-     "first_token_s": 1.34,
+     "speed_tok_s": 84.0,
+     "first_token_s": 1.03,
      "in_per_m": 0.19,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4144,8 +4180,8 @@
     },
     {
      "provider": "Cohere",
-     "speed_tok_s": 95.0,
-     "first_token_s": 0.84,
+     "speed_tok_s": 109.0,
+     "first_token_s": 0.46,
      "in_per_m": 0.5,
      "out_per_m": 3.5,
      "context": "1.0M",
@@ -4154,8 +4190,8 @@
     },
     {
      "provider": "Krea",
-     "speed_tok_s": 68.0,
-     "first_token_s": 1.16,
+     "speed_tok_s": 75.0,
+     "first_token_s": 0.74,
      "in_per_m": 0.83,
      "out_per_m": 2.62,
      "context": "1.0M",
@@ -4164,8 +4200,8 @@
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 128.0,
-     "first_token_s": 0.5,
+     "speed_tok_s": 108.0,
+     "first_token_s": 0.61,
      "in_per_m": 0.75,
      "out_per_m": 3.0,
      "context": "1.0M",
@@ -4173,9 +4209,19 @@
      "blended_per_m": 1.3125
     },
     {
+     "provider": "Reka AI",
+     "speed_tok_s": 86.0,
+     "first_token_s": 0.34,
+     "in_per_m": 0.75,
+     "out_per_m": 3.0,
+     "context": "1.0M",
+     "quant": null,
+     "blended_per_m": 1.3125
+    },
+    {
      "provider": "DigitalOcean",
-     "speed_tok_s": 106.0,
-     "first_token_s": 0.57,
+     "speed_tok_s": 151.0,
+     "first_token_s": 1.09,
      "in_per_m": 0.91,
      "out_per_m": 2.86,
      "context": "1.0M",
@@ -4184,28 +4230,18 @@
     },
     {
      "provider": "Inceptron",
-     "speed_tok_s": 140.0,
-     "first_token_s": 0.71,
+     "speed_tok_s": 101.0,
+     "first_token_s": 0.55,
      "in_per_m": 1.0,
-     "out_per_m": 3.5,
+     "out_per_m": 2.82,
      "context": "1.0M",
      "quant": "fp4",
-     "blended_per_m": 1.625
-    },
-    {
-     "provider": "River",
-     "speed_tok_s": 117.0,
-     "first_token_s": 0.69,
-     "in_per_m": 1.12,
-     "out_per_m": 3.52,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 1.72
+     "blended_per_m": 1.455
     },
     {
      "provider": "Crusoe",
-     "speed_tok_s": 67.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 71.0,
+     "first_token_s": 0.59,
      "in_per_m": 1.19,
      "out_per_m": 3.74,
      "context": "786k",
@@ -4214,8 +4250,8 @@
     },
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 56.0,
-     "first_token_s": 0.7,
+     "speed_tok_s": 52.0,
+     "first_token_s": 0.91,
      "in_per_m": 1.19,
      "out_per_m": 3.74,
      "context": "1M",
@@ -4223,19 +4259,9 @@
      "blended_per_m": 1.8275
     },
     {
-     "provider": "Reka AI",
-     "speed_tok_s": 44.0,
-     "first_token_s": 1.12,
-     "in_per_m": 1.15,
-     "out_per_m": 4.0,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 1.8625
-    },
-    {
      "provider": "Friendli",
-     "speed_tok_s": 92.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 86.0,
+     "first_token_s": 0.28,
      "in_per_m": 1.26,
      "out_per_m": 3.96,
      "context": "1.0M",
@@ -4243,19 +4269,29 @@
      "blended_per_m": 1.935
     },
     {
-     "provider": "Morph",
-     "speed_tok_s": 20.0,
-     "first_token_s": 0.6,
-     "in_per_m": 1.03,
-     "out_per_m": 4.83,
+     "provider": "Together",
+     "speed_tok_s": 124.0,
+     "first_token_s": 0.39,
+     "in_per_m": 1.4,
+     "out_per_m": 4.4,
      "context": "1.0M",
-     "quant": "fp8",
-     "blended_per_m": 1.98
+     "quant": null,
+     "blended_per_m": 2.15
     },
     {
-     "provider": "Together",
-     "speed_tok_s": 131.0,
-     "first_token_s": 0.73,
+     "provider": "Venice",
+     "speed_tok_s": 113.0,
+     "first_token_s": 1.27,
+     "in_per_m": 1.4,
+     "out_per_m": 4.4,
+     "context": "1M",
+     "quant": null,
+     "blended_per_m": 2.15
+    },
+    {
+     "provider": "Modal",
+     "speed_tok_s": 111.0,
+     "first_token_s": 0.29,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4264,8 +4300,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 122.0,
-     "first_token_s": 1.13,
+     "speed_tok_s": 111.0,
+     "first_token_s": 0.36,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4273,19 +4309,9 @@
      "blended_per_m": 2.15
     },
     {
-     "provider": "Modal",
-     "speed_tok_s": 120.0,
-     "first_token_s": 0.43,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "1.0M",
-     "quant": null,
-     "blended_per_m": 2.15
-    },
-    {
      "provider": "Baseten (fp4)",
-     "speed_tok_s": 112.0,
-     "first_token_s": 0.68,
+     "speed_tok_s": 95.0,
+     "first_token_s": 0.47,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4294,38 +4320,18 @@
     },
     {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 108.0,
-     "first_token_s": 0.53,
+     "speed_tok_s": 93.0,
+     "first_token_s": 0.57,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
      "quant": "fp4",
-     "blended_per_m": 2.15
-    },
-    {
-     "provider": "Baseten (fp4)",
-     "speed_tok_s": 102.0,
-     "first_token_s": 0.8,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 2.15
-    },
-    {
-     "provider": "Venice",
-     "speed_tok_s": 98.0,
-     "first_token_s": 0.8,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "1M",
-     "quant": null,
      "blended_per_m": 2.15
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 96.0,
-     "first_token_s": 0.78,
+     "speed_tok_s": 89.0,
+     "first_token_s": 0.63,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4333,19 +4339,19 @@
      "blended_per_m": 2.15
     },
     {
-     "provider": "Fireworks",
-     "speed_tok_s": 81.0,
-     "first_token_s": 0.83,
+     "provider": "Baseten (fp4)",
+     "speed_tok_s": 78.0,
+     "first_token_s": 0.56,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
-     "quant": null,
+     "quant": "fp4",
      "blended_per_m": 2.15
     },
     {
      "provider": "Z.ai",
-     "speed_tok_s": 77.0,
-     "first_token_s": 1.14,
+     "speed_tok_s": 71.0,
+     "first_token_s": 1.05,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4353,19 +4359,9 @@
      "blended_per_m": 2.15
     },
     {
-     "provider": "Featherless",
-     "speed_tok_s": 68.0,
-     "first_token_s": 1.0,
-     "in_per_m": 1.4,
-     "out_per_m": 4.4,
-     "context": "262k",
-     "quant": null,
-     "blended_per_m": 2.15
-    },
-    {
-     "provider": "SambaNova",
-     "speed_tok_s": 37.0,
-     "first_token_s": 3.54,
+     "provider": "Fireworks",
+     "speed_tok_s": 65.0,
+     "first_token_s": 0.65,
      "in_per_m": 1.4,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4373,9 +4369,19 @@
      "blended_per_m": 2.15
     },
     {
+     "provider": "Featherless",
+     "speed_tok_s": 62.0,
+     "first_token_s": 0.78,
+     "in_per_m": 1.4,
+     "out_per_m": 4.4,
+     "context": "262k",
+     "quant": null,
+     "blended_per_m": 2.15
+    },
+    {
      "provider": "Makora",
-     "speed_tok_s": 90.0,
-     "first_token_s": 0.89,
+     "speed_tok_s": 105.0,
+     "first_token_s": 0.23,
      "in_per_m": 1.5,
      "out_per_m": 4.4,
      "context": "1.0M",
@@ -4384,8 +4390,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 114.0,
-     "first_token_s": 0.8,
+     "speed_tok_s": 41.0,
+     "first_token_s": 6.02,
      "in_per_m": 1.54,
      "out_per_m": 4.84,
      "context": "1.0M",
@@ -4394,8 +4400,8 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 94.0,
-     "first_token_s": 2.97,
+     "speed_tok_s": 123.0,
+     "first_token_s": 0.57,
      "in_per_m": 1.68,
      "out_per_m": 5.28,
      "context": "1.0M",
@@ -4404,8 +4410,8 @@
     },
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 76.0,
-     "first_token_s": 0.73,
+     "speed_tok_s": 104.0,
+     "first_token_s": 0.7,
      "in_per_m": 1.68,
      "out_per_m": 5.28,
      "context": "1M",
@@ -4414,8 +4420,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 132.0,
-     "first_token_s": 0.45,
+     "speed_tok_s": 121.0,
+     "first_token_s": 0.44,
      "in_per_m": 1.75,
      "out_per_m": 5.5,
      "context": "1.0M",
@@ -4424,8 +4430,8 @@
     },
     {
      "provider": "Baseten (fp8)",
-     "speed_tok_s": 151.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 254.0,
+     "first_token_s": 0.43,
      "in_per_m": 2.1,
      "out_per_m": 6.6,
      "context": "1.0M",
@@ -4434,8 +4440,8 @@
     },
     {
      "provider": "Baseten (fp8)",
-     "speed_tok_s": 150.0,
-     "first_token_s": 0.55,
+     "speed_tok_s": 190.0,
+     "first_token_s": 0.24,
      "in_per_m": 2.1,
      "out_per_m": 6.6,
      "context": "1.0M",
@@ -4444,8 +4450,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 133.0,
-     "first_token_s": 1.09,
+     "speed_tok_s": 134.0,
+     "first_token_s": 0.31,
      "in_per_m": 2.1,
      "out_per_m": 6.6,
      "context": "1.0M",
@@ -4454,8 +4460,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 102.0,
-     "first_token_s": 2.63,
+     "speed_tok_s": 96.0,
+     "first_token_s": 2.28,
      "in_per_m": 2.1,
      "out_per_m": 6.6,
      "context": "1.0M",
@@ -4475,9 +4481,10 @@
    "context_tokens": 131072,
    "released_at": "2025-12-02",
    "freshness": {
-    "score": 3,
-    "age_months": 11.9
+    "score": 2,
+    "age_months": 12.1
    },
+   "description": "Ministral 3 3B est un modèle entrée de gamme de Mistral AI (poids ouverts). Il couvre en usage général avec contexte 131k, 3B params, très bas coût. Scores : AA Intelligence 4.8, GPQA Diamond 35.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 4.8,
@@ -4511,23 +4518,13 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 175.0,
-     "first_token_s": 0.3,
+     "speed_tok_s": 148.0,
+     "first_token_s": 0.32,
      "in_per_m": 0.1,
      "out_per_m": 0.1,
      "context": "131k",
      "quant": null,
      "blended_per_m": 0.1
-    },
-    {
-     "provider": "Mistral",
-     "speed_tok_s": 169.0,
-     "first_token_s": 0.33,
-     "in_per_m": 0.11,
-     "out_per_m": 0.11,
-     "context": "131k",
-     "quant": null,
-     "blended_per_m": 0.11
     }
    ]
   },
@@ -4542,9 +4539,10 @@
    "context_tokens": 262144,
    "released_at": "2025-12-02",
    "freshness": {
-    "score": 3,
-    "age_months": 11.9
+    "score": 2,
+    "age_months": 12.1
    },
+   "description": "Ministral 3 8B est un modèle entrée de gamme de Mistral AI (poids ouverts). Il couvre en usage général avec contexte 262k, 8B params, très bas coût. Scores : AA Intelligence 5.5, GPQA Diamond 47.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 5.5,
@@ -4578,8 +4576,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 115.0,
-     "first_token_s": 0.31,
+     "speed_tok_s": 117.0,
+     "first_token_s": 0.35,
      "in_per_m": 0.15,
      "out_per_m": 0.15,
      "context": "262k",
@@ -4588,8 +4586,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 114.0,
-     "first_token_s": 0.34,
+     "speed_tok_s": 79.0,
+     "first_token_s": 0.9,
      "in_per_m": 0.165,
      "out_per_m": 0.165,
      "context": "262k",
@@ -4609,9 +4607,10 @@
    "context_tokens": 262144,
    "released_at": "2025-12-02",
    "freshness": {
-    "score": 3,
-    "age_months": 11.9
+    "score": 2,
+    "age_months": 12.1
    },
+   "description": "Ministral 3 14B est un modèle entrée de gamme de Mistral AI (poids ouverts). Il couvre en usage général avec contexte 262k, 14B params, très bas coût. Scores : AA Intelligence 6.0, GPQA Diamond 57.2.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 6.0,
@@ -4645,8 +4644,8 @@
    "providers": [
     {
      "provider": "Mistral",
-     "speed_tok_s": 96.0,
-     "first_token_s": 0.39,
+     "speed_tok_s": 76.0,
+     "first_token_s": 0.34,
      "in_per_m": 0.2,
      "out_per_m": 0.2,
      "context": "262k",
@@ -4655,8 +4654,8 @@
     },
     {
      "provider": "Mistral",
-     "speed_tok_s": 111.0,
-     "first_token_s": 0.38,
+     "speed_tok_s": 57.0,
+     "first_token_s": 0.39,
      "in_per_m": 0.22,
      "out_per_m": 0.22,
      "context": "262k",
@@ -4673,12 +4672,13 @@
    "open_weights": true,
    "params_total_b": 30,
    "params_active_b": 3,
-   "context_tokens": 1048576,
+   "context_tokens": 262144,
    "released_at": "2026-08-11",
    "freshness": {
     "score": 4,
-    "age_months": 3.6
+    "age_months": 3.8
    },
+   "description": "Nemotron 3.5 Lightning est un modèle milieu de gamme de NVIDIA (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (3B actifs/30B total), très récent, très bas coût. Scores : AA Intelligence 5.5, GPQA Diamond 74.3.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 5.5,
@@ -4699,10 +4699,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.05,
-    "out_per_m": 0.2,
-    "blended_per_m": 0.0875,
-    "perf_per_dollar": 62.8571
+    "in_per_m": 0.06,
+    "out_per_m": 0.16,
+    "blended_per_m": 0.085,
+    "perf_per_dollar": 64.7059
    },
    "self_host": {
     "vram_q2_gb": 10.9,
@@ -4716,8 +4716,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 54.0,
-     "first_token_s": 1.43,
+     "speed_tok_s": 81.0,
+     "first_token_s": 1.3,
      "in_per_m": 0.02,
      "out_per_m": 0.096,
      "context": "262k",
@@ -4726,8 +4726,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 197.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 179.0,
+     "first_token_s": 0.26,
      "in_per_m": 0.06,
      "out_per_m": 0.16,
      "context": "262k",
@@ -4736,8 +4736,8 @@
     },
     {
      "provider": "Fireworks",
-     "speed_tok_s": 233.0,
-     "first_token_s": 0.58,
+     "speed_tok_s": 99.0,
+     "first_token_s": 0.35,
      "in_per_m": 0.05,
      "out_per_m": 0.2,
      "context": "262k",
@@ -4745,19 +4745,9 @@
      "blended_per_m": 0.0875
     },
     {
-     "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 773.0,
-     "first_token_s": 0.13,
-     "in_per_m": 0.07,
-     "out_per_m": 0.2,
-     "context": "1.0M",
-     "quant": "fp4",
-     "blended_per_m": 0.1025
-    },
-    {
      "provider": "CoreWeave",
-     "speed_tok_s": 179.0,
-     "first_token_s": 0.28,
+     "speed_tok_s": 316.0,
+     "first_token_s": 0.22,
      "in_per_m": 0.07,
      "out_per_m": 0.2,
      "context": "262k",
@@ -4766,8 +4756,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 308.0,
-     "first_token_s": 0.64,
+     "speed_tok_s": 179.0,
+     "first_token_s": 0.52,
      "in_per_m": 0.075,
      "out_per_m": 0.3,
      "context": "262k",
@@ -4788,8 +4778,9 @@
    "released_at": "2026-11-21",
    "freshness": {
     "score": 5,
-    "age_months": 0.3
+    "age_months": 0.5
    },
+   "description": "Inkling 2 Mini est un modèle milieu de gamme de Thinking Machines (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (3.4B actifs/26.4B total), très récent, très bas coût. Scores : AA Intelligence 20.1, FrontierCode2 15.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 20.1,
@@ -4822,8 +4813,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 43.0,
-     "first_token_s": 3.41,
+     "speed_tok_s": 56.0,
+     "first_token_s": 1.57,
      "in_per_m": 0.026,
      "out_per_m": 0.105,
      "context": "1.0M",
@@ -4832,8 +4823,8 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 100.0,
-     "first_token_s": 1.34,
+     "speed_tok_s": 111.0,
+     "first_token_s": 0.82,
      "in_per_m": 0.037,
      "out_per_m": 0.15,
      "context": "1.0M",
@@ -4842,8 +4833,8 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 105.0,
-     "first_token_s": 0.59,
+     "speed_tok_s": 138.0,
+     "first_token_s": 0.26,
      "in_per_m": 0.06,
      "out_per_m": 0.24,
      "context": "1.0M",
@@ -4851,9 +4842,19 @@
      "blended_per_m": 0.105
     },
     {
+     "provider": "Relace",
+     "speed_tok_s": 296.0,
+     "first_token_s": 0.19,
+     "in_per_m": 0.075,
+     "out_per_m": 0.3,
+     "context": "131k",
+     "quant": "fp4",
+     "blended_per_m": 0.13125
+    },
+    {
      "provider": "DeepInfra",
-     "speed_tok_s": 369.0,
-     "first_token_s": 0.23,
+     "speed_tok_s": 197.0,
+     "first_token_s": 0.44,
      "in_per_m": 0.075,
      "out_per_m": 0.3,
      "context": "1.0M",
@@ -4862,18 +4863,18 @@
     },
     {
      "provider": "io.net",
-     "speed_tok_s": 123.0,
-     "first_token_s": 1.35,
-     "in_per_m": 0.08,
-     "out_per_m": 0.35,
+     "speed_tok_s": 62.0,
+     "first_token_s": 3.52,
+     "in_per_m": 0.12,
+     "out_per_m": 0.45,
      "context": "262k",
      "quant": "nvfp4",
-     "blended_per_m": 0.1475
+     "blended_per_m": 0.2025
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 236.0,
-     "first_token_s": 0.66,
+     "speed_tok_s": 164.0,
+     "first_token_s": 0.31,
      "in_per_m": 0.15,
      "out_per_m": 0.6,
      "context": "1.0M",
@@ -4894,8 +4895,9 @@
    "released_at": "2026-04-27",
    "freshness": {
     "score": 3,
-    "age_months": 7.1
+    "age_months": 7.3
    },
+   "description": "Qwen3.6 35B A3B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 18.2, GPQA Diamond 84.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 18.2,
@@ -4912,10 +4914,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.1,
-    "out_per_m": 0.89,
-    "blended_per_m": 0.2975,
-    "perf_per_dollar": 61.1765
+    "in_per_m": 0.116,
+    "out_per_m": 0.867,
+    "blended_per_m": 0.30375,
+    "perf_per_dollar": 59.9177
    },
    "self_host": {
     "vram_q2_gb": 12.6,
@@ -4929,18 +4931,18 @@
    "providers": [
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 300.0,
-     "first_token_s": 0.32,
-     "in_per_m": 0.054,
-     "out_per_m": 0.407,
+     "speed_tok_s": 264.0,
+     "first_token_s": 0.39,
+     "in_per_m": 0.059,
+     "out_per_m": 0.439,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.14225
+     "blended_per_m": 0.154
     },
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 47.0,
-     "first_token_s": 1.62,
+     "speed_tok_s": 52.0,
+     "first_token_s": 1.28,
      "in_per_m": 0.05,
      "out_per_m": 0.7,
      "context": "262k",
@@ -4949,28 +4951,18 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 269.0,
-     "first_token_s": 0.83,
+     "speed_tok_s": 168.0,
+     "first_token_s": 0.77,
      "in_per_m": 0.107,
-     "out_per_m": 0.799,
+     "out_per_m": 0.805,
      "context": "262k",
      "quant": "fp8",
-     "blended_per_m": 0.28
-    },
-    {
-     "provider": "Ambient",
-     "speed_tok_s": 102.0,
-     "first_token_s": 0.74,
-     "in_per_m": 0.1,
-     "out_per_m": 0.88,
-     "context": "262k",
-     "quant": "fp8",
-     "blended_per_m": 0.295
+     "blended_per_m": 0.2815
     },
     {
      "provider": "CoreWeave",
-     "speed_tok_s": 158.0,
-     "first_token_s": 0.37,
+     "speed_tok_s": 149.0,
+     "first_token_s": 0.3,
      "in_per_m": 0.1,
      "out_per_m": 0.89,
      "context": "262k",
@@ -4979,7 +4971,7 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 71.0,
+     "speed_tok_s": 129.0,
      "first_token_s": 0.45,
      "in_per_m": 0.1,
      "out_per_m": 0.9,
@@ -4989,8 +4981,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 161.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 49.0,
+     "first_token_s": 0.59,
      "in_per_m": 0.1,
      "out_per_m": 0.95,
      "context": "262k",
@@ -4999,8 +4991,8 @@
     },
     {
      "provider": "Venice",
-     "speed_tok_s": 135.0,
-     "first_token_s": 0.58,
+     "speed_tok_s": 52.0,
+     "first_token_s": 1.78,
      "in_per_m": 0.1,
      "out_per_m": 1.0,
      "context": "256k",
@@ -5009,8 +5001,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 156.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 44.0,
+     "first_token_s": 0.75,
      "in_per_m": 0.15,
      "out_per_m": 1.43,
      "context": "262k",
@@ -5019,8 +5011,8 @@
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 289.0,
-     "first_token_s": 0.45,
+     "speed_tok_s": 325.0,
+     "first_token_s": 0.58,
      "in_per_m": 0.24,
      "out_per_m": 1.8,
      "context": "262k",
@@ -5029,8 +5021,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 35.0,
-     "first_token_s": 0.93,
+     "speed_tok_s": 40.0,
+     "first_token_s": 0.87,
      "in_per_m": 0.24,
      "out_per_m": 1.8,
      "context": "262k",
@@ -5051,8 +5043,9 @@
    "released_at": "2025-08-05",
    "freshness": {
     "score": 2,
-    "age_months": 15.8
+    "age_months": 16.0
    },
+   "description": "GPT-OSS 20B est un modèle milieu de gamme d'OpenAI (poids ouverts). Il couvre en usage général avec contexte 131k, MoE (3.6B actifs/21B total), très bas coût. Scores : AA Intelligence 9.9, GPQA Diamond 60.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 9.9,
@@ -5069,10 +5062,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.075,
-    "out_per_m": 0.3,
-    "blended_per_m": 0.13125,
-    "perf_per_dollar": 75.4286
+    "in_per_m": 0.03,
+    "out_per_m": 0.13,
+    "blended_per_m": 0.055,
+    "perf_per_dollar": 180.0
    },
    "self_host": {
     "vram_q2_gb": 7.9,
@@ -5086,8 +5079,8 @@
    "providers": [
     {
      "provider": "Darkbloom",
-     "speed_tok_s": 79.0,
-     "first_token_s": 0.63,
+     "speed_tok_s": 84.0,
+     "first_token_s": 1.05,
      "in_per_m": 0.017,
      "out_per_m": 0.085,
      "context": "131k",
@@ -5096,8 +5089,8 @@
     },
     {
      "provider": "AkashML",
-     "speed_tok_s": 90.0,
-     "first_token_s": 0.75,
+     "speed_tok_s": 123.0,
+     "first_token_s": 0.68,
      "in_per_m": 0.018,
      "out_per_m": 0.09,
      "context": "131k",
@@ -5105,9 +5098,19 @@
      "blended_per_m": 0.036
     },
     {
+     "provider": "DeepInfra",
+     "speed_tok_s": 72.0,
+     "first_token_s": 0.93,
+     "in_per_m": 0.024,
+     "out_per_m": 0.112,
+     "context": "131k",
+     "quant": "bf16",
+     "blended_per_m": 0.046
+    },
+    {
      "provider": "CoreWeave",
-     "speed_tok_s": 145.0,
-     "first_token_s": 0.21,
+     "speed_tok_s": 69.0,
+     "first_token_s": 0.14,
      "in_per_m": 0.03,
      "out_per_m": 0.13,
      "context": "131k",
@@ -5116,8 +5119,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 104.0,
-     "first_token_s": 0.3,
+     "speed_tok_s": 55.0,
+     "first_token_s": 0.27,
      "in_per_m": 0.03,
      "out_per_m": 0.14,
      "context": "131k",
@@ -5126,8 +5129,8 @@
     },
     {
      "provider": "Parasail",
-     "speed_tok_s": 186.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 111.0,
+     "first_token_s": 1.5,
      "in_per_m": 0.03,
      "out_per_m": 0.15,
      "context": "131k",
@@ -5136,8 +5139,8 @@
     },
     {
      "provider": "SiliconFlow",
-     "speed_tok_s": 68.0,
-     "first_token_s": 0.56,
+     "speed_tok_s": 24.0,
+     "first_token_s": 0.53,
      "in_per_m": 0.04,
      "out_per_m": 0.18,
      "context": "131k",
@@ -5146,43 +5149,43 @@
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 390.0,
-     "first_token_s": 0.36,
+     "speed_tok_s": 315.0,
+     "first_token_s": 0.55,
      "in_per_m": 0.07,
-     "out_per_m": 0.15,
+     "out_per_m": 0.3,
      "context": "131k",
      "quant": null,
-     "blended_per_m": 0.09
+     "blended_per_m": 0.1275
     },
     {
      "provider": "Amazon Bedrock",
-     "speed_tok_s": 166.0,
-     "first_token_s": 0.43,
-     "in_per_m": 0.07,
-     "out_per_m": 0.15,
+     "speed_tok_s": 161.0,
+     "first_token_s": 0.59,
+     "in_per_m": 0.08,
+     "out_per_m": 0.35,
      "context": "131k",
      "quant": null,
-     "blended_per_m": 0.09
-    },
-    {
-     "provider": "Groq",
-     "speed_tok_s": 462.0,
-     "first_token_s": 0.24,
-     "in_per_m": 0.075,
-     "out_per_m": 0.3,
-     "context": "131k",
-     "quant": null,
-     "blended_per_m": 0.13125
+     "blended_per_m": 0.1475
     },
     {
      "provider": "Prime Intellect",
-     "speed_tok_s": 236.0,
-     "first_token_s": 0.24,
-     "in_per_m": 0.2,
-     "out_per_m": 0.3,
+     "speed_tok_s": 198.0,
+     "first_token_s": 0.34,
+     "in_per_m": 0.191,
+     "out_per_m": 0.287,
      "context": "131k",
      "quant": "fp4",
-     "blended_per_m": 0.225
+     "blended_per_m": 0.215
+    },
+    {
+     "provider": "Groq",
+     "speed_tok_s": 547.0,
+     "first_token_s": 0.18,
+     "in_per_m": 0.17,
+     "out_per_m": 0.36,
+     "context": "131k",
+     "quant": null,
+     "blended_per_m": 0.2175
     }
    ]
   },
@@ -5198,8 +5201,9 @@
    "released_at": "2025-12-14",
    "freshness": {
     "score": 3,
-    "age_months": 11.5
+    "age_months": 11.7
    },
+   "description": "Nemotron 3 Nano 30B A3B est un modèle milieu de gamme de NVIDIA (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3B actifs/30B total), très bas coût. Scores : AA Intelligence 8.9, GPQA Diamond 75.7.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 8.9,
@@ -5233,8 +5237,8 @@
    "providers": [
     {
      "provider": "Nebius Token Factory",
-     "speed_tok_s": 182.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 218.0,
+     "first_token_s": 0.4,
      "in_per_m": 0.06,
      "out_per_m": 0.24,
      "context": "262k",
@@ -5255,8 +5259,9 @@
    "released_at": "2026-10-13",
    "freshness": {
     "score": 5,
-    "age_months": 1.5
+    "age_months": 1.7
    },
+   "description": "LFM 2.5 24B A2B est un modèle milieu de gamme de Liquid AI (poids ouverts). Il couvre en usage général avec contexte 128k, MoE (2.45B actifs/24B total), très récent, très bas coût.",
    "benchmarks": {
     "aa_intelligence": null,
     "frontiercode2": null,
@@ -5279,8 +5284,8 @@
    "providers": [
     {
      "provider": "Liquid",
-     "speed_tok_s": 295.0,
-     "first_token_s": 0.3,
+     "speed_tok_s": 195.0,
+     "first_token_s": 0.49,
      "in_per_m": 0.05,
      "out_per_m": 0.7,
      "context": "128k",
@@ -5301,8 +5306,9 @@
    "released_at": "2026-08-09",
    "freshness": {
     "score": 4,
-    "age_months": 3.7
+    "age_months": 3.9
    },
+   "description": "Muse Glimmer 30B est un modèle milieu de gamme de Meta (poids ouverts). Il couvre en analyse avec contexte 131k, 30B params, très récent, bas coût. Scores : AA Intelligence 6.3, FrontierCode2 1.3, GPQA Diamond 83.5.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 6.3,
@@ -5339,19 +5345,9 @@
    },
    "providers": [
     {
-     "provider": "ModelRun [by Modular]",
-     "speed_tok_s": 84.0,
-     "first_token_s": 0.96,
-     "in_per_m": 0.3,
-     "out_per_m": 1.2,
-     "context": "131k",
-     "quant": "bf16",
-     "blended_per_m": 0.525
-    },
-    {
      "provider": "DeepInfra",
-     "speed_tok_s": 49.0,
-     "first_token_s": 0.58,
+     "speed_tok_s": 157.0,
+     "first_token_s": 0.35,
      "in_per_m": 0.3,
      "out_per_m": 1.2,
      "context": "131k",
@@ -5360,8 +5356,8 @@
     },
     {
      "provider": "Together",
-     "speed_tok_s": 93.0,
-     "first_token_s": 0.38,
+     "speed_tok_s": 99.0,
+     "first_token_s": 0.33,
      "in_per_m": 0.35,
      "out_per_m": 1.5,
      "context": "131k",
@@ -5371,7 +5367,7 @@
     {
      "provider": "Together",
      "speed_tok_s": 89.0,
-     "first_token_s": 0.3,
+     "first_token_s": 0.35,
      "in_per_m": 0.438,
      "out_per_m": 1.88,
      "context": "131k",
@@ -5388,12 +5384,10 @@
    "open_weights": true,
    "params_total_b": 123,
    "params_active_b": null,
-   "context_tokens": 262144,
-   "released_at": "2025-12-09",
-   "freshness": {
-    "score": 3,
-    "age_months": 11.7
-   },
+   "context_tokens": null,
+   "released_at": null,
+   "freshness": null,
+   "description": "Devstral 2 est un modèle haut de gamme de Mistral AI (poids ouverts). Il couvre en usage général avec contexte 262k, 123B params, bas coût. Scores : AA Intelligence 8.6, GPQA Diamond 59.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 8.6,
@@ -5409,12 +5403,7 @@
      "source": "aa"
     }
    },
-   "pricing": {
-    "in_per_m": 0.4,
-    "out_per_m": 2.0,
-    "blended_per_m": 0.8,
-    "perf_per_dollar": 10.75
-   },
+   "pricing": null,
    "self_host": {
     "vram_q2_gb": 41.6,
     "vram_q3_gb": 52.9,
@@ -5424,18 +5413,7 @@
     "vram_q8_gb": 136.8,
     "vram_fp16_gb": 248.5
    },
-   "providers": [
-    {
-     "provider": "Mistral",
-     "speed_tok_s": 93.0,
-     "first_token_s": 0.57,
-     "in_per_m": 0.4,
-     "out_per_m": 2.0,
-     "context": "262k",
-     "quant": null,
-     "blended_per_m": 0.8
-    }
-   ]
+   "providers": []
   },
   {
    "id": "qwen/qwen3.5-27b",
@@ -5449,8 +5427,9 @@
    "released_at": "2026-02-25",
    "freshness": {
     "score": 3,
-    "age_months": 9.1
+    "age_months": 9.3
    },
+   "description": "Qwen3.5 27B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, 27B params, bas coût. Scores : AA Intelligence 22.9, GPQA Diamond 85.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 22.9,
@@ -5484,8 +5463,8 @@
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
-     "speed_tok_s": 22.0,
-     "first_token_s": 12.0,
+     "speed_tok_s": 27.0,
+     "first_token_s": 0.52,
      "in_per_m": 0.195,
      "out_per_m": 1.56,
      "context": "262k",
@@ -5493,9 +5472,19 @@
      "blended_per_m": 0.53625
     },
     {
+     "provider": "Chutes",
+     "speed_tok_s": 37.0,
+     "first_token_s": 1.7,
+     "in_per_m": 0.2,
+     "out_per_m": 1.75,
+     "context": "262k",
+     "quant": "fp8",
+     "blended_per_m": 0.5875
+    },
+    {
      "provider": "SiliconFlow",
-     "speed_tok_s": 10.0,
-     "first_token_s": 6.87,
+     "speed_tok_s": 19.0,
+     "first_token_s": 1.89,
      "in_per_m": 0.25,
      "out_per_m": 2.0,
      "context": "262k",
@@ -5504,8 +5493,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 46.0,
-     "first_token_s": 1.36,
+     "speed_tok_s": 51.0,
+     "first_token_s": 0.42,
      "in_per_m": 0.26,
      "out_per_m": 2.6,
      "context": "262k",
@@ -5514,8 +5503,8 @@
     },
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 39.0,
-     "first_token_s": 1.03,
+     "speed_tok_s": 52.0,
+     "first_token_s": 0.8,
      "in_per_m": 0.39,
      "out_per_m": 3.9,
      "context": "262k",
@@ -5535,9 +5524,10 @@
    "context_tokens": 1048576,
    "released_at": "2026-10-02",
    "freshness": {
-    "score": 5,
-    "age_months": 1.9
+    "score": 4,
+    "age_months": 2.1
    },
+   "description": "Ling 3.1 Flash est un modèle haut de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (25B actifs/560B total), très récent, très bas coût. Scores : AA Intelligence 29.6, FrontierCode2 17.2.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 29.6,
@@ -5553,10 +5543,10 @@
     "gpqa_diamond": null
    },
    "pricing": {
-    "in_per_m": 0.075,
-    "out_per_m": 0.225,
-    "blended_per_m": 0.1125,
-    "perf_per_dollar": 263.1111
+    "in_per_m": 0.3,
+    "out_per_m": 0.9,
+    "blended_per_m": 0.45,
+    "perf_per_dollar": 65.7778
    },
    "self_host": {
     "vram_q2_gb": 185.8,
@@ -5570,13 +5560,13 @@
    "providers": [
     {
      "provider": "Ant Digital",
-     "speed_tok_s": 75.0,
-     "first_token_s": 1.8,
-     "in_per_m": 0.075,
-     "out_per_m": 0.225,
+     "speed_tok_s": 71.0,
+     "first_token_s": 0.78,
+     "in_per_m": 0.3,
+     "out_per_m": 0.9,
      "context": "1.0M",
      "quant": "fp8",
-     "blended_per_m": 0.1125
+     "blended_per_m": 0.45
     }
    ]
   },
@@ -5592,8 +5582,9 @@
    "released_at": "2026-03-11",
    "freshness": {
     "score": 3,
-    "age_months": 8.6
+    "age_months": 8.8
    },
+   "description": "Nemotron 3 Super 120B A12B est un modèle haut de gamme de NVIDIA (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (12B actifs/120B total), très bas coût. Scores : AA Intelligence 12.8, GPQA Diamond 80.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 12.8,
@@ -5627,23 +5618,13 @@
    "providers": [
     {
      "provider": "DeepInfra",
-     "speed_tok_s": 176.0,
-     "first_token_s": 0.42,
+     "speed_tok_s": 172.0,
+     "first_token_s": 0.28,
      "in_per_m": 0.075,
      "out_per_m": 0.4,
      "context": "262k",
      "quant": "bf16",
      "blended_per_m": 0.15625
-    },
-    {
-     "provider": "DeepInfra",
-     "speed_tok_s": 254.0,
-     "first_token_s": 0.32,
-     "in_per_m": 0.113,
-     "out_per_m": 0.6,
-     "context": "262k",
-     "quant": "bf16",
-     "blended_per_m": 0.23475
     }
    ]
   }
