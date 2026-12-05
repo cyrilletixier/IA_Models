@@ -26,6 +26,8 @@
 
 <main class="wrap">
 
+	<div id="hardware-detected-banner" class="hardware-banner" role="status" aria-live="polite" hidden></div>
+
 	<section class="page-head">
 		<h1>hardware</h1>
 		<p>Le matériel capable de faire tourner les poids ouverts : coût initial, consommation, VRAM et tokens par seconde. Choisissez un modèle et sa quantisation, la page dit qui tient et à quelle vitesse. Cliquez un composant : sa VRAM s'injecte directement dans le filtre de la page auto-hébergement.</p>
@@ -55,7 +57,7 @@
 			</thead>
 			<tbody></tbody>
 		</table>
-	</section>
+</section>
 
 	<p class="footer-note">
 		tok/s (batch 1, décode) = <code>bande passante (GB/s) × 0.55 / (poids actifs × octets_par_poids)</code>, selon la quantisation choisie. Modèle dense : tous les poids sont lus.

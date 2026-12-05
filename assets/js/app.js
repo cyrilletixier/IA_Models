@@ -214,6 +214,7 @@ async function detectHardware() {
 		ram: null,
 		fromWebGL: false,
 		fromNavigator: false,
+		vramEstimated: false,
 	};
 
 	// 1. GPU + VRAM via WebGL
@@ -244,6 +245,7 @@ async function detectHardware() {
 				result.vram = Math.round(vramBytes / (1024 * 1024 * 1024));
 			} else if (result.gpu) {
 				result.vram = estimateVramFromGpuName(result.gpu);
+				result.vramEstimated = true;
 			}
 		}
 	} catch (e) {
@@ -270,7 +272,7 @@ async function detectHardware() {
 /* ---------- page dashboard : que prendre ? ---------- */
 
 function renderDashboard(dataset) {
-	const host = document.querySelector("#dispatch");
+	const host = document.queryQuerySelector("#dispatch");
 	if (!host) return;
 	const models = dataset.models;
 	const priced = models.filter((m) => m.pricing && m.pricing.blended_per_m > 0);
@@ -742,7 +744,6 @@ function renderHosting(dataset) {
 	const fitOnlyBox = document.querySelector("#fit-only");
 	const countEl = document.querySelector("#fit-count");
 	const tbody = host.querySelector("tbody");
-	const detectedEl = document.querySelector("#detected-hardware");
 
 	function hashVram() {
 		const match = (location.hash || "").match(/vram=([\d.]+)/);
@@ -751,43 +752,6 @@ function renderHosting(dataset) {
 	if (hashVram() != null) {
 		vram = hashVram();
 		if (!VRAM_PRESETS.includes(vram)) customMode = true;
-	}
-
-	// Détection automatique du matériel
-	let detectedVram = null;
-	let detectedInfo = null;
-
-	async function runDetection() {
-		const hw = await detectHardware();
-		detectedInfo = hw;
-
-		// Affiche le badge de détection
-		if (detectedEl) {
-			if (hw.gpu || hw.cpuCores || hw.ram) {
-				let badge = "Détecté : ";
-				const parts = [];
-				if (hw.gpu) parts.push(hw.gpu);
-				if (hw.vram) parts.push(hw.vram + " Go VRAM");
-				if (hw.cpuCores) parts.push(hw.cpuCores + " cœurs CPU");
-				if (hw.ram) parts.push(hw.ram + " Go RAM");
-				badge += parts.join(" · ");
-				detectedEl.textContent = badge;
-				detectedEl.style.display = "block";
-			} else {
-				detectedEl.textContent = "Détection automatique indisponible — sélectionnez manuellement";
-				detectedEl.style.display = "block";
-			}
-		}
-
-		// Pré-sélectionne la VRAM détectée si disponible et pas de hash
-		if (hw.vram && hashVram() == null) {
-			detectedVram = hw.vram;
-			const closest = VRAM_PRESETS.find(p => p >= hw.vram) || VRAM_PRESETS[VRAM_PRESETS.length - 1];
-			vram = closest;
-			customMode = !VRAM_PRESETS.includes(vram);
-			updateSelect();
-			draw();
-		}
 	}
 
 	function updateSelect() {
@@ -900,9 +864,7 @@ function renderHosting(dataset) {
 		draw();
 	});
 
-	// Lance la détection
-	runDetection();
-
+	updateSelect();
 	draw();
 }
 
@@ -924,6 +886,35 @@ function renderHardware(dataset) {
 	const quantSelect = document.querySelector("#hw-quant");
 	const countEl = document.querySelector("#hw-fit-count");
 	const tbody = host.querySelector("tbody");
+	const bannerEl = document.querySelector("#hardware-detected-banner");
+
+	// Détection matérielle au tout début
+	detectHardware().then((detected) => {
+		if (bannerEl && (detected.gpu || detected.cpuCores || detected.ram)) {
+			const parts = [];
+			if (detected.gpu) parts.push(esc(detected.gpu));
+			if (detected.vram) {
+				parts.push(detected.vramEstimated
+					? "~" + detected.vram + " Go VRAM (estimé)"
+					: detected.vram + " Go VRAM");
+			}
+			if (detected.cpuCores) parts.push(detected.cpuCores + " cœurs CPU");
+			if (detected.ram) parts.push("≈" + detected.ram + " Go RAM");
+
+			let targetVram = detected.vram;
+			if (!targetVram && detected.gpu) {
+				targetVram = estimateVramFromGpuName(detected.gpu);
+			}
+			let linkHtml = "";
+			if (targetVram) {
+				linkHtml = ' <a class="hw-banner-link" href="hosting.html#vram=' + targetVram + '">Voir les modèles compatibles →</a>';
+			}
+
+			const textHtml = '<span><span aria-hidden="true">🖥️</span> <strong>Matériel détecté :</strong> ' + parts.join(" · ") + '</span>';
+			bannerEl.innerHTML = textHtml + linkHtml;
+			bannerEl.hidden = false;
+		}
+	}).catch((e) => console.debug("Détection matérielle indisponible:", e));
 
 	modelSelect.innerHTML = models
 		.slice()
