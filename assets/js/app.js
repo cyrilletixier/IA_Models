@@ -163,18 +163,57 @@ const GPU_VRAM_MAP = {
 	"apple m4": 16, "apple m4 pro": 24, "apple m4 max": 64, "apple m4 ultra": 128,
 };
 
+/* Bande passante mémoire unifiée Apple Silicon (GB/s) */
+const APPLE_BW_MAP = {
+	"apple m1 ultra": 800, "apple m1 max": 400, "apple m1 pro": 200, "apple m1": 68,
+	"apple m2 ultra": 800, "apple m2 max": 400, "apple m2 pro": 200, "apple m2": 100,
+	"apple m3 ultra": 819, "apple m3 max": 400, "apple m3 pro": 150, "apple m3": 100,
+	"apple m4 ultra": 1092, "apple m4 max": 546, "apple m4 pro": 273, "apple m4": 120,
+};
+
+/* Chaînes renvoyées quand le navigateur masque le vrai GPU
+   (Brave : chaîne générique unique ; Firefox resistFingerprinting ; rendu logiciel). */
+const MASKED_GPU_PATTERNS = [/^brave/, /^generic/, /^webkit webgl$/, /^mozilla$/, /^disabled$/, /swiftshader/, /llvmpipe/, /software/, /basic render/];
+
+/* Hypothèse par défaut pour la RAM système : DDR4-3200 double canal ≈ 51 GB/s.
+   Aucune API navigateur ne donne la fréquence ni le nombre de canaux. */
+const DEFAULT_RAM_BW = 51;
+/* Part de la RAM système qu'un modèle peut raisonnablement occuper (OS + appli à côté). */
+const RAM_USABLE_RATIO = 0.75;
+const LOCAL_HW_KEY = "ia_models.local_hw";
+
 function normalizeGpuName(renderer) {
-	const s = renderer.toLowerCase();
+	const s = String(renderer).toLowerCase();
 	let name = s
 		.replace(/^angle\s*\(/, "")
 		.replace(/direct3d\d+.*$/, "")
 		.replace(/vs_\d+.*$/, "")
 		.replace(/ps_\d+.*$/, "")
+		.replace(/\(r\)|\(tm\)/g, "")
 		.replace(/\(.*?\)/g, "")
 		.replace(/\[.*?\]/g, "")
+		.replace(/,\s*$/, "")
 		.trim();
 	name = name.replace(/\s+/g, " ");
-	return name;
+	// "intel, intel iris xe graphics" -> "intel iris xe graphics"
+	const comma = name.match(/^([a-z]+),\s*(.+)$/);
+	if (comma && comma[2].startsWith(comma[1])) name = comma[2];
+	else if (comma) name = comma[1] + " " + comma[2];
+	return name.replace(/[,\s]+$/, "");
+}
+
+function isMaskedGpu(name) {
+	return !name || MASKED_GPU_PATTERNS.some((re) => re.test(name));
+}
+
+/* GPU intégré : partage la RAM système (pas de VRAM dédiée exploitable). */
+function isIntegratedGpu(name) {
+	if (!name) return false;
+	if (/apple m\d/.test(name)) return true;
+	if (/intel/.test(name) && !/arc a\d|arc b\d/.test(name)) return true; // UHD, Iris Xe, Arc intégré "intel arc graphics"
+	if (/radeon(\(tm\))? (graphics|vega)|radeon \d{3}m|vega \d+ graphics/.test(name)) return true; // APU AMD
+	if (/adreno|mali|powervr/.test(name)) return true;
+	return false;
 }
 
 function estimateVramFromGpuName(gpuName) {
@@ -199,74 +238,160 @@ function estimateVramFromGpuName(gpuName) {
 	if (name.includes("arc a5")) return 8;
 	if (name.includes("arc a3")) return 6;
 	if (name.includes("arc b5")) return 12;
-	if (name.includes("apple m1")) return 16;
-	if (name.includes("apple m2")) return 16;
-	if (name.includes("apple m3")) return 18;
-	if (name.includes("apple m4")) return 24;
 	return null;
 }
 
 async function detectHardware() {
 	const result = {
-		gpu: null,
+		gpu: null,          // nom normalisé, null si inconnu/masqué
+		gpuRaw: null,       // chaîne brute renvoyée par le navigateur
+		gpuMasked: false,   // le navigateur a renvoyé une chaîne générique
+		gpuSource: null,    // "webgl" | "webgpu"
+		integrated: false,
 		vram: null,
-		cpuCores: null,
-		ram: null,
-		fromWebGL: false,
-		fromNavigator: false,
 		vramEstimated: false,
+		cpuThreads: null,
+		ram: null,
+		brave: false,
 	};
 
-	// 1. GPU + VRAM via WebGL
+	try {
+		result.brave = !!(navigator.brave && typeof navigator.brave.isBrave === "function");
+	} catch (e) { /* ignore */ }
+
+	// 1. GPU via WebGL (nom "unmasked" du renderer)
 	try {
 		const canvas = document.createElement("canvas");
 		const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
 		if (gl) {
 			const debugRenderer = gl.getExtension("WEBGL_debug_renderer_info");
-			if (debugRenderer) {
-				const renderer = gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL);
-				if (renderer) {
-					result.gpu = normalizeGpuName(renderer);
-					result.fromWebGL = true;
-				}
-			}
-
-			let vramBytes = null;
-			const videoMemExt = gl.getExtension("WEBGL_video_memory") || gl.getExtension("WEBGL_debug_memory");
-			if (videoMemExt) {
-				if (videoMemExt.TOTAL_GPU_MEMORY_CHROMIUM !== undefined) {
-					vramBytes = gl.getParameter(videoMemExt.TOTAL_GPU_MEMORY_CHROMIUM);
-				} else if (videoMemExt.GPU_MEMORY_SIZE_CHROMIUM !== undefined) {
-					vramBytes = gl.getParameter(videoMemExt.GPU_MEMORY_SIZE_CHROMIUM);
-				}
-			}
-
-			if (vramBytes && vramBytes > 0) {
-				result.vram = Math.round(vramBytes / (1024 * 1024 * 1024));
-			} else if (result.gpu) {
-				result.vram = estimateVramFromGpuName(result.gpu);
-				result.vramEstimated = true;
+			const raw = debugRenderer
+				? gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL)
+				: gl.getParameter(gl.RENDERER);
+			if (raw) {
+				result.gpuRaw = String(raw);
+				const name = normalizeGpuName(raw);
+				if (isMaskedGpu(name)) result.gpuMasked = true;
+				else { result.gpu = name; result.gpuSource = "webgl"; }
 			}
 		}
 	} catch (e) {
 		console.debug("Détection WebGL échouée:", e);
 	}
 
-	// 2. CPU / RAM via Navigator API
+	// 2. Repli WebGPU (vendor/architecture/description), utile si WebGL est masqué
+	if (!result.gpu) {
+		try {
+			if (navigator.gpu && navigator.gpu.requestAdapter) {
+				const adapter = await navigator.gpu.requestAdapter();
+				const info = adapter && (adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : null));
+				if (info) {
+					const desc = (info.description || "").trim();
+					const label = desc || [info.vendor, info.architecture].filter(Boolean).join(" ");
+					const name = label ? normalizeGpuName(label) : "";
+					if (name && !isMaskedGpu(name)) {
+						result.gpu = name;
+						result.gpuSource = "webgpu";
+						result.gpuMasked = false;
+					}
+				}
+			}
+		} catch (e) {
+			console.debug("Détection WebGPU échouée:", e);
+		}
+	}
+
+	if (result.gpu) {
+		result.integrated = isIntegratedGpu(result.gpu);
+		if (!result.integrated) {
+			result.vram = estimateVramFromGpuName(result.gpu);
+			result.vramEstimated = result.vram != null;
+		}
+	}
+
+	// 3. CPU / RAM via Navigator
+	//    hardwareConcurrency = threads logiques (Brave le randomise vers le bas) ;
+	//    deviceMemory = RAM arrondie à une puissance de 2, plafonnée (8 Go jadis, 32 Go depuis Chrome 147), absente sur Firefox/Safari.
 	try {
-		if (navigator.hardwareConcurrency) {
-			result.cpuCores = navigator.hardwareConcurrency;
-			result.fromNavigator = true;
-		}
-		if (navigator.deviceMemory) {
-			result.ram = navigator.deviceMemory;
-			result.fromNavigator = true;
-		}
+		if (navigator.hardwareConcurrency) result.cpuThreads = navigator.hardwareConcurrency;
+		if (navigator.deviceMemory) result.ram = navigator.deviceMemory;
 	} catch (e) {
 		console.debug("Détection Navigator échouée:", e);
 	}
 
 	return result;
+}
+
+function loadLocalOverrides() {
+	try {
+		return JSON.parse(localStorage.getItem(LOCAL_HW_KEY) || "null") || {};
+	} catch (e) {
+		return {};
+	}
+}
+
+function saveLocalOverrides(o) {
+	try {
+		if (o && Object.keys(o).length) localStorage.setItem(LOCAL_HW_KEY, JSON.stringify(o));
+		else localStorage.removeItem(LOCAL_HW_KEY);
+	} catch (e) { /* stockage indisponible */ }
+}
+
+/* Profil effectif du poste local = détection navigateur, corrigée par la saisie manuelle. */
+function localProfile(detected, overrides, hwCatalog) {
+	const d = detected || {};
+	const o = overrides || {};
+	const has = (k) => o[k] !== undefined && o[k] !== null && o[k] !== "";
+	const gpu = has("gpu") ? String(o.gpu).toLowerCase().trim() : d.gpu;
+	const integrated = has("vram") ? Number(o.vram) === 0 : (gpu ? isIntegratedGpu(gpu) : d.integrated);
+	const apple = !!(gpu && /apple m\d/.test(gpu));
+
+	let vram = has("vram") ? Number(o.vram) : (integrated ? 0 : d.vram);
+	const ram = has("ram") ? Number(o.ram) : d.ram;
+
+	// Bande passante mémoire : saisie > Apple (unifiée) > défaut DDR4 double canal
+	let ramBw = has("ramBw") ? Number(o.ramBw) : null;
+	if (ramBw == null && apple) {
+		const key = Object.keys(APPLE_BW_MAP).find((k) => gpu.includes(k));
+		if (key) ramBw = APPLE_BW_MAP[key];
+	}
+	const ramBwGuessed = ramBw == null;
+	if (ramBw == null) ramBw = DEFAULT_RAM_BW;
+
+	// GPU dédié : bande passante depuis le catalogue si le nom correspond
+	let gpuBw = has("gpuBw") ? Number(o.gpuBw) : null;
+	if (gpuBw == null && gpu && vram > 0 && hwCatalog) {
+		const g = gpu.replace(/^(nvidia|amd|intel)\s+(geforce\s+)?/, "");
+		const match = hwCatalog.find((h) => h.name.toLowerCase().startsWith(g.split(" ").slice(0, 3).join(" ")));
+		if (match) gpuBw = match.bw_gbs;
+	}
+
+	return {
+		gpu,
+		integrated,
+		apple,
+		vram: vram || 0,
+		vramEstimated: !has("vram") && !!d.vramEstimated,
+		ram: ram || null,
+		ramUsable: ram ? Math.floor(ram * RAM_USABLE_RATIO) : null,
+		ramBw,
+		ramBwGuessed: ramBwGuessed && !has("ramBw"),
+		gpuBw,
+		cpuThreads: has("cpuThreads") ? Number(o.cpuThreads) : d.cpuThreads,
+		manual: Object.keys(o).length > 0,
+	};
+}
+
+/* Peut-on charger le modèle localement ? GPU dédié d'abord, sinon RAM système (CPU / iGPU / Apple). */
+function evaluateLocal(p, need, activeGB, eff) {
+	if (p.vram > 0 && need <= p.vram) {
+		const bw = p.gpuBw || null;
+		return { fits: true, where: "VRAM", tok: bw ? eff * bw / activeGB : null };
+	}
+	if (p.ramUsable && need <= p.ramUsable) {
+		return { fits: true, where: p.apple ? "mémoire unifiée" : "RAM", tok: eff * p.ramBw / activeGB };
+	}
+	return { fits: false, where: null, tok: null };
 }
 
 /* ---------- page dashboard : que prendre ? ---------- */
@@ -883,35 +1008,12 @@ function renderHardware(dataset) {
 	const quantSelect = document.querySelector("#hw-quant");
 	const countEl = document.querySelector("#hw-fit-count");
 	const tbody = host.querySelector("tbody");
-	const bannerEl = document.querySelector("#hardware-detected-banner");
-
-	// Détection matérielle au tout début
-	detectHardware().then((detected) => {
-		if (bannerEl && (detected.gpu || detected.cpuCores || detected.ram)) {
-			const parts = [];
-			if (detected.gpu) parts.push(esc(detected.gpu));
-			if (detected.vram) {
-				parts.push(detected.vramEstimated
-					? "~" + detected.vram + " Go VRAM (estimé)"
-					: detected.vram + " Go VRAM");
-			}
-			if (detected.cpuCores) parts.push(detected.cpuCores + " cœurs CPU");
-			if (detected.ram) parts.push("≈" + detected.ram + " Go RAM");
-
-			let targetVram = detected.vram;
-			if (!targetVram && detected.gpu) {
-				targetVram = estimateVramFromGpuName(detected.gpu);
-			}
-			let linkHtml = "";
-			if (targetVram) {
-				linkHtml = ' <a class="hw-banner-link" href="hosting.html#vram=' + targetVram + '">Voir les modèles compatibles →</a>';
-			}
-
-			const textHtml = '<span><span aria-hidden="true">🖥️</span> <strong>Matériel détecté :</strong> ' + parts.join(" · ") + '</span>';
-			bannerEl.innerHTML = textHtml + linkHtml;
-			bannerEl.hidden = false;
-		}
-	}).catch((e) => console.debug("Détection matérielle indisponible:", e));
+	const fmtTok = (t) => (t >= 10 ? t.toFixed(0) : t.toFixed(1));
+	let detected = null;
+	let editing = false;
+	detectHardware()
+		.then((d) => { detected = d; draw(); })
+		.catch((e) => console.debug("Détection matérielle indisponible:", e));
 
 	modelSelect.innerHTML = models
 		.slice()
@@ -937,6 +1039,116 @@ function renderHardware(dataset) {
 		}
 	});
 
+	/* Première ligne du tableau : le poste qui affiche la page. */
+	function localRowHtml(need, activeGB) {
+		if (!detected) {
+			return { html: '<tr class="row-local"><td colspan="8"><span class="cell-main">💻 Ce poste</span> <span class="cell-sub">détection en cours…</span></td></tr>', verdict: null };
+		}
+		const o = loadLocalOverrides();
+		const p = localProfile(detected, o, hw);
+		const ev = evaluateLocal(p, need, activeGB, eff);
+		const unknown = !p.ramUsable && !(p.vram > 0);
+
+		// Titre + badges
+		const gpuLabel = p.gpu
+			? esc(p.gpu.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(Rtx|Gtx|Rx|Uhd|Amd|Gpu|Xtx|Xt|Ti)\b/g, (w) => w.toUpperCase()))
+			: (detected.gpuMasked ? "GPU masqué par le navigateur" : "GPU non détecté");
+		const tags = [];
+		tags.push(p.manual ? '<span class="badge best">saisie manuelle</span>' : '<span class="badge">détecté</span>');
+		if (p.gpu) tags.push('<span class="badge">' + (p.vram > 0 ? "GPU dédié" : p.apple ? "mémoire unifiée" : "GPU intégré") + "</span>");
+
+		// Ligne explicative : ce que l'on sait vraiment
+		const notes = [];
+		if (p.cpuThreads) notes.push(p.cpuThreads + " threads CPU" + (detected.brave && !o.cpuThreads ? " (Brave randomise cette valeur)" : ""));
+		if (!o.gpu && detected.gpuMasked) notes.push(detected.brave ? "Brave remplace le nom du GPU par une valeur générique" : "nom du GPU masqué (« " + esc(detected.gpuRaw || "") + " »)");
+		if (!o.ram && detected.ram) notes.push("RAM arrondie et plafonnée par le navigateur");
+		if (!o.ram && !detected.ram) notes.push("RAM non exposée par ce navigateur");
+		if (p.ramBwGuessed && !(p.vram > 0)) notes.push("bande passante supposée DDR4 double canal");
+
+		let memCell;
+		if (p.vram > 0) {
+			memCell = (p.vramEstimated ? "~" : "") + p.vram + " Go" +
+				(p.ram ? '<div class="cell-sub">+ ' + p.ram + " Go RAM</div>" : "");
+		} else if (p.ram) {
+			memCell = p.ram + " Go RAM" + '<div class="cell-sub">partagée, ~' + p.ramUsable + " Go utilisables</div>";
+		} else {
+			memCell = '<span class="na">?</span>';
+		}
+		const bwCell = ev.where === "VRAM" || (!ev.fits && p.vram > 0)
+			? (p.gpuBw ? p.gpuBw + " GB/s" : '<span class="na">?</span>')
+			: (p.ramBwGuessed ? "~" : "") + p.ramBw + " GB/s";
+
+		let tokCell = '<span class="na">--</span>';
+		if (ev.fits && ev.tok) tokCell = '<span class="pos">' + fmtTok(ev.tok) + "</span>";
+		else if (ev.fits) tokCell = '<span class="na" title="renseignez la bande passante du GPU">?</span>';
+
+		let status;
+		if (unknown) status = '<span class="badge warn">À RENSEIGNER</span>';
+		else if (ev.fits) status = '<span class="badge open">TIENT</span><div class="cell-sub">en ' + ev.where + "</div>";
+		else status = '<span class="badge nope">TROP PETIT</span>';
+
+		const linkVram = p.vram > 0 ? p.vram : p.ramUsable;
+		const nameHtml = linkVram
+			? '<a href="hosting.html#vram=' + linkVram + '">💻 Ce poste</a>'
+			: "💻 Ce poste";
+
+		let html =
+			'<tr class="row-local' + (ev.fits || unknown ? "" : " row-dim") + '">' +
+			'<td><span class="cell-main">' + nameHtml + "</span> " + tags.join(" ") +
+			'<div class="cell-sub">' + gpuLabel + (notes.length ? " · " + notes.join(" · ") : "") + "</div>" +
+			'<button type="button" class="btn-link" id="hw-local-edit">' + (editing ? "fermer" : "corriger ma config") + "</button></td>" +
+			'<td class="num">' + memCell + "</td>" +
+			'<td class="num dim">' + bwCell + "</td>" +
+			'<td class="num dim">--</td>' +
+			'<td class="num dim">--</td>' +
+			'<td class="num dim">déjà là</td>' +
+			'<td class="num">' + tokCell + "</td>" +
+			"<td>" + status + "</td></tr>";
+
+		if (editing) {
+			const v = (k, fallback) => esc(o[k] != null ? o[k] : (fallback != null ? fallback : ""));
+			html +=
+				'<tr class="row-local-edit"><td colspan="8"><form id="hw-local-form" class="local-form">' +
+				'<label>GPU <input type="text" name="gpu" placeholder="ex. intel iris xe graphics" value="' + v("gpu", detected.gpu) + '"></label>' +
+				'<label>VRAM dédiée (Go, 0 = GPU intégré) <input type="number" min="0" step="1" name="vram" value="' + v("vram", detected.gpu ? p.vram : "") + '"></label>' +
+				'<label>RAM (Go) <input type="number" min="1" step="1" name="ram" value="' + v("ram", detected.ram) + '"></label>' +
+				'<label>Bande passante RAM (GB/s) <input type="number" min="1" step="1" name="ramBw" placeholder="' + DEFAULT_RAM_BW + '" value="' + v("ramBw") + '"></label>' +
+				'<label>Bande passante GPU (GB/s) <input type="number" min="1" step="1" name="gpuBw" placeholder="si GPU dédié" value="' + v("gpuBw") + '"></label>' +
+				'<label>Threads CPU <input type="number" min="1" step="1" name="cpuThreads" value="' + v("cpuThreads", detected.cpuThreads) + '"></label>' +
+				'<div class="local-form-actions"><button type="submit">enregistrer</button> <button type="button" id="hw-local-reset">revenir à la détection</button></div>' +
+				'<p class="cell-sub">Repères : DDR4-3200 double canal ≈ 51 GB/s, DDR5-5600 double canal ≈ 90 GB/s, LPDDR5x-7500 ≈ 120 GB/s. ' +
+				"Un GPU intégré (Intel Iris Xe, UHD, Radeon Graphics) n'a pas de VRAM propre : il pioche dans la RAM, c'est elle qui compte. " +
+				"Enregistré uniquement dans ce navigateur.</p>" +
+				"</form></td></tr>";
+		}
+		return { html, verdict: unknown ? null : ev };
+	}
+
+	// Délégation d'événements pour la ligne locale (le tbody est réécrit à chaque draw)
+	tbody.addEventListener("click", (e) => {
+		if (e.target.id === "hw-local-edit") { editing = !editing; draw(); }
+		else if (e.target.id === "hw-local-reset") { saveLocalOverrides({}); editing = false; draw(); }
+	});
+	tbody.addEventListener("submit", (e) => {
+		if (e.target.id !== "hw-local-form") return;
+		e.preventDefault();
+		const fd = new FormData(e.target);
+		const det = detected || {};
+		const o = {};
+		const gpu = String(fd.get("gpu") || "").trim().toLowerCase();
+		if (gpu && gpu !== det.gpu) o.gpu = gpu;
+		for (const k of ["vram", "ram", "ramBw", "gpuBw", "cpuThreads"]) {
+			const raw = String(fd.get(k) || "").trim();
+			if (raw === "") continue;
+			const n = Number(raw);
+			if (!Number.isFinite(n) || n < 0) continue;
+			o[k] = n; // valeur confirmée par l'utilisateur, même si identique à la détection
+		}
+		saveLocalOverrides(o);
+		editing = false;
+		draw();
+	});
+
 	function draw() {
 		const m = models.find((x) => x.id === modelSelect.value) || models[0];
 		if (!m) return;
@@ -953,7 +1165,9 @@ function renderHardware(dataset) {
 			})
 			.sort((a, b) => (b.fits - a.fits) || (b.tok - a.tok));
 
-		tbody.innerHTML = rows
+		const local = localRowHtml(need, activeGB);
+
+		tbody.innerHTML = local.html + rows
 			.map(({ h, fits, tok }) => {
 				const elecHour = (h.tdp_w / 1000 * elec).toFixed(2);
 				return (
@@ -983,9 +1197,14 @@ function renderHardware(dataset) {
 		const nFit = rows.filter((r) => r.fits).length;
 		const best = rows.find((r) => r.fits);
 		countEl.textContent =
-			nFit + " / " + hw.length + " configurations tiennent " + esc(m.name) + " @ " + q.label +
+			nFit + " / " + hw.length + " configurations tiennent " + m.name + " @ " + q.label +
 			" (" + need.toFixed(1) + " Go)" +
-			(best ? " — max ~" + (best.tok >= 10 ? best.tok.toFixed(0) : best.tok.toFixed(1)) + " tok/s (" + esc(best.h.name) + ")" : "");
+			(best ? " — max ~" + fmtTok(best.tok) + " tok/s (" + best.h.name + ")" : "") +
+			(local.verdict
+				? " · ce poste : " + (local.verdict.fits
+					? "oui, en " + local.verdict.where + (local.verdict.tok ? " (~" + fmtTok(local.verdict.tok) + " tok/s)" : "")
+					: "non")
+				: "");
 	}
 
 	modelSelect.addEventListener("change", draw);
