@@ -529,17 +529,18 @@ function benchSummaryHTML(m, defs) {
 			let val;
 			if (b && b.value != null) {
 				const unit = b.unit != null ? b.unit : d.unit || "";
+				const setting = b.setting && b.setting !== "not stated" ? b.setting : null;
 				const tip = [
 					b.name || d.label,
 					b.source || d.publisher,
-					b.setting ? "réglage " + b.setting : null,
+					setting ? "réglage " + setting : null,
 					b.version ? "version " + b.version : null,
 					b.date || null,
 				].filter(Boolean).join(" · ");
 				val = '<b title="' + esc(tip) + '">' + Number(b.value).toFixed(unit === "" && b.value >= 1000 ? 0 : 1) +
 					(unit ? " " + esc(unit) : "") +
 					(d.key === "aa_intelligence" ? aaStar(m) : "") +
-					(b.setting ? ' <span class="faint">' + esc(b.setting) + "</span>" : "") + "</b>";
+					(setting ? ' <span class="faint">' + esc(setting) + "</span>" : "") + "</b>";
 			} else {
 				val = '<b><span class="na" title="pas de score publié">—</span></b>';
 			}
