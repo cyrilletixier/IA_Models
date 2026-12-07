@@ -440,8 +440,9 @@ table.grid td.faint { color: var(--text-faint); }
 
 .v4-tag {
 	color: var(--amber);
-	font-size: 10px;
-	margin-left: 4px;
+	font-size: 11px;
+	margin-left: 1px;
+	cursor: help;
 	vertical-align: middle;
 }
 
