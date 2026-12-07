@@ -939,7 +939,8 @@ function aaQuantLossPct(m, qKey) {
 function renderHosting(dataset) {
 	const host = document.querySelector("#hosting-table");
 	if (!host) return;
-	const open = dataset.models.filter((m) => m.open_weights);
+	// seuls les modèles dont la taille est connue : sans elle, ni VRAM ni AA ≈
+	const open = dataset.models.filter((m) => m.open_weights && m.self_host);
 	const QUANTA = quantDefs(dataset);
 
 	let vram = 16;

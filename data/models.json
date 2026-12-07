@@ -1475,8 +1475,8 @@
    "lab": "Moonshot AI",
    "lab_color": "#a32cdf",
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 2800,
+   "params_active_b": 104,
    "context_tokens": 1048576,
    "released_at": "2026-10-23",
    "freshness": {
@@ -1507,7 +1507,15 @@
     "blended_per_m": 2.21475,
     "perf_per_dollar": 24.8787
    },
-   "self_host": null,
+   "self_host": {
+    "vram_q2_gb": 925.0,
+    "vram_q3_gb": 1177.2,
+    "vram_q4_gb": 1625.5,
+    "vram_q5_gb": 1961.5,
+    "vram_q6_gb": 2297.8,
+    "vram_q8_gb": 3081.5,
+    "vram_fp16_gb": 5602.5
+   },
    "providers": [
     {
      "provider": "Wafer",
@@ -2265,8 +2273,8 @@
    "lab": "Mistral AI",
    "lab_color": "#ff7000",
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 1050,
+   "params_active_b": 52,
    "context_tokens": 1048576,
    "released_at": "2026-10-06",
    "freshness": {
@@ -2297,7 +2305,15 @@
     "blended_per_m": 1.05,
     "perf_per_dollar": 36.5714
    },
-   "self_host": null,
+   "self_host": {
+    "vram_q2_gb": 347.5,
+    "vram_q3_gb": 442.2,
+    "vram_q4_gb": 610.5,
+    "vram_q5_gb": 736.5,
+    "vram_q6_gb": 862.8,
+    "vram_q8_gb": 1156.5,
+    "vram_fp16_gb": 2102.5
+   },
    "providers": [
     {
      "provider": "Mistral",
@@ -2327,8 +2343,8 @@
    "lab": "DeepSeek",
    "lab_color": "#4d6bfe",
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 763,
+   "params_active_b": 16,
    "context_tokens": 1048576,
    "released_at": "2026-09-10",
    "freshness": {
@@ -2355,7 +2371,15 @@
     "blended_per_m": 0.157725,
     "perf_per_dollar": 250.4359
    },
-   "self_host": null,
+   "self_host": {
+    "vram_q2_gb": 252.8,
+    "vram_q3_gb": 321.7,
+    "vram_q4_gb": 444.0,
+    "vram_q5_gb": 535.6,
+    "vram_q6_gb": 627.5,
+    "vram_q8_gb": 840.8,
+    "vram_fp16_gb": 1528.5
+   },
    "providers": [
     {
      "provider": "Baidu Qianfan",
@@ -2695,8 +2719,8 @@
    "lab": "DeepSeek",
    "lab_color": "#4d6bfe",
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 763,
+   "params_active_b": 16,
    "context_tokens": 1048576,
    "released_at": "2026-10-17",
    "freshness": {
@@ -2728,7 +2752,15 @@
     "blended_per_m": 0.065,
     "perf_per_dollar": 498.4615
    },
-   "self_host": null,
+   "self_host": {
+    "vram_q2_gb": 252.8,
+    "vram_q3_gb": 321.7,
+    "vram_q4_gb": 444.0,
+    "vram_q5_gb": 535.6,
+    "vram_q6_gb": 627.5,
+    "vram_q8_gb": 840.8,
+    "vram_fp16_gb": 1528.5
+   },
    "providers": []
   },
   {
@@ -4361,8 +4393,8 @@
    "lab": "Z.ai",
    "lab_color": "#3fc1ff",
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 744,
+   "params_active_b": 40,
    "context_tokens": 1048576,
    "released_at": "2026-08-18",
    "freshness": {
@@ -4393,7 +4425,15 @@
     "blended_per_m": 0.402275,
     "perf_per_dollar": 111.3666
    },
-   "self_host": null,
+   "self_host": {
+    "vram_q2_gb": 246.5,
+    "vram_q3_gb": 313.7,
+    "vram_q4_gb": 433.0,
+    "vram_q5_gb": 522.3,
+    "vram_q6_gb": 611.9,
+    "vram_q8_gb": 819.9,
+    "vram_fp16_gb": 1490.5
+   },
    "providers": [
     {
      "provider": "Relace",

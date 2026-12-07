@@ -317,8 +317,8 @@
     }
    },
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 2800,
+   "params_active_b": 104,
    "benchleader_slug": "kimi-k3-1-pro"
   },
   {
@@ -440,8 +440,8 @@
     }
    },
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 1050,
+   "params_active_b": 52,
    "benchleader_slug": "mistral-large-4"
   },
   {
@@ -463,8 +463,8 @@
     }
    },
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 763,
+   "params_active_b": 16,
    "benchleader_slug": "deepseek-v4-1-flash"
   },
   {
@@ -472,8 +472,8 @@
    "name": "DeepSeek V4.1 Flash 1017",
    "lab": "DeepSeek",
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 763,
+   "params_active_b": 16,
    "benchmarks": {
     "aa_intelligence": {
      "value": 32.4,
@@ -903,8 +903,8 @@
     }
    },
    "open_weights": true,
-   "params_total_b": null,
-   "params_active_b": null,
+   "params_total_b": 744,
+   "params_active_b": 40,
    "benchleader_slug": "glm-5-3"
   },
   {
