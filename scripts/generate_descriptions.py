@@ -223,7 +223,7 @@ def generate_description(model: dict, model_info: dict, index: int) -> str:
     price_tier = get_pricing_tier(blended, open_weights)
 
     # Phrase 1 : Positionnement, lab, statut poids
-    sentence1 = f"{name} est un modèle {positionning} {elide_de(lab)}{lab} ({weight_status})."
+    sentence1 = f"{name} est un modèle {positioning} {elide_de(lab)}{lab} ({weight_status})."
 
     # Phrase 2 : Verbe + points forts + features + prix
     sentence2 = f"Il {verb} en {strength_str}"

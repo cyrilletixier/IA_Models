@@ -346,6 +346,15 @@ table.grid td.faint { color: var(--text-faint); }
 
 .badge.open { color: var(--green); border-color: rgba(0, 255, 156, 0.4); }
 
+.selfhost-tag {
+	font-size: 11px;
+	margin-left: 4px;
+	vertical-align: middle;
+	text-decoration: none;
+	opacity: 0.8;
+}
+.selfhost-tag:hover { opacity: 1; text-decoration: none; }
+
 .lab-dot {
 	display: inline-block;
 	width: 8px;
