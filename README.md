@@ -17,6 +17,7 @@
 | Page | Contenu |
 |---|---|
 | `/` (Que prendre ?) | Aide au choix : le modèle gagnant par usage (code, analyse, budget, auto-hébergement, contexte long) + top perf/prix |
+| `/hierarchy.html` | Hiérarchie des LLM : en descendant le score AA de 100 à 0, le modèle le moins cher qui atteint chaque niveau (escalier prix / AA) |
 | `/models.html` | Liste des modèles : contexte, prix, indices Code / Analyse / Global, perf par $ |
 | `/costs.html` | Coûts par scénario de charge (chat, refactoring, analyse de docs) |
 | `/providers.html` | Comparateur par modèle : prix, vitesse et latence de chaque fournisseur (OpenRouter, DeepInfra, Together, API du labo…) |
