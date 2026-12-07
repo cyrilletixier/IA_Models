@@ -502,6 +502,54 @@ const AA_BANDS = [
 		limits: "à cantonner aux tâches étroites et vérifiables" },
 ];
 
+// Benchmarks de la synthèse modèle : 3 métriques curatées (data/benchmarks.json)
+// + liste complémentaire publiée par scripts/fetch_benchmarks.py (_meta.extra_benchmarks).
+const BENCH_CORE = [
+	{ key: "aa_intelligence", label: "AA Intelligence Index", category: "Global", publisher: "Artificial Analysis", unit: "" },
+	{ key: "gpqa_diamond", label: "GPQA Diamond", category: "Raisonnement", publisher: "Epoch AI", unit: "%" },
+	{ key: "frontiercode2", label: "FrontierCode 2.0", category: "Code", publisher: "Artificial Analysis", unit: "%" },
+];
+
+function benchDefs(meta) {
+	const extra = (meta && meta.extra_benchmarks) || [];
+	const seen = new Set(BENCH_CORE.map((d) => d.key));
+	return BENCH_CORE.concat(extra.filter((d) => !seen.has(d.key)));
+}
+
+function benchSummaryHTML(m, defs) {
+	const groups = new Map();
+	for (const d of defs) {
+		if (!groups.has(d.category)) groups.set(d.category, []);
+		groups.get(d.category).push(d);
+	}
+	const blocks = [];
+	for (const [cat, list] of groups) {
+		const rows = list.map((d) => {
+			const b = m.benchmarks[d.key];
+			let val;
+			if (b && b.value != null) {
+				const unit = b.unit != null ? b.unit : d.unit || "";
+				const tip = [
+					b.name || d.label,
+					b.source || d.publisher,
+					b.setting ? "réglage " + b.setting : null,
+					b.version ? "version " + b.version : null,
+					b.date || null,
+				].filter(Boolean).join(" · ");
+				val = '<b title="' + esc(tip) + '">' + Number(b.value).toFixed(unit === "" && b.value >= 1000 ? 0 : 1) +
+					(unit ? " " + esc(unit) : "") +
+					(d.key === "aa_intelligence" ? aaStar(m) : "") +
+					(b.setting ? ' <span class="faint">' + esc(b.setting) + "</span>" : "") + "</b>";
+			} else {
+				val = '<b><span class="na" title="pas de score publié">—</span></b>';
+			}
+			return '<div class="stat-row"><span title="' + esc(d.publisher || "") + '">' + esc(d.label) + "</span>" + val + "</div>";
+		});
+		blocks.push('<div class="bench-cat"><div class="bench-cat-title">' + esc(cat) + "</div>" + rows.join("") + "</div>");
+	}
+	return '<div class="bench-summary">' + blocks.join("") + "</div>";
+}
+
 function aaStar(m) {
 	const aa = m.benchmarks.aa_intelligence;
 	return aa && aa.version && aa.version.startsWith("v4")
@@ -845,7 +893,12 @@ function renderProviders(dataset) {
 					delta + " % (le routeur est le moins cher)") + "</b></div>"
 			);
 		}
-		if (summaryEl) summaryEl.innerHTML = '<div class="provider-summary">' + parts.join("") + "</div>";
+		if (summaryEl) {
+			summaryEl.innerHTML =
+				'<div class="provider-summary">' + parts.join("") + "</div>" +
+				'<div class="provider-summary bench-block"><div class="bench-head">benchmarks</div>' +
+				benchSummaryHTML(m, benchDefs(dataset._meta)) + "</div>";
+		}
 	}
 
 	function draw() {

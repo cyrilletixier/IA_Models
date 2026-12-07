@@ -4,6 +4,7 @@
 Entrées :
     data/benchmarks.json          benchmarks curatés (id OpenRouter + scores sourcés)
     data/raw/openrouter_models.json  snapshot prix/contexte (scripts/fetch_pricing.py)
+    data/benchmarks_extra.json    benchmarks complementaires (scripts/fetch_benchmarks.py)
 
 Sortie :
     data/models.json             dataset consommé par le site statique
@@ -36,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BENCH_FILE = ROOT / "data" / "benchmarks.json"
 PRICING_FILE = ROOT / "data" / "raw" / "openrouter_models.json"
+EXTRA_FILE = ROOT / "data" / "benchmarks_extra.json"
 PROVIDERS_FILE = ROOT / "data" / "providers.json"
 HARDWARE_FILE = ROOT / "data" / "hardware.json"
 OUT_FILE = ROOT / "data" / "models.json"
@@ -163,6 +165,21 @@ def merge_providers(model: dict, providers_by_model: dict) -> None:
     model["providers"] = out
 
 
+CURATED_KEYS = ("aa_intelligence", "frontiercode2", "gpqa_diamond")
+
+
+def merge_extra_benchmarks(model: dict, extra_by_model: dict) -> None:
+    """Ajoute les benchmarks complementaires (scripts/fetch_benchmarks.py).
+
+    Les trois metriques curatees de benchmarks.json restent prioritaires.
+    """
+    entry = extra_by_model.get(model["id"]) or {}
+    for key, score in (entry.get("scores") or {}).items():
+        if key in CURATED_KEYS or not score or score.get("value") is None:
+            continue
+        model["benchmarks"][key] = score
+
+
 def load_quant_table() -> dict:
     hw = load_json(HARDWARE_FILE) if HARDWARE_FILE.exists() else {}
     quant = (hw.get("_meta") or {}).get("quant") or {}
@@ -181,10 +198,13 @@ def main() -> int:
     hardware_snapshot = load_json(HARDWARE_FILE) if HARDWARE_FILE.exists() else None
     price_map = {m["id"]: m for m in pricing_snapshot["models"]}
     providers_by_model = (providers_snapshot or {}).get("by_model", {})
+    extra_snapshot = load_json(EXTRA_FILE) if EXTRA_FILE.exists() else {}
+    extra_by_model = extra_snapshot.get("by_model", {})
 
     models = [merge_model(e, price_map) for e in bench["models"]]
     for m in models:
         merge_providers(m, providers_by_model)
+        merge_extra_benchmarks(m, extra_by_model)
 
     dataset = {
         "_meta": {
@@ -195,6 +215,8 @@ def main() -> int:
             "providers_source": (providers_snapshot or {}).get("_meta", {}).get("source"),
             "hardware": (hardware_snapshot or {}).get("_meta", {}),
             "sources": dict(bench["_meta"].get("sources", {})),
+            "extra_benchmarks": (extra_snapshot.get("_meta") or {}).get("benchmarks", []),
+            "extra_benchmarks_fetched_at_utc": (extra_snapshot.get("_meta") or {}).get("updated"),
             "formula": {
                 "blended_per_m": "(3*price_in + price_out)/4, $/1M tokens",
             "provider_blended": "meme formule appliquee aux prix propres de chaque fournisseur",
