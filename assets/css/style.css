@@ -156,83 +156,31 @@ a:hover { text-decoration: underline; }
 
 /* ---------- hardware detection banner ---------- */
 
-.hardware-banner {
-	background: linear-gradient(90deg, var(--cyan), var(--green));
-	color: var(--bg);
-	padding: 14px 18px;
-	border-radius: 6px;
-	margin-bottom: 22px;
-	font-size: 14px;
-	font-weight: 500;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	flex-wrap: wrap;
-	box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
-	animation: banner-slide-in 0.4s ease-out;
-}
+/* ---------- poste local (page hardware) ---------- */
 
-.hardware-banner[hidden] {
-	display: none;
+tr.row-local td { background: rgba(56, 189, 248, 0.06); border-bottom: 1px solid rgba(56, 189, 248, 0.35); }
+tr.row-local td:first-child { box-shadow: inset 3px 0 0 var(--cyan); }
+tr.row-local-edit td { background: rgba(56, 189, 248, 0.04); }
+.badge.warn { border-color: rgba(245, 197, 66, 0.5); }
+.btn-link {
+	background: none; border: 0; padding: 0; margin-top: 4px;
+	color: var(--cyan); font: inherit; font-size: 11px; cursor: pointer; text-decoration: underline dotted;
 }
-
-@keyframes banner-slide-in {
-	from {
-		opacity: 0;
-		transform: translateY(-10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
+.btn-link:hover { color: var(--green); }
+.local-form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
+.local-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text-dim); }
+.local-form input {
+	background: var(--bg); color: inherit; border: 1px solid var(--border-hi);
+	border-radius: 4px; padding: 6px 8px; font: inherit; font-size: 12px; width: 150px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-	.hardware-banner {
-		animation: none;
-	}
+.local-form input[type="text"] { width: 220px; }
+.local-form input:focus { border-color: var(--green); outline: none; }
+.local-form button {
+	background: none; border: 1px solid var(--green); color: var(--green);
+	border-radius: 4px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer;
 }
-
-.hardware-banner strong {
-	color: inherit;
-}
-
-.hw-banner-link {
-	background: rgba(0, 0, 0, 0.15);
-	color: inherit !important;
-	padding: 6px 14px;
-	border-radius: 4px;
-	font-weight: 600;
-	font-size: 13px;
-	text-decoration: none;
-	white-space: nowrap;
-	transition: background 0.15s, transform 0.1s;
-	border: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.hw-banner-link:hover {
-	background: rgba(0, 0, 0, 0.25);
-	text-decoration: none;
-	transform: translateY(-1px);
-}
-
-.hw-banner-link:focus {
-	outline: 2px solid var(--bg);
-	outline-offset: 2px;
-}
-
-@media (max-width: 720px) {
-	.hardware-banner {
-		padding: 12px 14px;
-		font-size: 13px;
-		gap: 10px;
-	}
-	.hw-banner-link {
-		padding: 8px 16px;
-		font-size: 13px;
-	}
-}
+.local-form button[type="button"] { border-color: var(--text-faint); color: var(--text-dim); }
+.local-form p { flex-basis: 100%; margin: 0; }
 
 /* ---------- KPI grid ---------- */
 

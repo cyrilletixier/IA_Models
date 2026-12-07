@@ -26,11 +26,9 @@
 
 <main class="wrap">
 
-	<div id="hardware-detected-banner" class="hardware-banner" role="status" aria-live="polite" hidden></div>
-
 	<section class="page-head">
 		<h1>hardware</h1>
-		<p>Le matériel capable de faire tourner les poids ouverts : coût initial, consommation, VRAM et tokens par seconde. Choisissez un modèle et sa quantisation, la page dit qui tient et à quelle vitesse. Cliquez un composant : sa VRAM s'injecte directement dans le filtre de la page auto-hébergement.</p>
+		<p>Le matériel capable de faire tourner les poids ouverts : coût initial, consommation, VRAM et tokens par seconde. Choisissez un modèle et sa quantisation, la page dit qui tient et à quelle vitesse. Cliquez un composant : sa VRAM s'injecte directement dans le filtre de la page auto-hébergement. La première ligne, <strong>Ce poste</strong>, est votre machine : détectée par le navigateur et corrigeable à la main.</p>
 	</section>
 
 	<div class="filters">
@@ -65,6 +63,7 @@
 		Estimation rule-of-thumb type llama.cpp, pas une mesure : KV cache, thermique et drivers fourbus non inclus.
 		$/h élec = TDP × 0.35 $/kWh, sans compter le reste de la tour.
 		Prix = occasion/marché constatés, ordre de grandeur en USD — vérifiez avant d'acheter, le hardware ne se rend pas.
+		<strong>Ce poste</strong> : le navigateur ne voit qu'une partie du matériel. La RAM (<code>navigator.deviceMemory</code>) est arrondie et plafonnée (8 Go sur les anciens Chrome, 32 Go depuis Chrome 147), absente sur Firefox et Safari ; le nombre de threads peut être randomisé (Brave) ; le nom du GPU passe par WebGL/WebGPU et est masqué par Brave et Firefox en mode anti-pistage. La vitesse de la RAM n'est jamais visible : DDR4 double canal (~51 GB/s) est supposée. Un GPU intégré utilise la RAM système, dont ~75 % est comptée comme disponible pour le modèle. Corrigez avec « corriger ma config » (stocké dans ce navigateur uniquement).
 		Catologue curé dans <code>data/hardware.json</code>, tout le monde peut proposer une ligne.
 	</p>
 
