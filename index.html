@@ -40,6 +40,34 @@
 	</section>
 
 	<section class="panel">
+		<div class="panel-title">quel niveau de score AA pour quelle tâche — indicatif</div>
+		<div class="panel-body" style="padding:0">
+			<table class="grid" id="aa-bands">
+				<thead>
+					<tr>
+						<th>Score AA</th>
+						<th>Tâches typiquement tenues</th>
+						<th>Limites</th>
+						<th class="num">Code médian</th>
+						<th class="num">GPQA médian</th>
+						<th>Exemples (du moins cher au plus cher)</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<div class="panel-body footer-note" style="margin-top:0">
+			Grille de lecture construite pour ce site : Artificial Analysis ne publie aucun seuil par tâche, seulement un indice composite (connaissance métier, code, science, général, 25 % chacun).
+			Chaque palier couvre aussi les tâches des paliers inférieurs. Les colonnes « médian » sont calculées en direct sur les modèles du dataset et montrent l'écart réel entre paliers.
+			Un petit modèle bien contraint (sortie JSON, schéma, fine-tuning) peut faire mieux que son score sur une tâche étroite ; un score marqué <span class="v4-tag">*</span> vient de l'indice v4.x et n'est placé qu'approximativement.
+			Sources : <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">méthodo AA Intelligence Index</a>,
+			<a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5">annonce de l'indice v5</a>,
+			<a href="https://arxiv.org/abs/2510.03847">revue sur les petits modèles en agentique (arXiv 2510.03847)</a>,
+			<a href="https://alexcloudstar.com/blog/small-language-models-production-2026/">retour d'expérience SLM vs frontière en production</a>.
+		</div>
+	</section>
+
+	<section class="panel">
 		<div class="panel-title">top perf / $ — indice global par dollar</div>
 		<div class="panel-body" style="padding:0">
 			<table class="grid" id="top-value">

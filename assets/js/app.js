@@ -481,6 +481,71 @@ function renderDashboard(dataset) {
 	}
 }
 
+/* ---------- paliers de score AA -> tâches (indicatif) ---------- */
+
+/* Grille éditoriale : AA ne publie pas de seuils par tâche. Chaque palier hérite des tâches des paliers inférieurs. */
+const AA_BANDS = [
+	{ min: 55, label: "≥ 55", name: "frontière",
+		tasks: "agents autonomes sur plusieurs heures, refonte de code multi-fichiers sur un vrai repo, recherche scientifique outillée, questions expertes de niveau doctorat",
+		limits: "cher et lent (raisonnement max) ; sur-dimensionné pour le reste" },
+	{ min: 45, label: "45 – 55", name: "haut de gamme",
+		tasks: "code agentique (corriger un bug, ajouter une fonctionnalité dans un repo), analyse de longs documents, raisonnement en plusieurs étapes, agents à nombreux appels d'outils",
+		limits: "décroche sur les tâches les plus longues et la recherche de pointe" },
+	{ min: 35, label: "35 – 45", name: "milieu",
+		tasks: "génération et revue de code courant, RAG sur base documentaire, rédaction soignée, agents à quelques appels d'outils, maths de niveau lycée/licence",
+		limits: "perd le fil au-delà de quelques étapes, hallucine plus sur les faits pointus" },
+	{ min: 20, label: "20 – 35", name: "compact",
+		tasks: "résumé, reformulation, traduction, code simple (fonction isolée, script), appel de fonction avec schéma, chat d'assistance",
+		limits: "raisonnement long fragile, connaissances factuelles limitées, longs contextes approximatifs" },
+	{ min: -Infinity, label: "< 20", name: "petit",
+		tasks: "classification, extraction vers JSON, routage, reformatage, tri/score de pertinence ; idéalement sortie contrainte ou fine-tuning",
+		limits: "à cantonner aux tâches étroites et vérifiables" },
+];
+
+function aaStar(m) {
+	const aa = m.benchmarks.aa_intelligence;
+	return aa && aa.version && aa.version.startsWith("v4")
+		? '<span class="v4-tag" title="score AA Intelligence Index ' + esc(aa.version) + ' : ancienne version, non comparable aux autres scores">*</span>'
+		: "";
+}
+
+function median(values) {
+	const v = values.filter((x) => x != null).sort((a, b) => a - b);
+	if (!v.length) return null;
+	const mid = Math.floor(v.length / 2);
+	return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+}
+
+function renderAaBands(dataset) {
+	const tbody = document.querySelector("#aa-bands tbody");
+	if (!tbody) return;
+	const scored = dataset.models.filter((m) => bmValue(m, "aa_intelligence") != null);
+	const price = (m) => (m.pricing && m.pricing.blended_per_m > 0 ? m.pricing.blended_per_m : Infinity);
+	tbody.innerHTML = AA_BANDS.map((band, i) => {
+		const max = i === 0 ? Infinity : AA_BANDS[i - 1].min;
+		const inBand = scored.filter((m) => {
+			const v = bmValue(m, "aa_intelligence");
+			return v >= band.min && v < max;
+		});
+		const examples = [...inBand]
+			.sort((a, b) => price(a) - price(b) || bmValue(b, "aa_intelligence") - bmValue(a, "aa_intelligence"))
+			.slice(0, 4)
+			.map((m) => modelLink(m) + ' <span class="faint">' + bmValue(m, "aa_intelligence").toFixed(1) + aaStar(m) + "</span>")
+			.join("<br>");
+		const med = (key) => fmt.num(median(inBand.map((m) => bmValue(m, key))));
+		return (
+			"<tr>" +
+			'<td><span class="cell-main">' + band.label + '</span><div class="cell-sub">' + band.name + " · " + inBand.length + " modèle" + (inBand.length > 1 ? "s" : "") + "</div></td>" +
+			'<td class="wrap-cell">' + band.tasks + "</td>" +
+			'<td class="wrap-cell dim">' + band.limits + "</td>" +
+			'<td class="num">' + med("frontiercode2") + "</td>" +
+			'<td class="num">' + med("gpqa_diamond") + "</td>" +
+			"<td>" + (examples || '<span class="na">--</span>') + "</td>" +
+			"</tr>"
+		);
+	}).join("");
+}
+
 /* ---------- page modèles ---------- */
 
 const COLUMNS = [
@@ -576,14 +641,8 @@ function renderModelsTable(dataset) {
 					'<td class="num">' + (p ? fmt.price(p.blended_per_m) : '<span class="na">--</span>') + "</td>" +
 					barCell(bmValue(m, "frontiercode2"), maxFC, "code") +
 					barCell(bmValue(m, "gpqa_diamond"), maxGPQA, "analyse") +
-					(() => {
-						const aa = m.benchmarks.aa_intelligence;
-						// le tag doit être DANS la cellule : hors <td>, le navigateur l'éjecte au-dessus du tableau
-						return barCell(bmValue(m, "aa_intelligence"), maxAA, "global",
-							aa && aa.version && aa.version.startsWith("v4")
-								? '<span class="v4-tag" title="score AA Intelligence Index ' + esc(aa.version) + ' : ancienne version, non comparable aux autres scores">*</span>'
-								: "");
-					})() +
+					// le tag doit être DANS la cellule : hors <td>, le navigateur l'éjecte au-dessus du tableau
+					barCell(bmValue(m, "aa_intelligence"), maxAA, "global", aaStar(m)) +
 					'<td class="num">' +
 					(p && p.perf_per_dollar
 						? '<span class="pos">' + p.perf_per_dollar.toFixed(2) + "</span>"
@@ -1230,6 +1289,7 @@ function renderHardware(dataset) {
 	try {
 		renderStatusBar(dataset);
 		renderDashboard(dataset);
+		renderAaBands(dataset);
 		renderModelsTable(dataset);
 		renderCosts(dataset);
 		renderProviders(dataset);
