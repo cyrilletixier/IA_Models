@@ -467,3 +467,7 @@ a.cell-main:hover { color: var(--green); text-decoration: none; }
 
 tr.row-dim td { color: var(--text-faint); }
 tr.row-dim td .cell-main { color: var(--text-dim); }
+/* paliers AA (page que prendre ?) */
+#aa-bands td { vertical-align: top; }
+#aa-bands td.wrap-cell { white-space: normal; min-width: 220px; font-size: 12px; line-height: 1.45; }
+#aa-bands .faint { color: var(--text-faint); font-size: 11px; }
