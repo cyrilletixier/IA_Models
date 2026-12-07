@@ -1,0 +1,94 @@
+{
+ "_meta": {
+  "updated": "2026-12-07T14:48:57Z",
+  "source": "BenchLeader pages modeles, tableaux de scores par benchmark et reglage d'effort",
+  "note": "Meilleur score publie par benchmark, reglage note. Elo pour Arena, % sinon (AA-Omniscience : indice -100..100). Un fetch echoue garde l'entree precedente.",
+  "benchmarks": [
+   {
+    "key": "livebench",
+    "label": "LiveBench",
+    "category": "Global",
+    "publisher": "LiveBench"
+   },
+   {
+    "key": "hle",
+    "label": "Humanity's Last Exam",
+    "category": "Raisonnement",
+    "publisher": "Artificial Analysis"
+   },
+   {
+    "key": "arc_agi_2",
+    "label": "ARC-AGI-2",
+    "category": "Raisonnement",
+    "publisher": "ARC Prize"
+   },
+   {
+    "key": "critpt",
+    "label": "CritPt (physique)",
+    "category": "Raisonnement",
+    "publisher": "Artificial Analysis"
+   },
+   {
+    "key": "scicode",
+    "label": "SciCode",
+    "category": "Code",
+    "publisher": "SciCode via Epoch AI"
+   },
+   {
+    "key": "terminal_bench",
+    "label": "Terminal-Bench",
+    "category": "Agents",
+    "publisher": "Artificial Analysis"
+   },
+   {
+    "key": "livebench_agentic",
+    "label": "LiveBench Long Agentic",
+    "category": "Agents",
+    "publisher": "LiveBench"
+   },
+   {
+    "key": "aa_omniscience",
+    "label": "AA-Omniscience",
+    "category": "Connaissances",
+    "publisher": "Artificial Analysis"
+   },
+   {
+    "key": "simpleqa",
+    "label": "SimpleQA Verified",
+    "category": "Connaissances",
+    "publisher": "Epoch AI"
+   },
+   {
+    "key": "aa_lcr",
+    "label": "AA-LCR (contexte long)",
+    "category": "Contexte long",
+    "publisher": "Artificial Analysis"
+   },
+   {
+    "key": "multichallenge",
+    "label": "MultiChallenge",
+    "category": "Consignes",
+    "publisher": "Scale AI"
+   },
+   {
+    "key": "frontiermath",
+    "label": "FrontierMath T1-3",
+    "category": "Maths",
+    "publisher": "Epoch AI"
+   },
+   {
+    "key": "otis_aime",
+    "label": "OTIS Mock AIME",
+    "category": "Maths",
+    "publisher": "Epoch AI"
+   },
+   {
+    "key": "arena_text",
+    "label": "Arena Text (Elo)",
+    "category": "Préférence humaine",
+    "publisher": "LMArena"
+   }
+  ]
+ },
+ "by_model": {}
+}
