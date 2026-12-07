@@ -1,13 +1,13 @@
 {
  "_meta": {
-  "updated": "2026-12-07T14:48:47Z",
+  "updated": "2026-12-07T14:53:29Z",
   "source": "BenchLeader pages modeles, section 'API pricing: where to run it' : prix propres de chaque fournisseur routant le modele via OpenRouter",
   "note": "Vitesse et latence premier token mesurees par BenchLeader sur trafic live 30 min : indicatif, pas un engagement. Une ligne par offre (quantisation incluse). Les offres echouees gardent les donnees du fetch precedent (fetched_at par entree)."
  },
  "by_model": {
   "anthropic/claude-fable-5.2": {
    "slug": "claude-fable-5-2",
-   "fetched_at": "2026-12-07T14:48:30Z",
+   "fetched_at": "2026-12-07T14:53:16Z",
    "providers": [
     {
      "provider": "Anthropic",
@@ -58,7 +58,7 @@
   },
   "anthropic/claude-haiku-5.5": {
    "slug": "claude-haiku-5-5",
-   "fetched_at": "2026-12-07T14:48:36Z",
+   "fetched_at": "2026-12-07T14:53:21Z",
    "providers": [
     {
      "provider": "Amazon Bedrock",
@@ -145,7 +145,7 @@
   },
   "anthropic/claude-opus-5.5": {
    "slug": "claude-opus-5-5",
-   "fetched_at": "2026-12-07T14:48:31Z",
+   "fetched_at": "2026-12-07T14:53:17Z",
    "providers": [
     {
      "provider": "Anthropic",
@@ -241,7 +241,7 @@
   },
   "anthropic/claude-sonnet-5.5": {
    "slug": "claude-sonnet-5-5",
-   "fetched_at": "2026-12-07T14:48:32Z",
+   "fetched_at": "2026-12-07T14:53:18Z",
    "providers": [
     {
      "provider": "Azure",
@@ -337,7 +337,7 @@
   },
   "cohere/command-a": {
    "slug": "command-a",
-   "fetched_at": "2026-12-07T14:48:42Z",
+   "fetched_at": "2026-12-07T14:53:25Z",
    "providers": [
     {
      "provider": "Cohere",
@@ -352,7 +352,7 @@
   },
   "deepseek/deepseek-v3.2": {
    "slug": "deepseek-v3-2",
-   "fetched_at": "2026-12-07T14:48:38Z",
+   "fetched_at": "2026-12-07T14:53:24Z",
    "providers": [
     {
      "provider": "Featherless",
@@ -403,7 +403,7 @@
   },
   "deepseek/deepseek-v4-flash": {
    "slug": "deepseek-v4-flash-0420",
-   "fetched_at": "2026-12-07T14:48:38Z",
+   "fetched_at": "2026-12-07T14:53:23Z",
    "providers": [
     {
      "provider": "Parasail",
@@ -517,7 +517,7 @@
   },
   "deepseek/deepseek-v4-flash-0731": {
    "slug": "deepseek-v4-flash",
-   "fetched_at": "2026-12-07T14:48:37Z",
+   "fetched_at": "2026-12-07T14:53:23Z",
    "providers": [
     {
      "provider": "DigitalOcean",
@@ -721,7 +721,7 @@
   },
   "deepseek/deepseek-v4-pro": {
    "slug": "deepseek-v4-pro-0424",
-   "fetched_at": "2026-12-07T14:48:37Z",
+   "fetched_at": "2026-12-07T14:53:23Z",
    "providers": [
     {
      "provider": "Relace",
@@ -817,7 +817,7 @@
   },
   "deepseek/deepseek-v4-pro-0813": {
    "slug": "deepseek-v4-pro",
-   "fetched_at": "2026-12-07T14:48:37Z",
+   "fetched_at": "2026-12-07T14:53:23Z",
    "providers": [
     {
      "provider": "Wafer",
@@ -1003,7 +1003,7 @@
   },
   "deepseek/deepseek-v4.1-flash": {
    "slug": "deepseek-v4-1-flash",
-   "fetched_at": "2026-12-07T14:48:37Z",
+   "fetched_at": "2026-12-07T14:53:22Z",
    "providers": [
     {
      "provider": "Together",
@@ -1297,7 +1297,7 @@
   },
   "deepseek/deepseek-v4.1-flash-1017": {
    "slug": "deepseek-v4-1-flash-1017",
-   "fetched_at": "2026-12-07T14:48:37Z",
+   "fetched_at": "2026-12-07T14:53:22Z",
    "providers": [
     {
      "provider": "Baseten",
@@ -1780,7 +1780,7 @@
   },
   "google/gemini-4-argon": {
    "slug": "gemini-4-argon",
-   "fetched_at": "2026-12-07T14:48:34Z",
+   "fetched_at": "2026-12-07T14:53:19Z",
    "providers": [
     {
      "provider": "Google Vertex",
@@ -1840,7 +1840,7 @@
   },
   "google/gemini-4-carbon": {
    "slug": "gemini-4-carbon",
-   "fetched_at": "2026-12-07T14:48:31Z",
+   "fetched_at": "2026-12-07T14:53:17Z",
    "providers": [
     {
      "provider": "Google AI Studio",
@@ -1882,7 +1882,7 @@
   },
   "google/gemini-4-hydrogen": {
    "slug": "gemini-4-hydrogen",
-   "fetched_at": "2026-12-07T14:48:34Z",
+   "fetched_at": "2026-12-07T14:53:19Z",
    "providers": [
     {
      "provider": "Google AI Studio",
@@ -1942,7 +1942,7 @@
   },
   "google/gemini-4-neon": {
    "slug": "gemini-4-neon",
-   "fetched_at": "2026-12-07T14:48:31Z",
+   "fetched_at": "2026-12-07T14:53:16Z",
    "providers": [
     {
      "provider": "Google AI Studio",
@@ -2011,7 +2011,7 @@
   },
   "google/gemma-4-26b-a4b-it": {
    "slug": "gemma-4-26b-a4b",
-   "fetched_at": "2026-12-07T14:48:40Z",
+   "fetched_at": "2026-12-07T14:53:25Z",
    "providers": [
     {
      "provider": "Makora",
@@ -2161,7 +2161,7 @@
   },
   "google/gemma-4-31b-it": {
    "slug": "gemma-4-31b",
-   "fetched_at": "2026-12-07T14:48:40Z",
+   "fetched_at": "2026-12-07T14:53:24Z",
    "providers": [
     {
      "provider": "Modal",
@@ -2329,7 +2329,7 @@
   },
   "ibm-granite/granite-4.2-8b": {
    "slug": "granite-4-2-8b",
-   "fetched_at": "2026-12-07T14:48:40Z",
+   "fetched_at": "2026-12-07T14:53:25Z",
    "providers": [
     {
      "provider": "CoreWeave",
@@ -2344,7 +2344,7 @@
   },
   "inclusionai/ling-3.0-flash": {
    "slug": "ling-3-0-flash",
-   "fetched_at": "2026-12-07T14:48:41Z",
+   "fetched_at": "2026-12-07T14:53:25Z",
    "providers": [
     {
      "provider": "Ant Digital",
@@ -2368,12 +2368,12 @@
   },
   "inclusionai/ling-3.0-tiny": {
    "slug": "ling-3-0-tiny",
-   "fetched_at": "2026-12-07T14:48:41Z",
+   "fetched_at": "2026-12-07T14:53:25Z",
    "providers": []
   },
   "inclusionai/ling-3.1-flash": {
    "slug": "ling-3-1-flash",
-   "fetched_at": "2026-12-07T14:48:46Z",
+   "fetched_at": "2026-12-07T14:53:28Z",
    "providers": [
     {
      "provider": "Ant Digital",
@@ -2388,7 +2388,7 @@
   },
   "liquid/lfm-2.5-24b-a2b": {
    "slug": "lfm2-5-24b-a2b",
-   "fetched_at": "2026-12-07T14:48:45Z",
+   "fetched_at": "2026-12-07T14:53:28Z",
    "providers": [
     {
      "provider": "Liquid",
@@ -2403,7 +2403,7 @@
   },
   "meta/muse-glimmer-30b": {
    "slug": "muse-glimmer-30b",
-   "fetched_at": "2026-12-07T14:48:45Z",
+   "fetched_at": "2026-12-07T14:53:28Z",
    "providers": [
     {
      "provider": "DeepInfra",
@@ -2436,12 +2436,12 @@
   },
   "mistralai/devstral-2512": {
    "slug": "devstral-2",
-   "fetched_at": "2026-12-07T14:48:46Z",
+   "fetched_at": "2026-12-07T14:53:28Z",
    "providers": []
   },
   "mistralai/ministral-14b-2512": {
    "slug": "ministral-3-14b",
-   "fetched_at": "2026-12-07T14:48:43Z",
+   "fetched_at": "2026-12-07T14:53:27Z",
    "providers": [
     {
      "provider": "Mistral",
@@ -2465,7 +2465,7 @@
   },
   "mistralai/ministral-3b-2512": {
    "slug": "ministral-3-3b",
-   "fetched_at": "2026-12-07T14:48:43Z",
+   "fetched_at": "2026-12-07T14:53:26Z",
    "providers": [
     {
      "provider": "Mistral",
@@ -2489,7 +2489,7 @@
   },
   "mistralai/ministral-8b-2512": {
    "slug": "ministral-3-8b",
-   "fetched_at": "2026-12-07T14:48:43Z",
+   "fetched_at": "2026-12-07T14:53:26Z",
    "providers": [
     {
      "provider": "Mistral",
@@ -2513,7 +2513,7 @@
   },
   "mistralai/mistral-large-4-0": {
    "slug": "mistral-large-4",
-   "fetched_at": "2026-12-07T14:48:36Z",
+   "fetched_at": "2026-12-07T14:53:22Z",
    "providers": [
     {
      "provider": "Mistral",
@@ -2537,7 +2537,7 @@
   },
   "moonshotai/kimi-k3.1-pro": {
    "slug": "kimi-k3-1-pro",
-   "fetched_at": "2026-12-07T14:48:34Z",
+   "fetched_at": "2026-12-07T14:53:19Z",
    "providers": [
     {
      "provider": "inference.net",
@@ -2849,7 +2849,7 @@
   },
   "nvidia/nemotron-3-nano-30b-a3b": {
    "slug": "nemotron-3-nano-30b-a3b",
-   "fetched_at": "2026-12-07T14:48:45Z",
+   "fetched_at": "2026-12-07T14:53:27Z",
    "providers": [
     {
      "provider": "Nebius Token Factory",
@@ -2864,7 +2864,7 @@
   },
   "nvidia/nemotron-3-super-120b-a12b": {
    "slug": "nemotron-3-super-120b-a12b",
-   "fetched_at": "2026-12-07T14:48:47Z",
+   "fetched_at": "2026-12-07T14:53:29Z",
    "providers": [
     {
      "provider": "DeepInfra",
@@ -2879,7 +2879,7 @@
   },
   "nvidia/nemotron-3.5-lightning": {
    "slug": "nemotron-3-5-lightning",
-   "fetched_at": "2026-12-07T14:48:43Z",
+   "fetched_at": "2026-12-07T14:53:27Z",
    "providers": [
     {
      "provider": "Fireworks",
@@ -2930,7 +2930,7 @@
   },
   "openai/gpt-6-astra": {
    "slug": "gpt-6-astra",
-   "fetched_at": "2026-12-07T14:48:32Z",
+   "fetched_at": "2026-12-07T14:53:18Z",
    "providers": [
     {
      "provider": "OpenAI",
@@ -2999,7 +2999,7 @@
   },
   "openai/gpt-6-luna": {
    "slug": "gpt-6-luna",
-   "fetched_at": "2026-12-07T14:48:36Z",
+   "fetched_at": "2026-12-07T14:53:21Z",
    "providers": [
     {
      "provider": "Google Vertex",
@@ -3104,7 +3104,7 @@
   },
   "openai/gpt-6.1-sol": {
    "slug": "gpt-6-1-sol",
-   "fetched_at": "2026-12-07T14:48:33Z",
+   "fetched_at": "2026-12-07T14:53:18Z",
    "providers": [
     {
      "provider": "OpenAI",
@@ -3200,7 +3200,7 @@
   },
   "openai/gpt-6.1-terra": {
    "slug": "gpt-6-1-terra",
-   "fetched_at": "2026-12-07T14:48:33Z",
+   "fetched_at": "2026-12-07T14:53:18Z",
    "providers": [
     {
      "provider": "OpenAI",
@@ -3296,7 +3296,7 @@
   },
   "openai/gpt-6.2-astra": {
    "slug": "gpt-6-2-astra",
-   "fetched_at": "2026-12-07T14:48:30Z",
+   "fetched_at": "2026-12-07T14:53:16Z",
    "providers": [
     {
      "provider": "Google Vertex",
@@ -3374,7 +3374,7 @@
   },
   "openai/gpt-6.2-sol": {
    "slug": "gpt-6-2-sol",
-   "fetched_at": "2026-12-07T14:48:32Z",
+   "fetched_at": "2026-12-07T14:53:17Z",
    "providers": [
     {
      "provider": "Amazon Bedrock",
@@ -3479,7 +3479,7 @@
   },
   "openai/gpt-oss-20b": {
    "slug": "gpt-oss-20b",
-   "fetched_at": "2026-12-07T14:48:44Z",
+   "fetched_at": "2026-12-07T14:53:27Z",
    "providers": [
     {
      "provider": "Groq",
@@ -3584,7 +3584,7 @@
   },
   "qwen/qwen3.5-122b-a10b": {
    "slug": "qwen3-5-122b-a10b",
-   "fetched_at": "2026-12-07T14:48:39Z",
+   "fetched_at": "2026-12-07T14:53:24Z",
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
@@ -3599,7 +3599,7 @@
   },
   "qwen/qwen3.5-27b": {
    "slug": "qwen3-5-27b",
-   "fetched_at": "2026-12-07T14:48:46Z",
+   "fetched_at": "2026-12-07T14:53:28Z",
    "providers": [
     {
      "provider": "DeepInfra",
@@ -3641,7 +3641,7 @@
   },
   "qwen/qwen3.5-35b-a3b": {
    "slug": "qwen3-5-35b-a3b",
-   "fetched_at": "2026-12-07T14:48:39Z",
+   "fetched_at": "2026-12-07T14:53:24Z",
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
@@ -3701,7 +3701,7 @@
   },
   "qwen/qwen3.5-9b": {
    "slug": "qwen3-5-9b",
-   "fetched_at": "2026-12-07T14:48:39Z",
+   "fetched_at": "2026-12-07T14:53:24Z",
    "providers": [
     {
      "provider": "Prime Intellect",
@@ -3797,7 +3797,7 @@
   },
   "qwen/qwen3.6-35b-a3b": {
    "slug": "qwen3-6-35b-a3b",
-   "fetched_at": "2026-12-07T14:48:44Z",
+   "fetched_at": "2026-12-07T14:53:27Z",
    "providers": [
     {
      "provider": "Prime Intellect",
@@ -3902,7 +3902,7 @@
   },
   "qwen/qwen3.8-27b": {
    "slug": "qwen3-8-27b",
-   "fetched_at": "2026-12-07T14:48:39Z",
+   "fetched_at": "2026-12-07T14:53:24Z",
    "providers": [
     {
      "provider": "Cerebras",
@@ -4115,7 +4115,7 @@
   },
   "qwen/qwen4-max": {
    "slug": "qwen4-max",
-   "fetched_at": "2026-12-07T14:48:35Z",
+   "fetched_at": "2026-12-07T14:53:20Z",
    "providers": [
     {
      "provider": "Alibaba Cloud Int.",
@@ -4130,7 +4130,7 @@
   },
   "stepfun/step-5-preview": {
    "slug": "step-5",
-   "fetched_at": "2026-12-07T14:48:42Z",
+   "fetched_at": "2026-12-07T14:53:26Z",
    "providers": [
     {
      "provider": "Together",
@@ -4154,7 +4154,7 @@
   },
   "thinkingmachines/inkling-2-mini": {
    "slug": "inkling-2-mini",
-   "fetched_at": "2026-12-07T14:48:44Z",
+   "fetched_at": "2026-12-07T14:53:27Z",
    "providers": [
     {
      "provider": "DeepInfra",
@@ -4223,7 +4223,7 @@
   },
   "x-ai/grok-4.7": {
    "slug": "grok-4-7",
-   "fetched_at": "2026-12-07T14:48:35Z",
+   "fetched_at": "2026-12-07T14:53:20Z",
    "providers": [
     {
      "provider": "Amazon Bedrock",
@@ -4265,7 +4265,7 @@
   },
   "xiaomi/mimo-v2.6-flash": {
    "slug": "mimo-v2-6-flash",
-   "fetched_at": "2026-12-07T14:48:42Z",
+   "fetched_at": "2026-12-07T14:53:26Z",
    "providers": [
     {
      "provider": "Featherless",
@@ -4343,7 +4343,7 @@
   },
   "z-ai/glm-5.3": {
    "slug": "glm-5-3",
-   "fetched_at": "2026-12-07T14:48:42Z",
+   "fetched_at": "2026-12-07T14:53:26Z",
    "providers": [
     {
      "provider": "Baseten (fp8)",
