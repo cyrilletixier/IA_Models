@@ -115,6 +115,9 @@ OpenRouter API ──▶ scripts/fetch_pricing.py ──▶ data/raw/openrouter_
 BenchLeader ──────▶ scripts/fetch_providers.py ──▶ data/providers.json
 (pages modèles,   (prix/vitesse par fournisseur,  (committé)
  prix par offre)    tolère les pages absentes)
+            └─────▶ scripts/fetch_benchmarks.py ──▶ data/benchmarks_extra.json
+                    (14 benchmarks en plus,        (committé)
+                     meilleur score par réglage)
                                                       │
 data/benchmarks.json (curation, sourcée, datée) ──────┤
                    ▲                                 ▼
@@ -151,6 +154,13 @@ python3 scripts/build_dataset.py
   `benchmarks.json`, champ `benchleader_slug`) et collecte, pour chaque modèle, chaque offre
   qui le route via OpenRouter : fournisseur, prix propres in/out, vitesse, latence premier
   token, quantisation. Une page échouée garde les données du fetch précédent.
+- `scripts/fetch_benchmarks.py` : parse les tableaux de scores des mêmes pages BenchLeader
+  et garde une liste curatée de benchmarks complémentaires (LiveBench, HLE, ARC-AGI-2,
+  CritPt, SciCode, Terminal-Bench, AA-Omniscience, SimpleQA, AA-LCR, MultiChallenge,
+  FrontierMath, OTIS Mock AIME, Arena Text…) : meilleur score publié, réglage noté.
+  Affichés dans la synthèse de la page modèle (« — » si le modèle n'a pas de score).
+  Une page échouée garde les données du fetch précédent ; les trois métriques curatées de
+  `benchmarks.json` restent prioritaires. Liste à étendre dans `BENCHMARKS` en tête du script.
 - `scripts/generate_descriptions.py` : génère des descriptions en français pour tous les
   modèles à partir des benchmarks, métadonnées (contexte, prix, fraîcheur) et tailles.
   Utilise `--write` pour appliquer, `--force` pour forcer l'écrasement.
