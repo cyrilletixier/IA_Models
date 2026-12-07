@@ -296,7 +296,6 @@ function renderDashboard(dataset) {
 			return v != null ? v.toFixed(1) : "?";
 		};
 		const badges = pick.open_weights ? '<span class="badge open">OPEN</span>' : "";
-		const desc = hasDesc(pick) ? '<div class="k-desc" title="' + esc(pick.description.trim()) + '">' + esc(pick.description.trim()) + '</div>' : "";
 		const altLine = alts.length
 			? '<div class="pick-alt">sinon : ' +
 			  alts
@@ -309,7 +308,7 @@ function renderDashboard(dataset) {
 			'<div class="k-name">' + modelLink(pick) + badges + "</div>" +
 			'<div class="k-value">' + (extra.num ?? shownVal(pick)) +
 			'<span class="accent">' + extra.unit + "</span></div>" +
-			'<div class="k-sub">' + extra.sub + "</div>" + desc + altLine + "</div>"
+			'<div class="k-sub">' + extra.sub + "</div>" + altLine + "</div>"
 		);
 	}
 
@@ -444,7 +443,6 @@ function renderModelsTable(dataset) {
 					"<td>" + modelLink(m) +
 					(m.open_weights ? '<span class="badge open">OPEN</span>' : "") +
 					'<div class="cell-sub">' + esc(m.id) + "</div>" +
-					(hasDesc(m) ? '<div class="cell-desc-full" title="' + esc(m.description.trim()) + '">' + esc(m.description.trim()) + '</div>' : "") +
 					"</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' + esc(m.lab) + "</td>" +
 					'<td class="num dim">' + fmt.context(m.context_tokens) + "</td>" +
@@ -810,7 +808,6 @@ function renderHosting(dataset) {
 					"<tr>" +
 					"<td>" + modelLink(m) +
 					'<div class="cell-sub">' + esc(m.id) + "</div>" +
-					(hasDesc(m) ? '<div class="cell-desc-full" title="' + esc(m.description.trim()) + '">' + esc(m.description.trim()) + '</div>' : "") +
 					"</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' + esc(m.lab) + "</td>" +
 					'<td class="num">' + params + "</td>" +
