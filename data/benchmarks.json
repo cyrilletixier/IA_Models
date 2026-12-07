@@ -468,6 +468,159 @@
    "benchleader_slug": "deepseek-v4-1-flash"
   },
   {
+   "openrouter_id": "deepseek/deepseek-v4.1-flash-1017",
+   "name": "DeepSeek V4.1 Flash 1017",
+   "lab": "DeepSeek",
+   "open_weights": true,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 32.4,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 28.2,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": {
+     "value": 93.2,
+     "setting": "max",
+     "date": null
+    }
+   },
+   "benchleader_slug": "deepseek-v4-1-flash-1017",
+   "description": "DeepSeek V4.1 Flash 1017 est un modèle entrée de gamme de DeepSeek (poids ouverts). Il couvre en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 32.4, FrontierCode2 28.2, GPQA Diamond 93.2."
+  },
+  {
+   "openrouter_id": "deepseek/deepseek-v4-pro-0813",
+   "name": "DeepSeek V4 Pro 0813",
+   "lab": "DeepSeek",
+   "open_weights": true,
+   "params_total_b": 1600,
+   "params_active_b": 49,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 23.1,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 17.1,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": {
+     "value": 91.7,
+     "setting": "max",
+     "date": null
+    }
+   },
+   "benchleader_slug": "deepseek-v4-pro",
+   "description": "DeepSeek V4 Pro 0813 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (49B actifs/1600B total), très récent, bas coût. Scores : AA Intelligence 23.1, FrontierCode2 17.1, GPQA Diamond 91.7."
+  },
+  {
+   "openrouter_id": "deepseek/deepseek-v4-flash-0731",
+   "name": "DeepSeek V4 Flash 0731",
+   "lab": "DeepSeek",
+   "open_weights": true,
+   "params_total_b": 284,
+   "params_active_b": 13,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 34.3,
+     "setting": "max",
+     "date": null,
+     "version": "v4.3.2"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": {
+     "value": 91.0,
+     "setting": "max",
+     "date": null
+    }
+   },
+   "benchleader_slug": "deepseek-v4-flash",
+   "description": "DeepSeek V4 Flash 0731 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (13B actifs/284B total), très récent, très bas coût. Scores : AA Intelligence 34.3, GPQA Diamond 91.0."
+  },
+  {
+   "openrouter_id": "deepseek/deepseek-v4-pro",
+   "name": "DeepSeek V4 Pro 0423",
+   "lab": "DeepSeek",
+   "open_weights": true,
+   "params_total_b": 1600,
+   "params_active_b": 49,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 30.4,
+     "setting": "max",
+     "date": null,
+     "version": "v4.3.2"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": {
+     "value": 90.9,
+     "setting": "high",
+     "date": null
+    }
+   },
+   "benchleader_slug": "deepseek-v4-pro-0424",
+   "description": "DeepSeek V4 Pro 0423 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (49B actifs/1600B total), bas coût. Scores : AA Intelligence 30.4, GPQA Diamond 90.9."
+  },
+  {
+   "openrouter_id": "deepseek/deepseek-v4-flash",
+   "name": "DeepSeek V4 Flash 0423",
+   "lab": "DeepSeek",
+   "open_weights": true,
+   "params_total_b": 284,
+   "params_active_b": 13,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 24.4,
+     "setting": "high",
+     "date": null,
+     "version": "v4.3.2"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": {
+     "value": 89.4,
+     "setting": "max",
+     "date": null,
+     "source": "aa"
+    }
+   },
+   "benchleader_slug": "deepseek-v4-flash-0420",
+   "description": "DeepSeek V4 Flash 0423 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en analyse avec contexte 1M, MoE (13B actifs/284B total), très bas coût. Scores : AA Intelligence 24.4, GPQA Diamond 89.4."
+  },
+  {
+   "openrouter_id": "deepseek/deepseek-v3.2",
+   "name": "DeepSeek V3.2",
+   "lab": "DeepSeek",
+   "open_weights": true,
+   "params_total_b": 671,
+   "params_active_b": 37,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 21.5,
+     "setting": "thinking",
+     "date": null,
+     "version": "v4.3.2"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": {
+     "value": 83.4,
+     "setting": "not stated",
+     "date": null
+    }
+   },
+   "benchleader_slug": "deepseek-v3-2",
+   "description": "DeepSeek V3.2 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en analyse avec contexte 163k, MoE (37B actifs/671B total), très bas coût. Scores : AA Intelligence 21.5, GPQA Diamond 83.4."
+  },
+  {
    "openrouter_id": "qwen/qwen3.5-9b",
    "name": "Qwen3.5 9B",
    "lab": "Alibaba",

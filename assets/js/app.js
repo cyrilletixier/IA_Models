@@ -512,6 +512,16 @@ function sortValue(m, key) {
 	}
 }
 
+// mini indicateur auto-hébergement : tout modèle à poids ouverts figure aussi page
+// auto-hébergement ; le lien pré-règle la VRAM sur le besoin Q4 quand la taille est publiée
+function selfHostTag(m) {
+	if (!m.open_weights) return "";
+	const q4 = m.self_host ? m.self_host.vram_q4_gb : null;
+	const title = "auto-hébergeable" + (q4 != null ? " · ~" + q4.toFixed(1) + " Go VRAM @ Q4 (poids seuls)" : " · taille non publiée");
+	const href = "hosting.html" + (q4 != null ? "#vram=" + Math.ceil(q4) : "");
+	return '<a class="selfhost-tag" href="' + href + '" title="' + esc(title) + '">🏠</a>';
+}
+
 function renderModelsTable(dataset) {
 	const host = document.querySelector("#models-table");
 	if (!host) return;
@@ -566,7 +576,7 @@ function renderModelsTable(dataset) {
 				return (
 					"<tr>" +
 					"<td>" + modelLink(m) +
-					(m.open_weights ? '<span class="badge open">OPEN</span>' : "") +
+					(m.open_weights ? '<span class="badge open">OPEN</span>' + selfHostTag(m) : "") +
 					'<div class="cell-sub">' + esc(m.id) + "</div>" +
 					"</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' + esc(m.lab) + "</td>" +
