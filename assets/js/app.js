@@ -36,15 +36,10 @@ function hasDesc(m) {
 	return m.description && m.description.trim().length > 0;
 }
 
-function descTooltip(m) {
-	if (!hasDesc(m)) return "";
-	const d = esc(m.description.trim());
-	return ' data-desc="' + d + '"';
-}
-
 function descBadge(m) {
 	if (!hasDesc(m)) return "";
-	return '<span class="desc-badge" title="' + esc(m.description.trim()) + '">💬</span>';
+	const d = esc(m.description.trim());
+	return '<span class="desc-badge" tabindex="0" role="img" aria-label="' + d + '" data-desc="' + d + '">💬</span>';
 }
 
 function descCell(m) {
@@ -87,13 +82,13 @@ function freshDotsText(m) {
 
 function modelLink(m) {
 	const dots = m.freshness ? freshDots(m) : "";
-	return '<a class="cell-main" href="providers.html#model=' + encodeURIComponent(m.id) + '"' + descTooltip(m) + '>' +
+	return '<a class="cell-main" href="providers.html#model=' + encodeURIComponent(m.id) + '">' +
 		esc(m.name) + '</a>' + dots + descBadge(m);
 }
 
 function modelNameWithDots(m) {
 	const dots = m.freshness ? freshDots(m) : "";
-	return esc(m.name) + dots + (hasDesc(m) ? ' <span class="desc-badge" title="' + esc(m.description.trim()) + '">💬</span>' : "");
+	return esc(m.name) + dots + descBadge(m);
 }
 
 function barCell(value, max, cssClass, extraHtml) {
@@ -424,7 +419,7 @@ function renderDashboard(dataset) {
 		const altLine = alts.length
 			? '<div class="pick-alt">sinon : ' +
 			  alts
-					.map((m) => '<a href="providers.html#model=' + encodeURIComponent(m.id) + '"' + descTooltip(m) + '>' +
+					.map((m) => '<a href="providers.html#model=' + encodeURIComponent(m.id) + '">' +
 						esc(m.name) + "</a>" + descBadge(m))
 					.join(" · ") + "</div>"
 			: "";
