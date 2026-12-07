@@ -939,7 +939,8 @@ function aaQuantLossPct(m, qKey) {
 function renderHosting(dataset) {
 	const host = document.querySelector("#hosting-table");
 	if (!host) return;
-	const open = dataset.models.filter((m) => m.open_weights);
+	// seuls les modèles dont la taille est connue : sans elle, ni VRAM ni AA ≈
+	const open = dataset.models.filter((m) => m.open_weights && m.self_host);
 	const QUANTA = quantDefs(dataset);
 
 	let vram = 16;
@@ -948,22 +949,35 @@ function renderHosting(dataset) {
 
 	const quantSelect = document.querySelector("#host-quant");
 	const aaEstHead = document.querySelector("#aa-est-head");
+	const vramHead = document.querySelector("#vram-head");
 	if (quantSelect) {
-		quantSelect.innerHTML = QUANTA
-			.map((q) => '<option value="' + q.key + '"' + (q.key === "q4" ? " selected" : "") + ">" + q.label + "</option>")
-			.join("");
+		// « max » : pour chaque modèle, la quantisation la plus haute qui tient dans la VRAM choisie
+		quantSelect.innerHTML =
+			'<option value="max" selected>max (selon VRAM)</option>' +
+			QUANTA.map((q) => '<option value="' + q.key + '">' + q.label + "</option>").join("");
+	}
+	function isMaxMode() {
+		return !!quantSelect && quantSelect.value === "max";
 	}
 	function currentQuant() {
 		return QUANTA.find((x) => quantSelect && x.key === quantSelect.value) || QUANTA.find((x) => x.key === "q4") || QUANTA[0];
 	}
-	function aaEstCell(m, q) {
+	// Quantisation retenue pour une ligne : la choisie, ou en mode max la plus haute qui tient
+	// (à défaut la plus petite, affichée en rouge).
+	function rowQuant(sh, gpu) {
+		if (!isMaxMode()) return currentQuant();
+		const fitting = QUANTA.filter((q) => gpu > 0 && sh[q.field] <= gpu);
+		return fitting.length ? fitting[fitting.length - 1] : QUANTA[0];
+	}
+	function aaEstCell(m, q, fits) {
 		const aa = bmValue(m, "aa_intelligence");
-		const loss = aaQuantLossPct(m, q.key);
+		const loss = q ? aaQuantLossPct(m, q.key) : null;
 		if (aa == null || loss == null) return '<td class="num"><span class="na">--</span></td>';
 		const est = aa * (1 - loss / 100);
 		const tip = "estimation, pas une mesure : score AA " + aa.toFixed(1) + " × (1 − " + loss.toFixed(1) +
-			" %), perte typique en " + q.label + " pour " + m.params_total_b + "B de paramètres. AA ne publie pas de score par quantisation.";
-		return '<td class="num"><span class="approx" title="' + esc(tip) + '">≈ ' + est.toFixed(1) + "</span>" + aaStar(m) + "</td>";
+			" %), perte typique en " + q.label + " pour " + m.params_total_b + "B de paramètres. AA ne publie pas de score par quantisation." +
+			(fits ? "" : " Ne tient pas dans la VRAM choisie.");
+		return '<td class="num' + (fits ? "" : " dim") + '"><span class="approx" title="' + esc(tip) + '">≈ ' + est.toFixed(1) + "</span>" + aaStar(m) + "</td>";
 	}
 
 	const vramSelect = document.querySelector("#vram-select");
@@ -1001,8 +1015,10 @@ function renderHosting(dataset) {
 
 	function draw() {
 		const gpu = currentVram();
-		const quant = currentQuant();
-		if (aaEstHead) aaEstHead.textContent = "AA ≈ @" + quant.label;
+		const maxMode = isMaxMode();
+		const headLabel = maxMode ? "max" : currentQuant().label;
+		if (aaEstHead) aaEstHead.textContent = "AA ≈ @" + headLabel;
+		if (vramHead) vramHead.textContent = "VRAM @" + headLabel;
 		const rows = [...open].sort(
 			(a, b) =>
 				(a.self_host ? a.self_host.vram_q4_gb : Infinity) -
@@ -1011,29 +1027,26 @@ function renderHosting(dataset) {
 		tbody.innerHTML = rows
 			.map((m) => {
 				const sh = m.self_host;
-				let vramCells = "";
+				let vramCell;
+				let q = null;
+				let fits = false;
 				if (sh) {
-					for (const q of QUANTA) {
-						const need = sh[q.field];
-						const fits = gpu > 0 && need <= gpu;
-						vramCells +=
-							'<td class="num ' + (fits ? "fit-ok" : "fit-no") + '">' +
-							(fits ? "<b>" : "") + need.toFixed(1) + (fits ? "</b>" : "") + " Go</td>";
-					}
+					q = rowQuant(sh, gpu);
+					const need = sh[q.field];
+					fits = gpu > 0 && need <= gpu;
+					vramCell =
+						'<td class="num ' + (fits ? "fit-ok" : "fit-no") + '">' +
+						(maxMode ? '<span class="badge">' + esc(q.label) + "</span> " : "") +
+						(fits ? "<b>" : "") + need.toFixed(1) + (fits ? "</b>" : "") + " Go</td>";
 				} else {
-					vramCells = '<td class="num" colspan="' + QUANTA.length + '"><span class="na">taille non publiée</span></td>';
+					vramCell = '<td class="num"><span class="na">taille non publiée</span></td>';
 				}
 				const params =
 					m.params_total_b == null
 						? '<span class="na">--</span>'
 						: m.params_total_b + "B" +
 						  (m.params_active_b != null ? ' <span class="cell-sub">A' + m.params_active_b + "B</span>" : "");
-				if (sh) {
-					const smallest = sh[QUANTA[0].field];
-					if (fitOnly && !(gpu > 0 && smallest <= gpu)) return "";
-				} else if (fitOnly) {
-					return "";
-				}
+				if (fitOnly && !fits) return "";
 				const p = m.pricing;
 				return (
 					"<tr>" +
@@ -1042,10 +1055,10 @@ function renderHosting(dataset) {
 					"</td>" +
 					'<td><span class="lab-dot" style="background:' + m.lab_color + '"></span>' + esc(m.lab) + "</td>" +
 					'<td class="num">' + params + "</td>" +
-					vramCells +
+					vramCell +
 					'<td class="num dim">' + (p ? fmt.price(p.blended_per_m) : '<span class="na">--</span>') + "</td>" +
 					'<td class="num">' + (bmValue(m, "aa_intelligence") != null ? bmValue(m, "aa_intelligence").toFixed(1) + aaStar(m) : '<span class="na">--</span>') + "</td>" +
-					aaEstCell(m, quant) +
+					aaEstCell(m, q, fits) +
 					'<td class="num dim">' + fmt.context(m.context_tokens) + "</td></tr>"
 				);
 			})

@@ -28,7 +28,7 @@
 
 	<section class="page-head">
 		<h1>auto-hébergement</h1>
-		<p>Les modèles à poids ouverts qu'on peut faire tourner chez soi. Choisissez votre VRAM : les sept quantisations s'affichent, en vert quand ça tient, en rouge quand l'alimentation pleure. Depuis la page hardware, cliquez un composant et sa mémoire s'injecte ici toute seule.</p>
+		<p>Les modèles à poids ouverts qu'on peut faire tourner chez soi. Choisissez votre VRAM et une quantisation, ou « max » pour voir, modèle par modèle, la plus haute qui tient : en vert quand ça tient, en rouge quand l'alimentation pleure. Depuis la page hardware, cliquez un composant et sa mémoire s'injecte ici toute seule.</p>
 	</section>
 
 	<div class="filters">
@@ -36,7 +36,7 @@
 		<select id="vram-select"></select>
 		<input type="number" id="vram-custom" min="1" max="2048" step="1" placeholder="Go" size="4" hidden>
 		<label class="legend" for="host-quant">quantisation</label>
-		<select id="host-quant" title="quantisation utilisée pour le score AA estimé"></select>
+		<select id="host-quant" title="quantisation affichée ; max = la plus haute qui tient dans la VRAM, pour chaque modèle"></select>
 		<label class="legend checklist"><input type="checkbox" id="fit-only"> seulement ce qui tient</label>
 		<span class="legend" id="fit-count"></span>
 	</div>
@@ -48,16 +48,10 @@
 					<th>Modèle</th>
 					<th>Labo</th>
 					<th class="num">Params</th>
-					<th class="num">VRAM Q2</th>
-					<th class="num">VRAM Q3</th>
-					<th class="num">VRAM Q4</th>
-					<th class="num">VRAM Q5</th>
-					<th class="num">VRAM Q6</th>
-					<th class="num">VRAM Q8</th>
-					<th class="num">VRAM FP16</th>
+					<th class="num" id="vram-head" title="VRAM nécessaire à la quantisation choisie ; en mode max, la plus haute qui tient">VRAM @max</th>
 					<th class="num">$ API mélangé /M</th>
 					<th class="num">Global (AA)</th>
-					<th class="num" id="aa-est-head" title="score AA estimé à la quantisation choisie : estimation, pas une mesure">AA ≈ @Q4</th>
+					<th class="num" id="aa-est-head" title="score AA estimé à la quantisation choisie : estimation, pas une mesure">AA ≈ @max</th>
 					<th class="num">Ctx</th>
 				</tr>
 			</thead>
@@ -70,7 +64,7 @@
 		Table complète dans <code>data/hardware.json</code> (_meta.quant), la même qui alimente les tok/s de la page hardware.
 		KV cache et overhead moteur non inclus : prévoyez de la marge, surtout à long contexte.
 		MoE : la totalité des poids réside en VRAM, seuls les paramètres actifs comptent au compute.
-		« taille non publiée » = poids ouverts mais architecture gardée secrète, héberger sans les dimensions, c'est acheter un meuble en ligne sans le mode d'emploi.
+		Les modèles à poids ouverts dont la taille n'est pas publiée ne sont pas listés : héberger sans les dimensions, c'est acheter un meuble en ligne sans le mode d'emploi. Tailles issues des fiches officielles (Hugging Face, docs éditeur) ; pour DeepSeek V4.1 Flash, 763B = taille totale des poids, mémoire Engram comprise.
 		$ API mélangé = <code>(3·in + out)/4</code> sur OpenRouter, pour comparer le prix électrique au prix par token.
 	</p>
 	<p class="footer-note">
