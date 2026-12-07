@@ -96,13 +96,13 @@ function modelNameWithDots(m) {
 	return esc(m.name) + dots + (hasDesc(m) ? ' <span class="desc-badge" title="' + esc(m.description.trim()) + '">💬</span>' : "");
 }
 
-function barCell(value, max, cssClass) {
+function barCell(value, max, cssClass, extraHtml) {
 	if (value == null) return '<td class="num"><span class="na">--</span></td>';
 	const pct = max > 0 ? Math.round((value / max) * 100) : 0;
 	return (
 		'<td class="num"><div class="bar-cell">' +
 		'<div class="bar ' + cssClass + '"><span style="width:' + pct + '%"></span></div>' +
-		"<span>" + value.toFixed(1) + "</span></div></td>"
+		"<span>" + value.toFixed(1) + "</span>" + (extraHtml || "") + "</div></td>"
 	);
 }
 
@@ -578,9 +578,10 @@ function renderModelsTable(dataset) {
 					barCell(bmValue(m, "gpqa_diamond"), maxGPQA, "analyse") +
 					(() => {
 						const aa = m.benchmarks.aa_intelligence;
-						return barCell(bmValue(m, "aa_intelligence"), maxAA, "global") +
-							(aa && aa.version && aa.version.startsWith("v4")
-								? '<span class="v4-tag">v4</span>'
+						// le tag doit être DANS la cellule : hors <td>, le navigateur l'éjecte au-dessus du tableau
+						return barCell(bmValue(m, "aa_intelligence"), maxAA, "global",
+							aa && aa.version && aa.version.startsWith("v4")
+								? '<span class="v4-tag" title="score AA Intelligence Index ' + esc(aa.version) + ' : ancienne version, non comparable aux autres scores">*</span>'
 								: "");
 					})() +
 					'<td class="num">' +
