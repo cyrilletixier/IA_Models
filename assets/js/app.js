@@ -272,7 +272,7 @@ async function detectHardware() {
 /* ---------- page dashboard : que prendre ? ---------- */
 
 function renderDashboard(dataset) {
-	const host = document.queryQuerySelector("#dispatch");
+	const host = document.querySelector("#dispatch");
 	if (!host) return;
 	const models = dataset.models;
 	const priced = models.filter((m) => m.pricing && m.pricing.blended_per_m > 0);
@@ -999,8 +999,18 @@ function renderHardware(dataset) {
 /* ---------- boot ---------- */
 
 (async function boot() {
+	let dataset;
 	try {
-		const dataset = await loadDataset();
+		dataset = await loadDataset();
+	} catch (err) {
+		console.error(err);
+		showBootError(
+			"Échec du chargement de data/models.json (" + esc(err.message) + ") — " +
+			"exécuter scripts/fetch_pricing.py puis scripts/build_dataset.py."
+		);
+		return;
+	}
+	try {
 		renderStatusBar(dataset);
 		renderDashboard(dataset);
 		renderModelsTable(dataset);
@@ -1015,15 +1025,15 @@ function renderHardware(dataset) {
 			pricingStamp.textContent = fmt.unixToISO(dataset._meta.pricing_fetched_at_utc);
 	} catch (err) {
 		console.error(err);
-		const body = document.querySelector(".wrap");
-		if (body) {
-			body.insertAdjacentHTML(
-				"afterbegin",
-				'<div class="panel"><div class="panel-body" style="color:var(--red)">' +
-				"Échec du chargement de data/models.json — " +
-				"exécuter scripts/fetch_pricing.py puis scripts/build_dataset.py." +
-				"</div></div>"
-			);
-		}
+		showBootError("Erreur d'affichage de la page (" + esc(err.message) + ") — voir la console du navigateur.");
 	}
 })();
+
+function showBootError(msg) {
+	const body = document.querySelector(".wrap");
+	if (!body) return;
+	body.insertAdjacentHTML(
+		"afterbegin",
+		'<div class="panel"><div class="panel-body" style="color:var(--red)">' + msg + "</div></div>"
+	);
+}
