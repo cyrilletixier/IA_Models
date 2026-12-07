@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA_Models — Hiérarchie des LLM</title>
+<meta name="description" content="Suivi data driven des modèles d'IA : performances, coûts, fournisseurs d'inférence.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+	<div class="topbar-inner">
+		<a class="brand" href="index.html">IA_Models<span class="cursor"></span></a>
+		<nav class="nav">
+			<a href="index.html">que prendre ?</a>
+			<a class="active" href="hierarchy.html">hiérarchie</a>
+			<a href="models.html">modèles</a>
+			<a href="costs.html">coûts</a>
+			<a href="providers.html">fournisseurs</a>
+			<a href="hosting.html">auto-hébergement</a>
+			<a href="hardware.html">hardware</a>
+		</nav>
+		<div class="top-status" id="data-status"><span class="dot">●</span> chargement…</div>
+	</div>
+</header>
+
+<main class="wrap">
+
+	<section class="page-head">
+		<h1>hiérarchie des LLM</h1>
+		<p>Pour chaque niveau de score AA, le modèle le moins cher qui l'atteint. Dernière génération du dataset : <span id="generated-at">--</span>.</p>
+	</section>
+
+	<section class="panel">
+		<div class="panel-title">hiérarchie des LLM — le moins cher pour chaque niveau AA</div>
+		<div class="panel-body" style="padding:0">
+			<table class="grid" id="aa-ladder">
+				<thead>
+					<tr>
+						<th class="num">#</th>
+						<th>Score AA visé</th>
+						<th>Modèle</th>
+						<th class="num">Score AA</th>
+						<th class="num">$ mélangé /M</th>
+						<th class="num">vs marche précédente</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<div class="panel-body footer-note" style="margin-top:0">
+			Construction : on descend le score AA de 100 à 0. Le premier modèle rencontré devient le choix courant ; en continuant à descendre, il est remplacé par tout modèle atteint qui coûte moins cher.
+			Chaque ligne donne donc le modèle le moins cher qui garantit au moins le score visé (si vous avez besoin d'un AA entre la borne haute et le score du modèle, c'est lui qu'il faut prendre).
+			Prix = prix mélangé <code>(3·in + out)/4</code> en $/1M tokens ; seuls les modèles ayant un score AA et un prix sont classés. Recalculé à chaque mise à jour du dataset.
+			Un score marqué <span class="v4-tag">*</span> vient de l'indice v4.x et n'est placé qu'approximativement.
+		</div>
+	</section>
+
+</main>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
