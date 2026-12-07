@@ -28,17 +28,6 @@ jobs:
       - name: Fetch provider offers
         run: python3 scripts/fetch_providers.py
 
-      - name: DEBUG html
-        run: |
-          python3 - <<'PY'
-          import urllib.request,re
-          h=urllib.request.urlopen(urllib.request.Request("https://www.benchleader.com/models/claude-fable-5-2",headers={"User-Agent":"IA_Models/0.1 (github pages data pipeline)"}),timeout=30).read().decode()
-          print("LEN",len(h), "tables", len(re.findall("<table",h)))
-          for w in ["Humanity","SciCode","Source</th>","ARC-AGI-2"]:
-              i=h.find(w); print("=====",w,i); print(h[max(0,i-1500):i+1500] if i>=0 else "")
-          PY
-          exit 1
-
       - name: Fetch extra benchmarks
         run: python3 scripts/fetch_benchmarks.py
 

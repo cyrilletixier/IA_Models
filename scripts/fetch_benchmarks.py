@@ -115,7 +115,7 @@ def parse_benchmarks(page: str) -> dict:
         rows = ROW.findall(table)
         if not rows:
             continue
-        header = [text(c) for kind, c in CELL.findall(rows[0]) if kind.lower() == "th"]
+        header = [text(c) for kind, c in CELL.findall(rows[0]) if kind.lower() == "h"]
         lower = [h.lower() for h in header]
         if "source" not in lower or len(header) < 3:
             continue
@@ -133,7 +133,7 @@ def parse_benchmarks(page: str) -> dict:
             for setting, cell in zip(settings, cells[1:i_src]):
                 sc = parse_score(cell)
                 if sc and (best is None or sc[0] > best["value"]):
-                    best = {"value": sc[0], "unit": sc[1], "setting": setting or None}
+                    best = {"value": sc[0], "unit": sc[1], "setting": None if setting.lower() in ("", "not stated") else setting}
             if best is None:
                 continue
             best["name"] = shown
