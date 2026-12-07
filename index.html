@@ -68,6 +68,31 @@
 	</section>
 
 	<section class="panel">
+		<div class="panel-title">hiérarchie des LLM — le moins cher pour chaque niveau AA</div>
+		<div class="panel-body" style="padding:0">
+			<table class="grid" id="aa-ladder">
+				<thead>
+					<tr>
+						<th class="num">#</th>
+						<th>Score AA visé</th>
+						<th>Modèle</th>
+						<th class="num">Score AA</th>
+						<th class="num">$ mélangé /M</th>
+						<th class="num">vs marche précédente</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<div class="panel-body footer-note" style="margin-top:0">
+			Construction : on descend le score AA de 100 à 0. Le premier modèle rencontré devient le choix courant ; en continuant à descendre, il est remplacé par tout modèle atteint qui coûte moins cher.
+			Chaque ligne donne donc le modèle le moins cher qui garantit au moins le score visé (si vous avez besoin d'un AA entre la borne haute et le score du modèle, c'est lui qu'il faut prendre).
+			Prix = prix mélangé <code>(3·in + out)/4</code> en $/1M tokens ; seuls les modèles ayant un score AA et un prix sont classés. Recalculé à chaque mise à jour du dataset.
+			Un score marqué <span class="v4-tag">*</span> vient de l'indice v4.x et n'est placé qu'approximativement.
+		</div>
+	</section>
+
+	<section class="panel">
 		<div class="panel-title">top perf / $ — indice global par dollar</div>
 		<div class="panel-body" style="padding:0">
 			<table class="grid" id="top-value">
