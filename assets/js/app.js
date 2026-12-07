@@ -922,6 +922,20 @@ function quantDefs(dataset) {
 
 const VRAM_PRESETS = [4, 6, 8, 10, 12, 16, 20, 24, 32, 48, 64, 80, 96];
 
+/* Score AA estimé après quantisation (indicatif, AA ne publie aucun score quantifié).
+   Perte relative (%) pour un modèle de ~30B, calée sur les études citées en pied de
+   page hosting.html, puis modulée par la taille : facteur (30 / params_B)^0.25 borné
+   à [0.5, 2] — les petits modèles perdent plus, les gros (et les MoE, dont tous les
+   poids sont quantifiés mais nombreux) résistent mieux. */
+const QUANT_AA_LOSS = { q2: 18, q3: 6, q4: 2.5, q5: 1.2, q6: 0.6, q8: 0.2, fp16: 0 };
+
+function aaQuantLossPct(m, qKey) {
+	const base = QUANT_AA_LOSS[qKey];
+	if (base == null || m.params_total_b == null) return null;
+	const factor = Math.min(2, Math.max(0.5, Math.pow(30 / m.params_total_b, 0.25)));
+	return base * factor;
+}
+
 function renderHosting(dataset) {
 	const host = document.querySelector("#hosting-table");
 	if (!host) return;
@@ -931,6 +945,26 @@ function renderHosting(dataset) {
 	let vram = 16;
 	let customMode = false;
 	let fitOnly = false;
+
+	const quantSelect = document.querySelector("#host-quant");
+	const aaEstHead = document.querySelector("#aa-est-head");
+	if (quantSelect) {
+		quantSelect.innerHTML = QUANTA
+			.map((q) => '<option value="' + q.key + '"' + (q.key === "q4" ? " selected" : "") + ">" + q.label + "</option>")
+			.join("");
+	}
+	function currentQuant() {
+		return QUANTA.find((x) => quantSelect && x.key === quantSelect.value) || QUANTA.find((x) => x.key === "q4") || QUANTA[0];
+	}
+	function aaEstCell(m, q) {
+		const aa = bmValue(m, "aa_intelligence");
+		const loss = aaQuantLossPct(m, q.key);
+		if (aa == null || loss == null) return '<td class="num"><span class="na">--</span></td>';
+		const est = aa * (1 - loss / 100);
+		const tip = "estimation, pas une mesure : score AA " + aa.toFixed(1) + " × (1 − " + loss.toFixed(1) +
+			" %), perte typique en " + q.label + " pour " + m.params_total_b + "B de paramètres. AA ne publie pas de score par quantisation.";
+		return '<td class="num"><span class="approx" title="' + esc(tip) + '">≈ ' + est.toFixed(1) + "</span>" + aaStar(m) + "</td>";
+	}
 
 	const vramSelect = document.querySelector("#vram-select");
 	const vramCustom = document.querySelector("#vram-custom");
@@ -967,6 +1001,8 @@ function renderHosting(dataset) {
 
 	function draw() {
 		const gpu = currentVram();
+		const quant = currentQuant();
+		if (aaEstHead) aaEstHead.textContent = "AA ≈ @" + quant.label;
 		const rows = [...open].sort(
 			(a, b) =>
 				(a.self_host ? a.self_host.vram_q4_gb : Infinity) -
@@ -1008,7 +1044,8 @@ function renderHosting(dataset) {
 					'<td class="num">' + params + "</td>" +
 					vramCells +
 					'<td class="num dim">' + (p ? fmt.price(p.blended_per_m) : '<span class="na">--</span>') + "</td>" +
-					'<td class="num">' + (bmValue(m, "aa_intelligence") != null ? bmValue(m, "aa_intelligence").toFixed(1) : '<span class="na">--</span>') + "</td>" +
+					'<td class="num">' + (bmValue(m, "aa_intelligence") != null ? bmValue(m, "aa_intelligence").toFixed(1) + aaStar(m) : '<span class="na">--</span>') + "</td>" +
+					aaEstCell(m, quant) +
 					'<td class="num dim">' + fmt.context(m.context_tokens) + "</td></tr>"
 				);
 			})
@@ -1039,6 +1076,7 @@ function renderHosting(dataset) {
 		draw();
 	});
 	vramCustom.addEventListener("input", draw);
+	if (quantSelect) quantSelect.addEventListener("change", draw);
 	if (fitOnlyBox) fitOnlyBox.addEventListener("change", () => { fitOnly = fitOnlyBox.checked; draw(); });
 	window.addEventListener("hashchange", () => {
 		const v = hashVram();

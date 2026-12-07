@@ -455,6 +455,11 @@ table.grid td.faint { color: var(--text-faint); }
 	vertical-align: middle;
 }
 
+.approx {
+	cursor: help;
+	border-bottom: 1px dotted var(--text-faint);
+}
+
 a.cell-main { color: var(--text); }
 a.cell-main:hover { color: var(--green); text-decoration: none; }
 
