@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated_at_utc": "2026-12-08T09:04:19Z",
+  "generated_at_utc": "2026-12-08T09:58:33Z",
   "pricing_fetched_at_utc": null,
   "benchmarks_updated": "2026-11-25",
   "providers_fetched_at_utc": "2026-12-07T14:53:29Z",
@@ -8371,21 +8371,22 @@
     "score": 4,
     "age_months": 3.7
    },
-   "description": "GLM 5.3 est un modèle milieu de gamme de Z.ai (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 44.8, FrontierCode2 21.6, GPQA Diamond 90.9.",
+   "description": "GLM 5.3 est un modèle milieu de gamme de Z.ai (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 31.6, FrontierCode2 21.6, GPQA Diamond 90.9.",
    "benchmarks": {
     "aa_intelligence": {
-     "value": 44.8,
-     "setting": "low",
-     "date": null
+     "value": 31.6,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 21.6,
-     "setting": "medium",
+     "setting": "max",
      "date": null
     },
     "gpqa_diamond": {
      "value": 90.9,
-     "setting": "low",
+     "setting": "max",
      "date": null
     },
     "aa_lcr": {
@@ -8470,7 +8471,7 @@
     "in_per_m": 0.0697,
     "out_per_m": 1.4,
     "blended_per_m": 0.402275,
-    "perf_per_dollar": 111.3666
+    "perf_per_dollar": 78.5532
    },
    "self_host": {
     "vram_q2_gb": 246.5,
