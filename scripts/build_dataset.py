@@ -61,6 +61,10 @@ LAB_COLORS = {
     "Thinking Machines": "#f472b6",
     "Meta": "#0866ff",
     "Liquid AI": "#21d0c0",
+    "MiniMax": "#f23f5d",
+    "Amazon": "#ff9900",
+    "Tencent": "#1f6fff",
+    "Baidu": "#2932e1",
 }
 DEFAULT_LAB_COLOR = "#7aa2f7"
 QUANT_TABLE: dict = {}

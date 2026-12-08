@@ -1252,6 +1252,314 @@
    "params_total_b": 120,
    "params_active_b": 12,
    "benchleader_slug": "nemotron-3-super-120b-a12b"
+  },
+  {
+   "openrouter_id": "minimax/minimax-m4",
+   "name": "MiniMax M4",
+   "lab": "MiniMax",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 46.7,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 32.9,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": 2740,
+   "params_active_b": 66,
+   "benchleader_slug": "minimax-m4"
+  },
+  {
+   "openrouter_id": "z-ai/glm-5.4",
+   "name": "GLM 5.4",
+   "lab": "Z.ai",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 41.7,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 28.2,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": {
+     "value": 90.5,
+     "setting": "max",
+     "date": null
+    }
+   },
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchleader_slug": "glm-5-4"
+  },
+  {
+   "openrouter_id": "stepfun/step-5",
+   "name": "Step 5",
+   "lab": "StepFun",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 40.4,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 25.1,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": 600,
+   "params_active_b": 27,
+   "benchleader_slug": "step-5"
+  },
+  {
+   "openrouter_id": "amazon/ergo-1.0",
+   "name": "Ergo 1.0",
+   "lab": "Amazon",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 38,
+     "setting": null,
+     "date": null,
+     "source": "Artificial Analysis (valeur arrondie via OpenRouter, pas encore sur BenchLeader)"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 1100,
+   "params_active_b": 55,
+   "benchleader_slug": "ergo-1-0"
+  },
+  {
+   "openrouter_id": "meta/muse-ember",
+   "name": "Muse Ember",
+   "lab": "Meta",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 36.1,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 27.0,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchleader_slug": "muse-ember"
+  },
+  {
+   "openrouter_id": "tencent/hy4",
+   "name": "Hy4",
+   "lab": "Tencent",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 34.6,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 31.2,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 770,
+   "params_active_b": 49,
+   "benchleader_slug": "hy4"
+  },
+  {
+   "openrouter_id": "inclusionai/ling-3.2-flash",
+   "name": "Ling 3.2 Flash",
+   "lab": "inclusionAI",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 32.7,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 17.4,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": 560,
+   "params_active_b": 25,
+   "benchleader_slug": "ling-3-2-flash"
+  },
+  {
+   "openrouter_id": "baidu/ernie-5.5-flash-preview",
+   "name": "ERNIE 5.5 Flash Preview",
+   "lab": "Baidu",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 31.3,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 22.6,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 280,
+   "params_active_b": 14,
+   "benchleader_slug": "ernie-5-5-flash-preview"
+  },
+  {
+   "openrouter_id": "thinkingmachines/inkling-2-small",
+   "name": "Inkling 2 Small",
+   "lab": "Thinking Machines",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 30.7,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 25.4,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 594,
+   "params_active_b": 17,
+   "benchleader_slug": "inkling-2-small"
+  },
+  {
+   "openrouter_id": "qwen/qwen4-35b-a3b",
+   "name": "Qwen4 35B A3B",
+   "lab": "Alibaba",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 24.7,
+     "setting": "xhigh",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 16.1,
+     "setting": "xhigh",
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "benchleader_slug": "qwen4-35b-a3b"
+  },
+  {
+   "openrouter_id": "tencent/hy4-flash",
+   "name": "Hy4 Flash",
+   "lab": "Tencent",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 24,
+     "setting": null,
+     "date": null,
+     "source": "Artificial Analysis (valeur arrondie via OpenRouter, pas encore sur BenchLeader)"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 220,
+   "params_active_b": 12,
+   "benchleader_slug": "hy4-flash"
+  },
+  {
+   "openrouter_id": "inclusionai/ling-3.2-air",
+   "name": "Ling 3.2 Air",
+   "lab": "inclusionAI",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 23.4,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 8.1,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 124,
+   "params_active_b": 5.5,
+   "benchleader_slug": "ling-3-2-air"
+  },
+  {
+   "openrouter_id": "liquid/lfm-3-1.7b",
+   "name": "LFM3 1.7B",
+   "lab": "Liquid AI",
+   "description": "",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 6.0,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 0.0,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": true,
+   "params_total_b": 1.7,
+   "params_active_b": null,
+   "benchleader_slug": "lfm3-1-7b"
   }
  ]
 }
