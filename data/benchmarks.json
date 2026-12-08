@@ -1252,6 +1252,314 @@
    "params_total_b": 120,
    "params_active_b": 12,
    "benchleader_slug": "nemotron-3-super-120b-a12b"
+  },
+  {
+   "openrouter_id": "minimax/minimax-m4",
+   "name": "MiniMax M4",
+   "lab": "MiniMax",
+   "open_weights": false,
+   "params_total_b": 2740,
+   "params_active_b": 66,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 46.7,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 32.9,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "minimax-m4",
+   "description": "MiniMax M4 est un modèle haut de gamme de MiniMax (poids fermés). Il obtient de bons résultats en code correct avec contexte 1M, MoE (66B actifs/2740B total), très récent, bas coût. Scores : AA Intelligence 46.7, FrontierCode2 32.9."
+  },
+  {
+   "openrouter_id": "z-ai/glm-5.4",
+   "name": "GLM 5.4",
+   "lab": "Z.ai",
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 41.7,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 28.2,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": {
+     "value": 90.5,
+     "setting": "max",
+     "date": null
+    }
+   },
+   "benchleader_slug": "glm-5-4",
+   "description": "GLM 5.4 est un modèle milieu de gamme de Z.ai (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 41.7, FrontierCode2 28.2, GPQA Diamond 90.5."
+  },
+  {
+   "openrouter_id": "stepfun/step-5",
+   "name": "Step 5",
+   "lab": "StepFun",
+   "open_weights": false,
+   "params_total_b": 600,
+   "params_active_b": 27,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 40.4,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 25.1,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "step-5",
+   "description": "Step 5 est un modèle milieu de gamme de StepFun (poids fermés). Il obtient de bons résultats en code correct avec contexte 1M, MoE (27B actifs/600B total), très récent, bas coût. Scores : AA Intelligence 40.4, FrontierCode2 25.1."
+  },
+  {
+   "openrouter_id": "amazon/ergo-1.0",
+   "name": "Ergo 1.0",
+   "lab": "Amazon",
+   "open_weights": true,
+   "params_total_b": 1100,
+   "params_active_b": 55,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 38,
+     "setting": null,
+     "date": null,
+     "source": "Artificial Analysis (valeur arrondie via OpenRouter, pas encore sur BenchLeader)"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "ergo-1-0",
+   "description": "Ergo 1.0 est un modèle milieu de gamme d'Amazon (poids ouverts). Il obtient de bons résultats en usage général avec contexte 1M, MoE (55B actifs/1100B total), très récent, bas coût. Scores : AA Intelligence 38.0."
+  },
+  {
+   "openrouter_id": "meta/muse-ember",
+   "name": "Muse Ember",
+   "lab": "Meta",
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 36.1,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 27.0,
+     "setting": "max",
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "muse-ember",
+   "description": "Muse Ember est un modèle milieu de gamme de Meta (poids fermés). Il obtient de bons résultats en code correct avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 36.1, FrontierCode2 27.0."
+  },
+  {
+   "openrouter_id": "tencent/hy4",
+   "name": "Hy4",
+   "lab": "Tencent",
+   "open_weights": true,
+   "params_total_b": 770,
+   "params_active_b": 49,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 34.6,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 31.2,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "hy4",
+   "description": "Hy4 est un modèle entrée de gamme de Tencent (poids ouverts). Il couvre en code correct avec contexte 1M, MoE (49B actifs/770B total), très récent, bas coût. Scores : AA Intelligence 34.6, FrontierCode2 31.2."
+  },
+  {
+   "openrouter_id": "inclusionai/ling-3.2-flash",
+   "name": "Ling 3.2 Flash",
+   "lab": "inclusionAI",
+   "open_weights": false,
+   "params_total_b": 560,
+   "params_active_b": 25,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 32.7,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 17.4,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "ling-3-2-flash",
+   "description": "Ling 3.2 Flash est un modèle entrée de gamme d'inclusionAI (poids fermés). Il couvre en usage général avec contexte 262k, MoE (25B actifs/560B total), très récent, très bas coût. Scores : AA Intelligence 32.7, FrontierCode2 17.4."
+  },
+  {
+   "openrouter_id": "baidu/ernie-5.5-flash-preview",
+   "name": "ERNIE 5.5 Flash Preview",
+   "lab": "Baidu",
+   "open_weights": true,
+   "params_total_b": 280,
+   "params_active_b": 14,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 31.3,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 22.6,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "ernie-5-5-flash-preview",
+   "description": "ERNIE 5.5 Flash Preview est un modèle entrée de gamme de Baidu (poids ouverts). Il couvre en code correct avec contexte 1M, MoE (14B actifs/280B total), très récent, très bas coût. Scores : AA Intelligence 31.3, FrontierCode2 22.6."
+  },
+  {
+   "openrouter_id": "thinkingmachines/inkling-2-small",
+   "name": "Inkling 2 Small",
+   "lab": "Thinking Machines",
+   "open_weights": true,
+   "params_total_b": 594,
+   "params_active_b": 17,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 30.7,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 25.4,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "inkling-2-small",
+   "description": "Inkling 2 Small est un modèle entrée de gamme de Thinking Machines (poids ouverts). Il couvre en code correct avec contexte 1M, MoE (17B actifs/594B total), très récent, très bas coût. Scores : AA Intelligence 30.7, FrontierCode2 25.4."
+  },
+  {
+   "openrouter_id": "qwen/qwen4-35b-a3b",
+   "name": "Qwen4 35B A3B",
+   "lab": "Alibaba",
+   "open_weights": true,
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 24.7,
+     "setting": "xhigh",
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 16.1,
+     "setting": "xhigh",
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "qwen4-35b-a3b",
+   "description": "Qwen4 35B A3B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (3B actifs/35B total), très récent, très bas coût. Scores : AA Intelligence 24.7, FrontierCode2 16.1."
+  },
+  {
+   "openrouter_id": "tencent/hy4-flash",
+   "name": "Hy4 Flash",
+   "lab": "Tencent",
+   "open_weights": true,
+   "params_total_b": 220,
+   "params_active_b": 12,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 24,
+     "setting": null,
+     "date": null,
+     "source": "Artificial Analysis (valeur arrondie via OpenRouter, pas encore sur BenchLeader)"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "hy4-flash",
+   "description": "Hy4 Flash est un modèle entrée de gamme de Tencent (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (12B actifs/220B total), très récent, très bas coût. Scores : AA Intelligence 24.0."
+  },
+  {
+   "openrouter_id": "inclusionai/ling-3.2-air",
+   "name": "Ling 3.2 Air",
+   "lab": "inclusionAI",
+   "open_weights": true,
+   "params_total_b": 124,
+   "params_active_b": 5.5,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 23.4,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 8.1,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "ling-3-2-air",
+   "description": "Ling 3.2 Air est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (5.5B actifs/124B total), très récent, bas coût. Scores : AA Intelligence 23.4, FrontierCode2 8.1."
+  },
+  {
+   "openrouter_id": "liquid/lfm-3-1.7b",
+   "name": "LFM3 1.7B",
+   "lab": "Liquid AI",
+   "open_weights": true,
+   "params_total_b": 1.7,
+   "params_active_b": null,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 6.0,
+     "setting": null,
+     "date": null,
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 0.0,
+     "setting": null,
+     "date": null
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "lfm3-1-7b",
+   "description": "LFM3 1.7B est un modèle entrée de gamme de Liquid AI (poids ouverts). Il couvre en usage général avec contexte 262k, 1.7B params, très récent, très bas coût. Scores : AA Intelligence 6.0."
   }
  ]
 }
