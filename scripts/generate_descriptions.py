@@ -48,32 +48,23 @@ def elide_de(word: str) -> str:
 def get_positioning(model: dict, aa_value: float | None, index: int) -> str:
     """
     Détermine le positionnement : 'haut de gamme', 'milieu de gamme', 'entrée de gamme'.
-    Combine taille du modèle (params_total_b) ET score AA pour des tiers significatifs.
+    Basé sur le score AA quand il existe (seuils alignés sur la grille AA_BANDS du site :
+    >= 45 haut de gamme, >= 35 milieu). La taille totale ne compte pas : un gros MoE
+    (ex. 124B total / 5B actifs) peut avoir un score d'entrée de gamme.
     """
-    params_total = model.get("params_total_b")
-    open_weights = model.get("open_weights", False)
-
-    # Modèles fermés (flagship) -> selon AA
-    if not open_weights:
-        if aa_value is not None and aa_value >= 55:
-            return "haut de gamme"
-        if aa_value is not None and aa_value >= 35:
-            return "milieu de gamme"
-        return "entrée de gamme"
-
-    # Modèles ouverts : selon taille ET AA
-    if params_total is not None:
-        if params_total >= 100 or (aa_value is not None and aa_value >= 55):
-            return "haut de gamme"
-        if params_total >= 20 or (aa_value is not None and aa_value >= 35):
-            return "milieu de gamme"
-        return "entrée de gamme"
-
-    # Fallback sur AA seul si pas de taille
     if aa_value is not None:
-        if aa_value >= 55:
+        if aa_value >= 45:
             return "haut de gamme"
         if aa_value >= 35:
+            return "milieu de gamme"
+        return "entrée de gamme"
+
+    # Sans score AA : repli sur la taille pour les poids ouverts
+    params_total = model.get("params_total_b")
+    if model.get("open_weights", False) and params_total is not None:
+        if params_total >= 100:
+            return "haut de gamme"
+        if params_total >= 20:
             return "milieu de gamme"
         return "entrée de gamme"
 
