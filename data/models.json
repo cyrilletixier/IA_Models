@@ -1783,7 +1783,7 @@
     "score": 5,
     "age_months": 1.4
    },
-   "description": "GPT-6.1 Terra est un modèle milieu de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 51.4, FrontierCode2 42.1, GPQA Diamond 94.3.",
+   "description": "GPT-6.1 Terra est un modèle haut de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 51.4, FrontierCode2 42.1, GPQA Diamond 94.3.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 51.4,
@@ -2016,7 +2016,7 @@
     "score": 4,
     "age_months": 2.3
    },
-   "description": "GPT-6.1 Sol est un modèle milieu de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.7, FrontierCode2 40.6, GPQA Diamond 95.4.",
+   "description": "GPT-6.1 Sol est un modèle haut de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.7, FrontierCode2 40.6, GPQA Diamond 95.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.7,
@@ -2256,7 +2256,7 @@
     "score": 5,
     "age_months": 0.9
    },
-   "description": "Gemini 4 Hydrogen est un modèle milieu de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.1, FrontierCode2 39.0, GPQA Diamond 96.8.",
+   "description": "Gemini 4 Hydrogen est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.1, FrontierCode2 39.0, GPQA Diamond 96.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.1,
@@ -2428,7 +2428,7 @@
     "score": 5,
     "age_months": 1.8
    },
-   "description": "Gemini 4 Argon est un modèle milieu de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 52.6, FrontierCode2 25.7, GPQA Diamond 96.4.",
+   "description": "Gemini 4 Argon est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 52.6, FrontierCode2 25.7, GPQA Diamond 96.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 52.6,
@@ -2628,7 +2628,7 @@
     "score": 5,
     "age_months": 1.5
    },
-   "description": "Kimi K3.1 Pro est un modèle milieu de gamme de Moonshot AI (poids ouverts). Il excelle en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 55.1, FrontierCode2 25.4, GPQA Diamond 94.2.",
+   "description": "Kimi K3.1 Pro est un modèle haut de gamme de Moonshot AI (poids ouverts). Il excelle en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 55.1, FrontierCode2 25.4, GPQA Diamond 94.2.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 55.1,
@@ -3203,7 +3203,7 @@
     "score": 4,
     "age_months": 2.6
    },
-   "description": "Grok 4.7 est un modèle milieu de gamme de SpaceXAI (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 500k, très récent, coût modéré. Scores : AA Intelligence 46.5, FrontierCode2 28.9, GPQA Diamond 92.7.",
+   "description": "Grok 4.7 est un modèle haut de gamme de SpaceXAI (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 500k, très récent, coût modéré. Scores : AA Intelligence 46.5, FrontierCode2 28.9, GPQA Diamond 92.7.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 46.5,
@@ -5118,7 +5118,7 @@
     "score": 4,
     "age_months": 3.9
    },
-   "description": "DeepSeek V4 Pro 0813 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (49B actifs/1600B total), très récent, bas coût. Scores : AA Intelligence 23.1, FrontierCode2 17.1, GPQA Diamond 91.7.",
+   "description": "DeepSeek V4 Pro 0813 est un modèle entrée de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (49B actifs/1600B total), très récent, bas coût. Scores : AA Intelligence 23.1, FrontierCode2 17.1, GPQA Diamond 91.7.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 23.1,
@@ -5453,7 +5453,7 @@
     "score": 4,
     "age_months": 4.3
    },
-   "description": "DeepSeek V4 Flash 0731 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (13B actifs/284B total), très récent, très bas coût. Scores : AA Intelligence 34.3, GPQA Diamond 91.0.",
+   "description": "DeepSeek V4 Flash 0731 est un modèle entrée de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (13B actifs/284B total), très récent, très bas coût. Scores : AA Intelligence 34.3, GPQA Diamond 91.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 34.3,
@@ -5797,7 +5797,7 @@
     "score": 3,
     "age_months": 7.5
    },
-   "description": "DeepSeek V4 Pro 0423 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (49B actifs/1600B total), bas coût. Scores : AA Intelligence 30.4, GPQA Diamond 90.9.",
+   "description": "DeepSeek V4 Pro 0423 est un modèle entrée de gamme de DeepSeek (poids ouverts). Il couvre en raisonnement scientifique avec contexte 1M, MoE (49B actifs/1600B total), bas coût. Scores : AA Intelligence 30.4, GPQA Diamond 90.9.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 30.4,
@@ -6014,7 +6014,7 @@
     "score": 3,
     "age_months": 7.5
    },
-   "description": "DeepSeek V4 Flash 0423 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en analyse avec contexte 1M, MoE (13B actifs/284B total), très bas coût. Scores : AA Intelligence 24.4, GPQA Diamond 89.4.",
+   "description": "DeepSeek V4 Flash 0423 est un modèle entrée de gamme de DeepSeek (poids ouverts). Il couvre en analyse avec contexte 1M, MoE (13B actifs/284B total), très bas coût. Scores : AA Intelligence 24.4, GPQA Diamond 89.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 24.4,
@@ -6231,7 +6231,7 @@
     "score": 2,
     "age_months": 12.2
    },
-   "description": "DeepSeek V3.2 est un modèle haut de gamme de DeepSeek (poids ouverts). Il couvre en analyse avec contexte 163k, MoE (37B actifs/671B total), très bas coût. Scores : AA Intelligence 21.5, GPQA Diamond 83.4.",
+   "description": "DeepSeek V3.2 est un modèle entrée de gamme de DeepSeek (poids ouverts). Il couvre en analyse avec contexte 163k, MoE (37B actifs/671B total), très bas coût. Scores : AA Intelligence 21.5, GPQA Diamond 83.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 21.5,
@@ -6565,7 +6565,7 @@
     "score": 4,
     "age_months": 3.8
    },
-   "description": "Qwen3.8 27B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 1M, 27B params, très récent, bas coût. Scores : AA Intelligence 33.7, FrontierCode2 14.9.",
+   "description": "Qwen3.8 27B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 1M, 27B params, très récent, bas coût. Scores : AA Intelligence 33.7, FrontierCode2 14.9.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 33.7,
@@ -6925,7 +6925,7 @@
     "score": 3,
     "age_months": 9.4
    },
-   "description": "Qwen3.5 35B A3B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 19.3, GPQA Diamond 83.5.",
+   "description": "Qwen3.5 35B A3B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 19.3, GPQA Diamond 83.5.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 19.3,
@@ -7080,7 +7080,7 @@
     "score": 3,
     "age_months": 9.4
    },
-   "description": "Qwen3.5 122B A10B est un modèle haut de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (10B actifs/122B total), bas coût. Scores : AA Intelligence 17.8.",
+   "description": "Qwen3.5 122B A10B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (10B actifs/122B total), bas coût. Scores : AA Intelligence 17.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 17.8,
@@ -7174,7 +7174,7 @@
     "score": 3,
     "age_months": 8.2
    },
-   "description": "Gemma 4 31B est un modèle milieu de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, 30.7B params, très bas coût. Scores : AA Intelligence 14.7, GPQA Diamond 75.8.",
+   "description": "Gemma 4 31B est un modèle entrée de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, 30.7B params, très bas coût. Scores : AA Intelligence 14.7, GPQA Diamond 75.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 14.7,
@@ -7481,7 +7481,7 @@
     "score": 3,
     "age_months": 8.2
    },
-   "description": "Gemma 4 26B A4B est un modèle milieu de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3.8B actifs/25.2B total), très bas coût. Scores : AA Intelligence 16.7, GPQA Diamond 73.2.",
+   "description": "Gemma 4 26B A4B est un modèle entrée de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3.8B actifs/25.2B total), très bas coût. Scores : AA Intelligence 16.7, GPQA Diamond 73.2.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 16.7,
@@ -7909,7 +7909,7 @@
     "score": 4,
     "age_months": 4.5
    },
-   "description": "Ling 3.0 Flash est un modèle haut de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (5.1B actifs/124B total), très récent, très bas coût. Scores : AA Intelligence 20.1.",
+   "description": "Ling 3.0 Flash est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (5.1B actifs/124B total), très récent, très bas coût. Scores : AA Intelligence 20.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 20.1,
@@ -7999,7 +7999,7 @@
     "score": 2,
     "age_months": 20.9
    },
-   "description": "Command A est un modèle haut de gamme de Cohere (poids ouverts). Il couvre en usage général avec contexte 256k, 111B params, coût modéré. Scores : AA Intelligence 7.0.",
+   "description": "Command A est un modèle entrée de gamme de Cohere (poids ouverts). Il couvre en usage général avec contexte 256k, 111B params, coût modéré. Scores : AA Intelligence 7.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 7.0,
@@ -8079,7 +8079,7 @@
     "score": 4,
     "age_months": 2.6
    },
-   "description": "MiMo V2.6 Flash est un modèle haut de gamme de Xiaomi (poids ouverts). Il obtient de bons résultats en code correct avec contexte 1M, MoE (15B actifs/309B total), très récent, très bas coût. Scores : AA Intelligence 37.9, FrontierCode2 21.6.",
+   "description": "MiMo V2.6 Flash est un modèle milieu de gamme de Xiaomi (poids ouverts). Il obtient de bons résultats en code correct avec contexte 1M, MoE (15B actifs/309B total), très récent, très bas coût. Scores : AA Intelligence 37.9, FrontierCode2 21.6.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 37.9,
@@ -8371,7 +8371,7 @@
     "score": 4,
     "age_months": 3.7
    },
-   "description": "GLM 5.3 est un modèle entrée de gamme de Z.ai (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 44.8, FrontierCode2 21.6, GPQA Diamond 90.9.",
+   "description": "GLM 5.3 est un modèle milieu de gamme de Z.ai (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 44.8, FrontierCode2 21.6, GPQA Diamond 90.9.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 44.8,
@@ -9250,7 +9250,7 @@
     "score": 4,
     "age_months": 3.9
    },
-   "description": "Nemotron 3.5 Lightning est un modèle milieu de gamme de NVIDIA (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (3B actifs/30B total), très récent, très bas coût. Scores : AA Intelligence 5.5, GPQA Diamond 74.3.",
+   "description": "Nemotron 3.5 Lightning est un modèle entrée de gamme de NVIDIA (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (3B actifs/30B total), très récent, très bas coût. Scores : AA Intelligence 5.5, GPQA Diamond 74.3.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 5.5,
@@ -9401,7 +9401,7 @@
     "score": 5,
     "age_months": 0.6
    },
-   "description": "Inkling 2 Mini est un modèle milieu de gamme de Thinking Machines (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (3.4B actifs/26.4B total), très récent, très bas coût. Scores : AA Intelligence 20.1, FrontierCode2 15.1.",
+   "description": "Inkling 2 Mini est un modèle entrée de gamme de Thinking Machines (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (3.4B actifs/26.4B total), très récent, très bas coût. Scores : AA Intelligence 20.1, FrontierCode2 15.1.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 20.1,
@@ -9581,7 +9581,7 @@
     "score": 3,
     "age_months": 7.4
    },
-   "description": "Qwen3.6 35B A3B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 18.2, GPQA Diamond 84.8.",
+   "description": "Qwen3.6 35B A3B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 18.2, GPQA Diamond 84.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 18.2,
@@ -9788,7 +9788,7 @@
     "score": 2,
     "age_months": 16.1
    },
-   "description": "GPT-OSS 20B est un modèle milieu de gamme d'OpenAI (poids ouverts). Il couvre en usage général avec contexte 131k, MoE (3.6B actifs/21B total), très bas coût. Scores : AA Intelligence 9.9, GPQA Diamond 60.8.",
+   "description": "GPT-OSS 20B est un modèle entrée de gamme d'OpenAI (poids ouverts). Il couvre en usage général avec contexte 131k, MoE (3.6B actifs/21B total), très bas coût. Scores : AA Intelligence 9.9, GPQA Diamond 60.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 9.9,
@@ -9995,7 +9995,7 @@
     "score": 3,
     "age_months": 11.8
    },
-   "description": "Nemotron 3 Nano 30B A3B est un modèle milieu de gamme de NVIDIA (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3B actifs/30B total), très bas coût. Scores : AA Intelligence 8.9, GPQA Diamond 75.7.",
+   "description": "Nemotron 3 Nano 30B A3B est un modèle entrée de gamme de NVIDIA (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3B actifs/30B total), très bas coût. Scores : AA Intelligence 8.9, GPQA Diamond 75.7.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 8.9,
@@ -10135,7 +10135,7 @@
     "score": 4,
     "age_months": 4.0
    },
-   "description": "Muse Glimmer 30B est un modèle milieu de gamme de Meta (poids ouverts). Il couvre en analyse avec contexte 131k, 30B params, très récent, bas coût. Scores : AA Intelligence 6.3, FrontierCode2 1.3, GPQA Diamond 83.5.",
+   "description": "Muse Glimmer 30B est un modèle entrée de gamme de Meta (poids ouverts). Il couvre en analyse avec contexte 131k, 30B params, très récent, bas coût. Scores : AA Intelligence 6.3, FrontierCode2 1.3, GPQA Diamond 83.5.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 6.3,
@@ -10263,7 +10263,7 @@
    "context_tokens": null,
    "released_at": null,
    "freshness": null,
-   "description": "Devstral 2 est un modèle haut de gamme de Mistral AI (poids ouverts). Il couvre en usage général avec contexte 262k, 123B params, bas coût. Scores : AA Intelligence 8.6, GPQA Diamond 59.4.",
+   "description": "Devstral 2 est un modèle entrée de gamme de Mistral AI (poids ouverts). Il couvre en usage général avec contexte 262k, 123B params, bas coût. Scores : AA Intelligence 8.6, GPQA Diamond 59.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 8.6,
@@ -10333,7 +10333,7 @@
     "score": 3,
     "age_months": 9.4
    },
-   "description": "Qwen3.5 27B est un modèle milieu de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, 27B params, bas coût. Scores : AA Intelligence 22.9, GPQA Diamond 85.8.",
+   "description": "Qwen3.5 27B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, 27B params, bas coût. Scores : AA Intelligence 22.9, GPQA Diamond 85.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 22.9,
@@ -10449,7 +10449,7 @@
     "score": 4,
     "age_months": 2.2
    },
-   "description": "Ling 3.1 Flash est un modèle haut de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (25B actifs/560B total), très récent, très bas coût. Scores : AA Intelligence 29.6, FrontierCode2 17.2.",
+   "description": "Ling 3.1 Flash est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 1M, MoE (25B actifs/560B total), très récent, très bas coût. Scores : AA Intelligence 29.6, FrontierCode2 17.2.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 29.6,
@@ -10541,7 +10541,7 @@
     "score": 3,
     "age_months": 8.9
    },
-   "description": "Nemotron 3 Super 120B A12B est un modèle haut de gamme de NVIDIA (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (12B actifs/120B total), très bas coût. Scores : AA Intelligence 12.8, GPQA Diamond 80.0.",
+   "description": "Nemotron 3 Super 120B A12B est un modèle entrée de gamme de NVIDIA (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (12B actifs/120B total), très bas coût. Scores : AA Intelligence 12.8, GPQA Diamond 80.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 12.8,
