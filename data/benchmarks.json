@@ -884,21 +884,22 @@
    "openrouter_id": "z-ai/glm-5.3",
    "name": "GLM 5.3",
    "lab": "Z.ai",
-   "description": "GLM 5.3 est un modèle entrée de gamme de Z.ai (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 44.8, FrontierCode2 21.6, GPQA Diamond 90.9.",
+   "description": "GLM 5.3 est un modèle entrée de gamme de Z.ai (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 31.6, FrontierCode2 21.6, GPQA Diamond 90.9.",
    "benchmarks": {
     "aa_intelligence": {
-     "value": 44.8,
-     "setting": "low",
-     "date": null
+     "value": 31.6,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 21.6,
-     "setting": "medium",
+     "setting": "max",
      "date": null
     },
     "gpqa_diamond": {
      "value": 90.9,
-     "setting": "low",
+     "setting": "max",
      "date": null
     }
    },
