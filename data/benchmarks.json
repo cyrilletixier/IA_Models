@@ -178,12 +178,12 @@
    "openrouter_id": "anthropic/claude-sonnet-5.5",
    "name": "Claude Sonnet 5.5",
    "lab": "Anthropic",
-   "description": "Claude Sonnet 5.5 est un modèle haut de gamme d'Anthropic (poids fermés). Il excelle en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 56.0, FrontierCode2 41.9, GPQA Diamond 95.6.",
    "benchmarks": {
     "aa_intelligence": {
-     "value": 56.0,
-     "setting": "xhigh",
-     "date": null
+     "value": 54.7,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 41.9,
@@ -196,7 +196,8 @@
      "date": "2026-09-28"
     }
    },
-   "benchleader_slug": "claude-sonnet-5-5"
+   "benchleader_slug": "claude-sonnet-5-5",
+   "description": "Claude Sonnet 5.5 est un modèle haut de gamme d'Anthropic (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.7, FrontierCode2 41.9, GPQA Diamond 95.6."
   },
   {
    "openrouter_id": "openai/gpt-6.1-terra",
@@ -226,12 +227,12 @@
    "openrouter_id": "openai/gpt-6.1-sol",
    "name": "GPT-6.1 Sol",
    "lab": "OpenAI",
-   "description": "GPT-6.1 Sol est un modèle haut de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.7, FrontierCode2 40.6, GPQA Diamond 95.4.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.7,
-     "setting": "xhigh",
-     "date": null
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 40.6,
@@ -244,18 +245,19 @@
      "date": "2026-09-29"
     }
    },
-   "benchleader_slug": "gpt-6-1-sol"
+   "benchleader_slug": "gpt-6-1-sol",
+   "description": "GPT-6.1 Sol est un modèle haut de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.7, FrontierCode2 40.6, GPQA Diamond 95.4."
   },
   {
    "openrouter_id": "google/gemini-4-hydrogen",
    "name": "Gemini 4 Hydrogen",
    "lab": "Google",
-   "description": "Gemini 4 Hydrogen est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.1, FrontierCode2 39.0, GPQA Diamond 96.8.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.1,
-     "setting": "high",
-     "date": null
+     "setting": "xhigh",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 39.0,
@@ -268,18 +270,19 @@
      "date": "2026-11-12"
     }
    },
-   "benchleader_slug": "gemini-4-hydrogen"
+   "benchleader_slug": "gemini-4-hydrogen",
+   "description": "Gemini 4 Hydrogen est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.1, FrontierCode2 39.0, GPQA Diamond 96.8."
   },
   {
    "openrouter_id": "google/gemini-4-argon",
    "name": "Gemini 4 Argon",
    "lab": "Google",
-   "description": "Gemini 4 Argon est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 52.6, FrontierCode2 25.7, GPQA Diamond 96.4.",
    "benchmarks": {
     "aa_intelligence": {
-     "value": 52.6,
-     "setting": "low",
-     "date": null
+     "value": 50.5,
+     "setting": "high",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 25.7,
@@ -292,18 +295,22 @@
      "date": "2026-10-13"
     }
    },
-   "benchleader_slug": "gemini-4-argon"
+   "benchleader_slug": "gemini-4-argon",
+   "description": "Gemini 4 Argon est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 50.5, FrontierCode2 25.7, GPQA Diamond 96.4."
   },
   {
    "openrouter_id": "moonshotai/kimi-k3.1-pro",
    "name": "Kimi K3.1 Pro",
    "lab": "Moonshot AI",
-   "description": "Kimi K3.1 Pro est un modèle haut de gamme de Moonshot AI (poids ouverts). Il excelle en code correct, raisonnement scientifique, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 55.1, FrontierCode2 25.4, GPQA Diamond 94.2.",
+   "open_weights": true,
+   "params_total_b": 2800,
+   "params_active_b": 104,
    "benchmarks": {
     "aa_intelligence": {
-     "value": 55.1,
-     "setting": "low",
-     "date": null
+     "value": 46.5,
+     "setting": "not stated",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 25.4,
@@ -316,21 +323,19 @@
      "date": "2026-10-23"
     }
    },
-   "open_weights": true,
-   "params_total_b": 2800,
-   "params_active_b": 104,
-   "benchleader_slug": "kimi-k3-1-pro"
+   "benchleader_slug": "kimi-k3-1-pro",
+   "description": "Kimi K3.1 Pro est un modèle haut de gamme de Moonshot AI (poids ouverts). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, MoE (104B actifs/2800B total), très récent, coût modéré. Scores : AA Intelligence 46.5, FrontierCode2 25.4, GPQA Diamond 94.2."
   },
   {
    "openrouter_id": "qwen/qwen4-max",
    "name": "Qwen4 Max",
    "lab": "Alibaba",
-   "description": "Qwen4 Max est un modèle milieu de gamme d'Alibaba (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 42.8, FrontierCode2 26.4, GPQA Diamond 94.0.",
    "benchmarks": {
     "aa_intelligence": {
      "value": 42.8,
-     "setting": "low",
-     "date": null
+     "setting": "not stated",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 26.4,
@@ -343,18 +348,19 @@
      "date": "2026-11-16"
     }
    },
-   "benchleader_slug": "qwen4-max"
+   "benchleader_slug": "qwen4-max",
+   "description": "Qwen4 Max est un modèle milieu de gamme d'Alibaba (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 42.8, FrontierCode2 26.4, GPQA Diamond 94.0."
   },
   {
    "openrouter_id": "x-ai/grok-4.7",
    "name": "Grok 4.7",
    "lab": "SpaceXAI",
-   "description": "Grok 4.7 est un modèle haut de gamme de SpaceXAI (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 500k, très récent, coût modéré. Scores : AA Intelligence 46.5, FrontierCode2 28.9, GPQA Diamond 92.7.",
    "benchmarks": {
     "aa_intelligence": {
-     "value": 46.5,
-     "setting": "medium",
-     "date": null
+     "value": 35.4,
+     "setting": "xhigh",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 28.9,
@@ -367,18 +373,19 @@
      "date": null
     }
    },
-   "benchleader_slug": "grok-4-7"
+   "benchleader_slug": "grok-4-7",
+   "description": "Grok 4.7 est un modèle milieu de gamme de SpaceXAI (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 500k, très récent, coût modéré. Scores : AA Intelligence 35.4, FrontierCode2 28.9, GPQA Diamond 92.7."
   },
   {
    "openrouter_id": "anthropic/claude-haiku-5.5",
    "name": "Claude Haiku 5.5",
    "lab": "Anthropic",
-   "description": "Claude Haiku 5.5 est un modèle milieu de gamme d'Anthropic (poids fermés). Il obtient de bons résultats en code correct, analyse avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 43.4, FrontierCode2 34.9, GPQA Diamond 89.7.",
    "benchmarks": {
     "aa_intelligence": {
-     "value": 43.4,
-     "setting": "xhigh",
-     "date": null
+     "value": 36.5,
+     "setting": "max",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 34.9,
@@ -391,18 +398,19 @@
      "date": null
     }
    },
-   "benchleader_slug": "claude-haiku-5-5"
+   "benchleader_slug": "claude-haiku-5-5",
+   "description": "Claude Haiku 5.5 est un modèle milieu de gamme d'Anthropic (poids fermés). Il obtient de bons résultats en code correct, analyse avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 36.5, FrontierCode2 34.9, GPQA Diamond 89.7."
   },
   {
    "openrouter_id": "openai/gpt-6-luna",
    "name": "GPT-6 Luna",
    "lab": "OpenAI",
-   "description": "GPT-6 Luna est un modèle milieu de gamme d'OpenAI (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 38.1, FrontierCode2 25.2, GPQA Diamond 90.5.",
    "benchmarks": {
     "aa_intelligence": {
-     "value": 38.1,
+     "value": 27.9,
      "setting": "max",
-     "date": null
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 25.2,
@@ -415,18 +423,22 @@
      "date": null
     }
    },
-   "benchleader_slug": "gpt-6-luna"
+   "benchleader_slug": "gpt-6-luna",
+   "description": "GPT-6 Luna est un modèle entrée de gamme d'OpenAI (poids fermés). Il couvre en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 27.9, FrontierCode2 25.2, GPQA Diamond 90.5."
   },
   {
    "openrouter_id": "mistralai/mistral-large-4-0",
    "name": "Mistral Large 4",
    "lab": "Mistral AI",
-   "description": "Mistral Large 4 est un modèle milieu de gamme de Mistral AI (poids ouverts). Il obtient de bons résultats en analyse avec contexte 1M, très récent, bas coût. Scores : AA Intelligence 38.4, FrontierCode2 15.0, GPQA Diamond 88.1.",
+   "open_weights": true,
+   "params_total_b": 1050,
+   "params_active_b": 52,
    "benchmarks": {
     "aa_intelligence": {
-     "value": 38.4,
-     "setting": "medium",
-     "date": null
+     "value": 26.1,
+     "setting": "high",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 15.0,
@@ -439,21 +451,22 @@
      "date": null
     }
    },
-   "open_weights": true,
-   "params_total_b": 1050,
-   "params_active_b": 52,
-   "benchleader_slug": "mistral-large-4"
+   "benchleader_slug": "mistral-large-4",
+   "description": "Mistral Large 4 est un modèle entrée de gamme de Mistral AI (poids ouverts). Il couvre en analyse avec contexte 1M, MoE (52B actifs/1050B total), très récent, bas coût. Scores : AA Intelligence 26.1, FrontierCode2 15.0, GPQA Diamond 88.1."
   },
   {
    "openrouter_id": "deepseek/deepseek-v4.1-flash",
    "name": "DeepSeek V4.1 Flash",
    "lab": "DeepSeek",
-   "description": "DeepSeek V4.1 Flash est un modèle milieu de gamme de DeepSeek (poids ouverts). Il obtient de bons résultats en analyse avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 39.5, GPQA Diamond 89.8.",
+   "open_weights": true,
+   "params_total_b": 763,
+   "params_active_b": 16,
    "benchmarks": {
     "aa_intelligence": {
      "value": 39.5,
-     "setting": "medium",
-     "date": null
+     "setting": "max",
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": {
@@ -462,10 +475,8 @@
      "date": null
     }
    },
-   "open_weights": true,
-   "params_total_b": 763,
-   "params_active_b": 16,
-   "benchleader_slug": "deepseek-v4-1-flash"
+   "benchleader_slug": "deepseek-v4-1-flash",
+   "description": "DeepSeek V4.1 Flash est un modèle milieu de gamme de DeepSeek (poids ouverts). Il obtient de bons résultats en analyse avec contexte 1M, MoE (16B actifs/763B total), très récent, très bas coût. Scores : AA Intelligence 39.5, GPQA Diamond 89.8."
   },
   {
    "openrouter_id": "deepseek/deepseek-v4.1-flash-1017",
@@ -624,12 +635,15 @@
    "openrouter_id": "qwen/qwen3.5-9b",
    "name": "Qwen3.5 9B",
    "lab": "Alibaba",
-   "description": "Qwen3.5 9B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, 9B params, très bas coût. Scores : AA Intelligence 13.3, GPQA Diamond 79.0.",
+   "open_weights": true,
+   "params_total_b": 9,
+   "params_active_b": null,
    "benchmarks": {
     "aa_intelligence": {
      "value": 13.3,
      "setting": "no reasoning",
-     "date": null
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": {
@@ -638,21 +652,22 @@
      "date": null
     }
    },
-   "open_weights": true,
-   "params_total_b": 9,
-   "params_active_b": null,
-   "benchleader_slug": "qwen3-5-9b"
+   "benchleader_slug": "qwen3-5-9b",
+   "description": "Qwen3.5 9B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, 9B params, très bas coût. Scores : AA Intelligence 13.3, GPQA Diamond 79.0."
   },
   {
    "openrouter_id": "qwen/qwen3.8-27b",
    "name": "Qwen3.8 27B",
    "lab": "Alibaba",
-   "description": "Qwen3.8 27B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 1M, 27B params, très récent, bas coût. Scores : AA Intelligence 33.7, FrontierCode2 14.9.",
+   "open_weights": true,
+   "params_total_b": 27,
+   "params_active_b": null,
    "benchmarks": {
     "aa_intelligence": {
-     "value": 33.7,
-     "setting": "high",
-     "date": null
+     "value": 20.1,
+     "setting": "xhigh",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 14.9,
@@ -661,21 +676,22 @@
     },
     "gpqa_diamond": null
    },
-   "open_weights": true,
-   "params_total_b": 27,
-   "params_active_b": null,
-   "benchleader_slug": "qwen3-8-27b"
+   "benchleader_slug": "qwen3-8-27b",
+   "description": "Qwen3.8 27B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 1M, 27B params, très récent, bas coût. Scores : AA Intelligence 20.1, FrontierCode2 14.9."
   },
   {
    "openrouter_id": "qwen/qwen3.5-35b-a3b",
    "name": "Qwen3.5 35B A3B",
    "lab": "Alibaba",
-   "description": "Qwen3.5 35B A3B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 19.3, GPQA Diamond 83.5.",
+   "open_weights": true,
+   "params_total_b": 35,
+   "params_active_b": 3,
    "benchmarks": {
     "aa_intelligence": {
      "value": 19.3,
-     "setting": "low",
-     "date": null
+     "setting": "thinking",
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": {
@@ -684,40 +700,42 @@
      "date": null
     }
    },
-   "open_weights": true,
-   "params_total_b": 35,
-   "params_active_b": 3,
-   "benchleader_slug": "qwen3-5-35b-a3b"
+   "benchleader_slug": "qwen3-5-35b-a3b",
+   "description": "Qwen3.5 35B A3B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en analyse avec contexte 262k, MoE (3B actifs/35B total), très bas coût. Scores : AA Intelligence 19.3, GPQA Diamond 83.5."
   },
   {
    "openrouter_id": "qwen/qwen3.5-122b-a10b",
    "name": "Qwen3.5 122B A10B",
    "lab": "Alibaba",
-   "description": "Qwen3.5 122B A10B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (10B actifs/122B total), bas coût. Scores : AA Intelligence 17.8.",
+   "open_weights": true,
+   "params_total_b": 122,
+   "params_active_b": 10,
    "benchmarks": {
     "aa_intelligence": {
      "value": 17.8,
      "setting": "no reasoning",
-     "date": null
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": null
    },
-   "open_weights": true,
-   "params_total_b": 122,
-   "params_active_b": 10,
-   "benchleader_slug": "qwen3-5-122b-a10b"
+   "benchleader_slug": "qwen3-5-122b-a10b",
+   "description": "Qwen3.5 122B A10B est un modèle entrée de gamme d'Alibaba (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (10B actifs/122B total), bas coût. Scores : AA Intelligence 17.8."
   },
   {
    "openrouter_id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B",
    "lab": "Google",
-   "description": "Gemma 4 31B est un modèle entrée de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, 30.7B params, très bas coût. Scores : AA Intelligence 14.7, GPQA Diamond 75.8.",
+   "open_weights": true,
+   "params_total_b": 30.7,
+   "params_active_b": null,
    "benchmarks": {
     "aa_intelligence": {
-     "value": 14.7,
-     "setting": "medium",
-     "date": null
+     "value": 4.4,
+     "setting": "thinking",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 0.0,
@@ -730,21 +748,22 @@
      "date": null
     }
    },
-   "open_weights": true,
-   "params_total_b": 30.7,
-   "params_active_b": null,
-   "benchleader_slug": "gemma-4-31b"
+   "benchleader_slug": "gemma-4-31b",
+   "description": "Gemma 4 31B est un modèle entrée de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, 30.7B params, très bas coût. Scores : AA Intelligence 4.4, GPQA Diamond 75.8."
   },
   {
    "openrouter_id": "google/gemma-4-26b-a4b-it",
    "name": "Gemma 4 26B A4B",
    "lab": "Google",
-   "description": "Gemma 4 26B A4B est un modèle entrée de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3.8B actifs/25.2B total), très bas coût. Scores : AA Intelligence 16.7, GPQA Diamond 73.2.",
+   "open_weights": true,
+   "params_total_b": 25.2,
+   "params_active_b": 3.8,
    "benchmarks": {
     "aa_intelligence": {
-     "value": 16.7,
-     "setting": "low",
-     "date": null
+     "value": 4.0,
+     "setting": "thinking",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 0.0,
@@ -757,97 +776,102 @@
      "date": null
     }
    },
-   "open_weights": true,
-   "params_total_b": 25.2,
-   "params_active_b": 3.8,
-   "benchleader_slug": "gemma-4-26b-a4b"
+   "benchleader_slug": "gemma-4-26b-a4b",
+   "description": "Gemma 4 26B A4B est un modèle entrée de gamme de Google (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (3.8B actifs/25.2B total), très bas coût. Scores : AA Intelligence 4.0, GPQA Diamond 73.2."
   },
   {
    "openrouter_id": "ibm-granite/granite-4.2-8b",
    "name": "Granite 4.2 8B",
    "lab": "IBM",
-   "description": "Granite 4.2 8B est un modèle entrée de gamme d'IBM (poids ouverts). Il couvre en usage général avec contexte 131k, 8B params, très récent, très bas coût. Scores : AA Intelligence 11.1.",
+   "open_weights": true,
+   "params_total_b": 8,
+   "params_active_b": null,
    "benchmarks": {
     "aa_intelligence": {
      "value": 11.1,
-     "setting": "no reasoning",
-     "date": null
+     "setting": "not stated",
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": null
    },
-   "open_weights": true,
-   "params_total_b": 8,
-   "params_active_b": null,
-   "benchleader_slug": "granite-4-2-8b"
+   "benchleader_slug": "granite-4-2-8b",
+   "description": "Granite 4.2 8B est un modèle entrée de gamme d'IBM (poids ouverts). Il couvre en usage général avec contexte 131k, 8B params, très récent, très bas coût. Scores : AA Intelligence 11.1."
   },
   {
    "openrouter_id": "inclusionai/ling-3.0-tiny",
    "name": "Ling 3.0 Tiny",
    "lab": "inclusionAI",
-   "description": "Ling 3.0 Tiny est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (1.3B actifs/7.9B total), très récent, très bas coût. Scores : AA Intelligence 11.1.",
+   "open_weights": true,
+   "params_total_b": 7.9,
+   "params_active_b": 1.3,
    "benchmarks": {
     "aa_intelligence": {
      "value": 11.1,
-     "setting": "no reasoning",
-     "date": null
+     "setting": "not stated",
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": null
    },
-   "open_weights": true,
-   "params_total_b": 7.9,
-   "params_active_b": 1.3,
-   "benchleader_slug": "ling-3-0-tiny"
+   "benchleader_slug": "ling-3-0-tiny",
+   "description": "Ling 3.0 Tiny est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec MoE (1.3B actifs/7.9B total), prix non publié. Scores : AA Intelligence 11.1."
   },
   {
    "openrouter_id": "inclusionai/ling-3.0-flash",
    "name": "Ling 3.0 Flash",
    "lab": "inclusionAI",
-   "description": "Ling 3.0 Flash est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (5.1B actifs/124B total), très récent, très bas coût. Scores : AA Intelligence 20.1.",
+   "open_weights": true,
+   "params_total_b": 124,
+   "params_active_b": 5.1,
    "benchmarks": {
     "aa_intelligence": {
      "value": 20.1,
-     "setting": "no reasoning",
-     "date": null
+     "setting": "not stated",
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": null
    },
-   "open_weights": true,
-   "params_total_b": 124,
-   "params_active_b": 5.1,
-   "benchleader_slug": "ling-3-0-flash"
+   "benchleader_slug": "ling-3-0-flash",
+   "description": "Ling 3.0 Flash est un modèle entrée de gamme d'inclusionAI (poids ouverts). Il couvre en usage général avec contexte 262k, MoE (5.1B actifs/124B total), très récent, très bas coût. Scores : AA Intelligence 20.1."
   },
   {
    "openrouter_id": "cohere/command-a",
    "name": "Command A",
    "lab": "Cohere",
-   "description": "Command A est un modèle entrée de gamme de Cohere (poids ouverts). Il couvre en usage général avec contexte 256k, 111B params, coût modéré. Scores : AA Intelligence 7.0.",
+   "open_weights": true,
+   "params_total_b": 111,
+   "params_active_b": null,
    "benchmarks": {
     "aa_intelligence": {
      "value": 7.0,
-     "setting": "no reasoning",
-     "date": null
+     "setting": "not stated",
+     "date": null,
+     "version": "v4.3.2"
     },
     "frontiercode2": null,
     "gpqa_diamond": null
    },
-   "open_weights": true,
-   "params_total_b": 111,
-   "params_active_b": null,
-   "benchleader_slug": "command-a"
+   "benchleader_slug": "command-a",
+   "description": "Command A est un modèle entrée de gamme de Cohere (poids ouverts). Il couvre en usage général avec contexte 256k, 111B params, coût modéré. Scores : AA Intelligence 7.0."
   },
   {
    "openrouter_id": "xiaomi/mimo-v2.6-flash",
    "name": "MiMo V2.6 Flash",
    "lab": "Xiaomi",
-   "description": "MiMo V2.6 Flash est un modèle milieu de gamme de Xiaomi (poids ouverts). Il obtient de bons résultats en code correct avec contexte 1M, MoE (15B actifs/309B total), très récent, très bas coût. Scores : AA Intelligence 37.9, FrontierCode2 21.6.",
+   "open_weights": true,
+   "params_total_b": 309,
+   "params_active_b": 15,
    "benchmarks": {
     "aa_intelligence": {
-     "value": 37.9,
-     "setting": "no reasoning",
-     "date": null
+     "value": 26.8,
+     "setting": "not stated",
+     "date": null,
+     "version": "v5.0.1"
     },
     "frontiercode2": {
      "value": 21.6,
@@ -856,10 +880,8 @@
     },
     "gpqa_diamond": null
    },
-   "open_weights": true,
-   "params_total_b": 309,
-   "params_active_b": 15,
-   "benchleader_slug": "mimo-v2-6-flash"
+   "benchleader_slug": "mimo-v2-6-flash",
+   "description": "MiMo V2.6 Flash est un modèle entrée de gamme de Xiaomi (poids ouverts). Il couvre en code correct avec contexte 1M, MoE (15B actifs/309B total), très récent, très bas coût. Scores : AA Intelligence 26.8, FrontierCode2 21.6."
   },
   {
    "openrouter_id": "stepfun/step-5-preview",
