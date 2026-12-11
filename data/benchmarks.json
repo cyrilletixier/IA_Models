@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-11-25",
+  "updated": "2026-12-11",
   "sources": {
    "aa_intelligence": "Artificial Analysis Intelligence Index v5.0.1 (leaderboards et pages synthese via BenchLeader, data as of 2026-11-25)",
    "frontiercode2": "FrontierCode 2.0 (AA), 132 tasks by Cognition (leaderboards et pages synthese via BenchLeader, data as of 2026-11-25)",
@@ -1583,6 +1583,30 @@
    },
    "benchleader_slug": "lfm3-1-7b",
    "description": "LFM3 1.7B est un modèle entrée de gamme de Liquid AI (poids ouverts). Il couvre en usage général avec contexte 262k, 1.7B params, très récent, très bas coût. Scores : AA Intelligence 6.0."
+  },
+  {
+   "openrouter_id": "kt/midm-k-3.0-pro",
+   "name": "Mi:dm K 3.0 Pro",
+   "lab": "KT",
+   "description": "Mi:dm K 3.0 Pro est un modèle haut de gamme de KT (propriétaire, contexte 256k). Il reste en retrait sur le code. Scores : AA Intelligence 10.6, FrontierCode2 2.2.",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 10.6,
+     "setting": null,
+     "date": "2026-12-11",
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 2.2,
+     "setting": null,
+     "date": "2026-12-11"
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchleader_slug": "midm-k-3-0-pro"
   }
  ]
 }
