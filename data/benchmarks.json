@@ -1707,6 +1707,29 @@
     "params_total_b": null,
     "params_active_b": null,
     "benchleader_slug": "step-5"
+  },
+  {
+    "openrouter_id": "upstage/solar-mini-4-5",
+    "name": "Solar Mini 4.5",
+    "lab": "Upstage",
+    "benchmarks": {
+      "aa_intelligence": {
+        "value": 24.4,
+        "setting": "not stated",
+        "date": "2026-12-14",
+        "version": "v5.0.1"
+      },
+      "frontiercode2": {
+        "value": 16.8,
+        "setting": "not stated",
+        "date": "2026-12-14"
+      },
+      "gpqa_diamond": null
+    },
+    "open_weights": false,
+    "params_total_b": null,
+    "params_active_b": null,
+    "benchleader_slug": "solar-mini-4-5"
   }
  ]
 }
