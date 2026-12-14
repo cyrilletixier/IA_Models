@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   refresh:
@@ -19,22 +20,42 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch OpenRouter snapshot
+      # Chaque source est en continue-on-error : un échec n'arrête pas la routine,
+      # il est collecté puis signalé dans une issue (étape finale).
+      - id: pricing
+        name: Fetch OpenRouter snapshot
+        continue-on-error: true
         run: python3 scripts/fetch_pricing.py
 
-      - name: Fetch OpenRouter descriptions
+      - id: descriptions_src
+        name: Fetch OpenRouter descriptions
+        continue-on-error: true
         run: python3 scripts/fetch_descriptions.py
 
-      - name: Fetch provider offers
+      - id: providers
+        name: Fetch provider offers
+        continue-on-error: true
         run: python3 scripts/fetch_providers.py
 
-      - name: Fetch extra benchmarks
+      - id: extra_bench
+        name: Fetch extra benchmarks
+        continue-on-error: true
         run: python3 scripts/fetch_benchmarks.py
 
-      - name: Rebuild dataset
+      - id: build
+        name: Rebuild dataset
         run: python3 scripts/build_dataset.py
 
-      - name: Commit si diff
+      # Descriptions FR des seuls modèles qui n'en ont pas encore (sans --force),
+      # puis reconstruction de models.json pour les propager.
+      - id: descriptions
+        name: Generate missing French descriptions
+        run: |
+          python3 scripts/generate_descriptions.py --write
+          python3 scripts/build_dataset.py
+
+      - id: commit
+        name: Commit si diff
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

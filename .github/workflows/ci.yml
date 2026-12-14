@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Permet à la routine de relancer la CI sur une branche après un commit du bot
+  # (un commit fait avec GITHUB_TOKEN ne déclenche pas la CI).
+  workflow_dispatch:
 
 permissions:
   contents: read
