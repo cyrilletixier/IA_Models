@@ -1609,104 +1609,128 @@
    "benchleader_slug": "midm-k-3-0-pro"
   },
   {
-    "openrouter_id": "openai/gpt-6.3-astra",
-    "name": "GPT-6.3 Astra",
-    "lab": "OpenAI",
-    "description": "GPT-6.3 Astra est un modèle haut de gamme d'OpenAI (propriétaire, contexte long). Scores : AA Intelligence 64.0, FrontierCode2 48.4.",
-    "benchmarks": {
-      "aa_intelligence": {
-        "value": 64.0,
-        "setting": "max",
-        "date": "2026-12-14",
-        "version": "v5.0.1"
-      },
-      "frontiercode2": {
-        "value": 48.4,
-        "setting": "max",
-        "date": "2026-12-14"
-      },
-      "gpqa_diamond": null
+   "openrouter_id": "openai/gpt-6.3-astra",
+   "name": "GPT-6.3 Astra",
+   "lab": "OpenAI",
+   "description": "GPT-6.3 Astra est un modèle haut de gamme d'OpenAI (propriétaire, contexte long). Scores : AA Intelligence 64.0, FrontierCode2 48.4.",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 64.0,
+     "setting": "max",
+     "date": "2026-12-14",
+     "version": "v5.0.1"
     },
-    "open_weights": false,
-    "params_total_b": null,
-    "params_active_b": null,
-    "benchleader_slug": "gpt-6-3-astra"
+    "frontiercode2": {
+     "value": 48.4,
+     "setting": "max",
+     "date": "2026-12-14"
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchleader_slug": "gpt-6-3-astra"
   },
   {
-    "openrouter_id": "minimax/minimax-m4",
-    "name": "MiniMax M4",
-    "lab": "MiniMax",
-    "description": "MiniMax M4 est un modèle de MiniMax (propriétaire). Scores : AA Intelligence 46.7, FrontierCode2 32.9.",
-    "benchmarks": {
-      "aa_intelligence": {
-        "value": 46.7,
-        "setting": "max",
-        "date": "2026-12-14",
-        "version": "v5.0.1"
-      },
-      "frontiercode2": {
-        "value": 32.9,
-        "setting": "max",
-        "date": "2026-12-14"
-      },
-      "gpqa_diamond": null
+   "openrouter_id": "minimax/minimax-m4",
+   "name": "MiniMax M4",
+   "lab": "MiniMax",
+   "description": "MiniMax M4 est un modèle de MiniMax (propriétaire). Scores : AA Intelligence 46.7, FrontierCode2 32.9.",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 46.7,
+     "setting": "max",
+     "date": "2026-12-14",
+     "version": "v5.0.1"
     },
-    "open_weights": false,
-    "params_total_b": null,
-    "params_active_b": null,
-    "benchleader_slug": "minimax-m4"
+    "frontiercode2": {
+     "value": 32.9,
+     "setting": "max",
+     "date": "2026-12-14"
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchleader_slug": "minimax-m4"
   },
   {
-    "openrouter_id": "z-ai/glm-5.4",
-    "name": "GLM 5.4",
-    "lab": "Zhipu AI",
-    "description": "GLM 5.4 est un modèle de raisonnement propriétaire de Zhipu AI. Scores : AA Intelligence 41.7, FrontierCode2 28.2, GPQA Diamond 90.5.",
-    "benchmarks": {
-      "aa_intelligence": {
-        "value": 41.7,
-        "setting": "max",
-        "date": "2026-12-14",
-        "version": "v5.0.1"
-      },
-      "frontiercode2": {
-        "value": 28.2,
-        "setting": "max",
-        "date": "2026-12-14"
-      },
-      "gpqa_diamond": {
-        "value": 90.5,
-        "setting": "max",
-        "date": "2026-12-14"
-      }
+   "openrouter_id": "z-ai/glm-5.4",
+   "name": "GLM 5.4",
+   "lab": "Zhipu AI",
+   "description": "GLM 5.4 est un modèle de raisonnement propriétaire de Zhipu AI. Scores : AA Intelligence 41.7, FrontierCode2 28.2, GPQA Diamond 90.5.",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 41.7,
+     "setting": "max",
+     "date": "2026-12-14",
+     "version": "v5.0.1"
     },
-    "open_weights": false,
-    "params_total_b": null,
-    "params_active_b": null,
-    "benchleader_slug": "glm-5-4"
+    "frontiercode2": {
+     "value": 28.2,
+     "setting": "max",
+     "date": "2026-12-14"
+    },
+    "gpqa_diamond": {
+     "value": 90.5,
+     "setting": "max",
+     "date": "2026-12-14"
+    }
+   },
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchleader_slug": "glm-5-4"
   },
   {
-    "openrouter_id": "stepfun/step-5",
-    "name": "Step 5",
-    "lab": "StepFun",
-    "description": "Step 5 est un modèle de StepFun (propriétaire). Scores : AA Intelligence 40.4, FrontierCode2 25.1.",
-    "benchmarks": {
-      "aa_intelligence": {
-        "value": 40.4,
-        "setting": null,
-        "date": "2026-12-14",
-        "version": "v5.0.1"
-      },
-      "frontiercode2": {
-        "value": 25.1,
-        "setting": null,
-        "date": "2026-12-14"
-      },
-      "gpqa_diamond": null
+   "openrouter_id": "stepfun/step-5",
+   "name": "Step 5",
+   "lab": "StepFun",
+   "description": "Step 5 est un modèle de StepFun (propriétaire). Scores : AA Intelligence 40.4, FrontierCode2 25.1.",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 40.4,
+     "setting": null,
+     "date": "2026-12-14",
+     "version": "v5.0.1"
     },
-    "open_weights": false,
-    "params_total_b": null,
-    "params_active_b": null,
-    "benchleader_slug": "step-5"
+    "frontiercode2": {
+     "value": 25.1,
+     "setting": null,
+     "date": "2026-12-14"
+    },
+    "gpqa_diamond": null
+   },
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchleader_slug": "step-5"
+  },
+  {
+   "openrouter_id": "upstage/solar-mini-4-5",
+   "name": "Solar Mini 4.5",
+   "lab": "Upstage",
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 24.4,
+     "setting": "not stated",
+     "date": "2026-12-14",
+     "version": "v5.0.1"
+    },
+    "frontiercode2": {
+     "value": 16.8,
+     "setting": "not stated",
+     "date": "2026-12-14"
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "solar-mini-4-5",
+   "description": "Solar Mini 4.5 est un modèle entrée de gamme d'Upstage (poids fermés). Il couvre en usage général avec contexte 524k, très récent, très bas coût. Scores : AA Intelligence 24.4, FrontierCode2 16.8."
   }
  ]
 }
