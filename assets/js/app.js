@@ -590,47 +590,70 @@ function renderAaBands(dataset) {
 	}).join("");
 }
 
-/* ---------- hiérarchie AA / prix (escalier) ---------- */
+/* ---------- hiérarchie AA (escaliers prix et taille) ---------- */
 
 /* On descend le score AA de 100 à 0 : le premier modèle rencontré devient le choix courant,
-   puis tout modèle atteint en descendant qui est moins cher le remplace. Chaque marche = le
-   modèle le moins cher qui garantit au moins ce score AA. */
-function aaPriceLadder(models) {
-	const price = (m) => (m.pricing && m.pricing.blended_per_m > 0 ? m.pricing.blended_per_m : null);
+   puis tout modèle atteint en descendant qui a une valeur plus basse le remplace. Chaque marche =
+   le modèle le moins cher (ou le plus petit) qui garantit au moins ce score AA.
+   cost(m) renvoie la grandeur à minimiser, ou null si le modèle n'est pas classable. */
+function aaLadder(models, cost) {
 	const ranked = models
-		.filter((m) => bmValue(m, "aa_intelligence") != null && price(m) != null)
-		.sort((a, b) => bmValue(b, "aa_intelligence") - bmValue(a, "aa_intelligence") || price(a) - price(b));
+		.filter((m) => bmValue(m, "aa_intelligence") != null && cost(m) != null)
+		.sort((a, b) => bmValue(b, "aa_intelligence") - bmValue(a, "aa_intelligence") || cost(a) - cost(b));
 	const steps = [];
 	for (const m of ranked) {
-		if (!steps.length || price(m) < price(steps[steps.length - 1])) steps.push(m);
+		if (!steps.length || cost(m) < cost(steps[steps.length - 1])) steps.push(m);
 	}
 	return steps;
 }
 
-function renderAaLadder(dataset) {
-	const tbody = document.querySelector("#aa-ladder tbody");
+function priceOf(m) {
+	return m.pricing && m.pricing.blended_per_m > 0 ? m.pricing.blended_per_m : null;
+}
+
+/* Taille = paramètres actifs pour les MoE (ce qui pèse sur le calcul à chaque token),
+   sinon paramètres totaux. Seuls les modèles à poids ouverts avec taille connue sont concernés. */
+function sizeOf(m) {
+	if (!m.open_weights || !m.params_total_b) return null;
+	const active = m.params_active_b && m.params_active_b < m.params_total_b ? m.params_active_b : null;
+	return active || m.params_total_b;
+}
+
+function sizeLabel(m) {
+	const b = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1)) + " B";
+	const total = m.params_total_b;
+	const active = m.params_active_b && m.params_active_b < total ? m.params_active_b : null;
+	return active ? b(active) + ' <span class="faint">actifs / ' + b(total) + " total</span>" : b(total);
+}
+
+function renderLadder(tableId, steps, cost, fmtCost, nothing) {
+	const tbody = document.querySelector(tableId + " tbody");
 	if (!tbody) return;
-	const steps = aaPriceLadder(dataset.models);
 	tbody.innerHTML = steps.map((m, i) => {
 		const aa = bmValue(m, "aa_intelligence");
 		const to = i === steps.length - 1 ? 0 : bmValue(steps[i + 1], "aa_intelligence");
-		const p = m.pricing.blended_per_m;
-		const prev = i > 0 ? steps[i - 1].pricing.blended_per_m : null;
-		const gain = prev ? "÷ " + (prev / p).toFixed(prev / p < 10 ? 1 : 0) : "";
+		const v = cost(m);
+		const prev = i > 0 ? cost(steps[i - 1]) : null;
+		const gain = prev ? "÷ " + (prev / v).toFixed(prev / v < 10 ? 1 : 0) : "";
 		const last = i === steps.length - 1;
 		const range = aa.toFixed(1) + " → " + (last ? "0" : to.toFixed(1));
-		const sub = i === 0 ? "au-delà de " + aa.toFixed(1) + " : aucun modèle" : (last ? "jusqu'en bas de l'échelle" : "borne basse exclue");
+		const sub = i === 0 ? "au-delà de " + aa.toFixed(1) + " : " + nothing : (last ? "jusqu'en bas de l'échelle" : "borne basse exclue");
 		return (
 			"<tr>" +
 			'<td class="num">' + (i + 1) + "</td>" +
 			'<td><span class="cell-main">' + range + '</span><div class="cell-sub">' + sub + "</div></td>" +
 			"<td>" + modelLink(m) + "</td>" +
 			'<td class="num">' + aa.toFixed(1) + aaStar(m) + "</td>" +
-			'<td class="num">' + fmt.price(p) + "</td>" +
+			'<td class="num">' + fmtCost(m) + "</td>" +
 			'<td class="num dim">' + (gain || '<span class="na">--</span>') + "</td>" +
 			"</tr>"
 		);
 	}).join("");
+}
+
+function renderAaLadder(dataset) {
+	renderLadder("#aa-ladder", aaLadder(dataset.models, priceOf), priceOf, (m) => fmt.price(priceOf(m)), "aucun modèle");
+	renderLadder("#aa-size-ladder", aaLadder(dataset.models, sizeOf), sizeOf, sizeLabel, "aucun modèle à poids ouverts");
 }
 
 /* ---------- page modèles ---------- */
