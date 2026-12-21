@@ -13158,10 +13158,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.21,
-    "out_per_m": 0.6,
-    "blended_per_m": 0.3075,
-    "perf_per_dollar": 119.3496
+    "in_per_m": 0.084,
+    "out_per_m": 0.24,
+    "blended_per_m": 0.123,
+    "perf_per_dollar": 298.374
    },
    "self_host": {
     "vram_q2_gb": 140.3,
@@ -13198,10 +13198,10 @@
     }
    },
    "pricing": {
-    "in_per_m": 0.105,
-    "out_per_m": 0.3,
-    "blended_per_m": 0.1537,
-    "perf_per_dollar": 216.6558
+    "in_per_m": 0.042,
+    "out_per_m": 0.12,
+    "blended_per_m": 0.0615,
+    "perf_per_dollar": 541.4634
    },
    "self_host": {
     "vram_q2_gb": 32.4,
