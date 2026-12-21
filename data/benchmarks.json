@@ -1755,6 +1755,46 @@
    },
    "benchleader_slug": "gemini-helium",
    "description": "Gemini Helium est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.8, FrontierCode2 40.2."
+  },
+  {
+   "openrouter_id": "mistralai/mistral-5-flash",
+   "name": "Mistral 5 Flash",
+   "lab": "Mistral AI",
+   "open_weights": true,
+   "params_total_b": 422,
+   "params_active_b": 24.1,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 36.7,
+     "setting": null,
+     "date": null,
+     "version": "v5.1"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "mistral-5-flash",
+   "description": "Mistral 5 Flash est un modèle de Mistral AI à poids ouverts (licence Mistral Ecosystem Open-Weight). MoE de 422B paramètres dont 24,1B actifs, contexte 1M, entrées texte et image. Très récent, prix modéré. Scores : AA Intelligence 36,7."
+  },
+  {
+   "openrouter_id": "mistralai/mistral-5-nano",
+   "name": "Mistral 5 Nano",
+   "lab": "Mistral AI",
+   "open_weights": true,
+   "params_total_b": 95,
+   "params_active_b": 6.7,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 33.3,
+     "setting": null,
+     "date": null,
+     "version": "v5.1"
+    },
+    "frontiercode2": null,
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "mistral-5-nano",
+   "description": "Mistral 5 Nano est un modèle de Mistral AI à poids ouverts (licence Mistral Ecosystem Open-Weight). MoE de 95B paramètres dont 6,7B actifs, contexte 1M, entrées texte et image. Très récent, très bas coût. Scores : AA Intelligence 33,3."
   }
  ]
 }

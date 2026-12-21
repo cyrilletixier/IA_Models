@@ -13133,6 +13133,86 @@
      "blended_per_m": 5.4
     }
    ]
+  },
+  {
+   "id": "mistralai/mistral-5-flash",
+   "name": "Mistral 5 Flash",
+   "lab": "Mistral AI",
+   "lab_color": "#ff7000",
+   "open_weights": true,
+   "params_total_b": 422,
+   "params_active_b": 24.1,
+   "context_tokens": 1048576,
+   "released_at": "2026-12-17",
+   "freshness": {
+    "score": 5,
+    "age_months": 0.1
+   },
+   "description": "Mistral 5 Flash est un modèle de Mistral AI à poids ouverts (licence Mistral Ecosystem Open-Weight). MoE de 422B paramètres dont 24,1B actifs, contexte 1M, entrées texte et image. Très récent, prix modéré. Scores : AA Intelligence 36,7.",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 36.7,
+     "setting": null,
+     "date": null,
+     "version": "v5.1"
+    }
+   },
+   "pricing": {
+    "in_per_m": 0.21,
+    "out_per_m": 0.6,
+    "blended_per_m": 0.3075,
+    "perf_per_dollar": 119.3496
+   },
+   "self_host": {
+    "vram_q2_gb": 140.3,
+    "vram_q3_gb": 178.4,
+    "vram_q4_gb": 246.3,
+    "vram_q5_gb": 296.9,
+    "vram_q6_gb": 347.8,
+    "vram_q8_gb": 465.7,
+    "vram_fp16_gb": 846.5
+   },
+   "providers": []
+  },
+  {
+   "id": "mistralai/mistral-5-nano",
+   "name": "Mistral 5 Nano",
+   "lab": "Mistral AI",
+   "lab_color": "#ff7000",
+   "open_weights": true,
+   "params_total_b": 95,
+   "params_active_b": 6.7,
+   "context_tokens": 1048576,
+   "released_at": "2026-12-17",
+   "freshness": {
+    "score": 5,
+    "age_months": 0.1
+   },
+   "description": "Mistral 5 Nano est un modèle de Mistral AI à poids ouverts (licence Mistral Ecosystem Open-Weight). MoE de 95B paramètres dont 6,7B actifs, contexte 1M, entrées texte et image. Très récent, très bas coût. Scores : AA Intelligence 33,3.",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 33.3,
+     "setting": null,
+     "date": null,
+     "version": "v5.1"
+    }
+   },
+   "pricing": {
+    "in_per_m": 0.105,
+    "out_per_m": 0.3,
+    "blended_per_m": 0.1537,
+    "perf_per_dollar": 216.6558
+   },
+   "self_host": {
+    "vram_q2_gb": 32.4,
+    "vram_q3_gb": 41.1,
+    "vram_q4_gb": 56.6,
+    "vram_q5_gb": 68.0,
+    "vram_q6_gb": 79.7,
+    "vram_q8_gb": 106.0,
+    "vram_fp16_gb": 192.5
+   },
+   "providers": []
   }
  ],
  "hardware": [
