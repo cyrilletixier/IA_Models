@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "sources": {
    "aa_intelligence": "Artificial Analysis Intelligence Index v5.0.1 (leaderboards et pages synthese via BenchLeader, data as of 2026-11-25)",
    "frontiercode2": "FrontierCode 2.0 (AA), 132 tasks by Cognition (leaderboards et pages synthese via BenchLeader, data as of 2026-11-25)",
@@ -1731,6 +1731,30 @@
    },
    "benchleader_slug": "solar-mini-4-5",
    "description": "Solar Mini 4.5 est un modèle entrée de gamme d'Upstage (poids fermés). Il couvre en usage général avec contexte 524k, très récent, très bas coût. Scores : AA Intelligence 24.4, FrontierCode2 16.8."
+  },
+  {
+   "openrouter_id": "google/gemini-helium",
+   "name": "Gemini Helium",
+   "lab": "Google",
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 54.8,
+     "setting": "xhigh",
+     "date": "2026-12-21",
+     "version": "v5.1"
+    },
+    "frontiercode2": {
+     "value": 40.2,
+     "setting": "xhigh",
+     "date": "2026-12-21"
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "gemini-helium",
+   "description": "Gemini Helium est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.8, FrontierCode2 40.2."
   }
  ]
 }
