@@ -1736,6 +1736,9 @@
    "openrouter_id": "google/gemini-helium",
    "name": "Gemini Helium",
    "lab": "Google",
+   "open_weights": false,
+   "params_total_b": null,
+   "params_active_b": null,
    "benchmarks": {
     "aa_intelligence": {
      "value": 54.8,
@@ -1750,10 +1753,8 @@
     },
     "gpqa_diamond": null
    },
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "benchleader_slug": "gemini-helium"
+   "benchleader_slug": "gemini-helium",
+   "description": "Gemini Helium est un modèle haut de gamme de Google (poids fermés). Il obtient de bons résultats en code, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 54.8, FrontierCode2 40.2."
   }
  ]
 }
