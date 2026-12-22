@@ -6,7 +6,7 @@
   "providers_fetched_at_utc": "2026-12-21T07:25:32Z",
   "providers_source": "BenchLeader pages modeles, section 'API pricing: where to run it' : prix propres de chaque fournisseur routant le modele via OpenRouter",
   "hardware": {
-   "updated": "2026-11-25",
+   "updated": "2026-12-22",
    "electricity_usd_kwh": 0.35,
    "decode_efficiency": 0.55,
    "tok_s_formula": "tokens/s (batch 1, decode) = bande passante memoire (GB/s) x 0.55 / poids actifs (Go, selon la quantisation). Dense : poids actifs = poids totaux. MoE : un token ne lit que les parametres actives.",
@@ -63,7 +63,60 @@
      "bytes_per_param": 2.0,
      "overhead_gb": 2.5
     }
-   }
+   },
+   "categories": [
+    {
+     "key": "grand-public",
+     "label": "GPU grand public"
+    },
+    {
+     "key": "pro",
+     "label": "GPU pro / workstation"
+    },
+    {
+     "key": "datacenter",
+     "label": "Datacenter / accélérateurs"
+    },
+    {
+     "key": "mini-pc",
+     "label": "Mini-PC / stations compactes"
+    },
+    {
+     "key": "mac",
+     "label": "Apple (mémoire unifiée)"
+    },
+    {
+     "key": "cpu",
+     "label": "CPU seul"
+    },
+    {
+     "key": "embarque",
+     "label": "Embarqué"
+    }
+   ],
+   "price_bands": [
+    {
+     "key": "b1",
+     "label": "moins de 300 $",
+     "max": 300
+    },
+    {
+     "key": "b2",
+     "label": "300 à 1 000 $",
+     "max": 1000
+    },
+    {
+     "key": "b3",
+     "label": "1 000 à 3 000 $",
+     "max": 3000
+    },
+    {
+     "key": "b4",
+     "label": "plus de 3 000 $",
+     "max": null
+    }
+   ],
+   "sources_note": "Lignes ajoutées : caractéristiques et prix relevés sur les pages constructeur et la presse (champ source / spec_source), consultés le 2026-12-22. Les prix varient fortement en 2026 (pénurie de mémoire) : la date de relevé fait foi."
   },
   "sources": {
    "aa_intelligence": "Artificial Analysis Intelligence Index v5.0.1 (leaderboards et pages synthese via BenchLeader, data as of 2026-11-25)",
@@ -13149,6 +13202,7 @@
    "id": "rtx-3060-12",
    "name": "RTX 3060 12 Go",
    "brand": "NVIDIA",
+   "category": "grand-public",
    "year": 2021,
    "vram_gb": 12,
    "bw_gbs": 360,
@@ -13160,6 +13214,7 @@
    "id": "rtx-4060ti-16",
    "name": "RTX 4060 Ti 16 Go",
    "brand": "NVIDIA",
+   "category": "grand-public",
    "year": 2023,
    "vram_gb": 16,
    "bw_gbs": 288,
@@ -13171,6 +13226,7 @@
    "id": "rx-7900xtx-24",
    "name": "RX 7900 XTX 24 Go",
    "brand": "AMD",
+   "category": "grand-public",
    "year": 2022,
    "vram_gb": 24,
    "bw_gbs": 960,
@@ -13182,6 +13238,7 @@
    "id": "rtx-3090-24",
    "name": "RTX 3090 24 Go",
    "brand": "NVIDIA",
+   "category": "grand-public",
    "year": 2020,
    "vram_gb": 24,
    "bw_gbs": 936,
@@ -13193,6 +13250,7 @@
    "id": "2x-rtx-3090-48",
    "name": "2x RTX 3090 (48 Go)",
    "brand": "NVIDIA",
+   "category": "grand-public",
    "year": 2020,
    "vram_gb": 48,
    "bw_gbs": 1872,
@@ -13204,6 +13262,7 @@
    "id": "rtx-4090-24",
    "name": "RTX 4090 24 Go",
    "brand": "NVIDIA",
+   "category": "grand-public",
    "year": 2022,
    "vram_gb": 24,
    "bw_gbs": 1008,
@@ -13215,6 +13274,7 @@
    "id": "rtx-5090-32",
    "name": "RTX 5090 32 Go",
    "brand": "NVIDIA",
+   "category": "grand-public",
    "year": 2025,
    "vram_gb": 32,
    "bw_gbs": 1792,
@@ -13226,6 +13286,7 @@
    "id": "tesla-p40-24",
    "name": "Tesla P40 24 Go",
    "brand": "NVIDIA",
+   "category": "datacenter",
    "year": 2016,
    "vram_gb": 24,
    "bw_gbs": 346,
@@ -13237,6 +13298,7 @@
    "id": "rtx-a6000-48",
    "name": "RTX A6000 48 Go",
    "brand": "NVIDIA",
+   "category": "pro",
    "year": 2020,
    "vram_gb": 48,
    "bw_gbs": 768,
@@ -13248,6 +13310,7 @@
    "id": "l4-24",
    "name": "L4 24 Go",
    "brand": "NVIDIA",
+   "category": "datacenter",
    "year": 2023,
    "vram_gb": 24,
    "bw_gbs": 300,
@@ -13259,6 +13322,7 @@
    "id": "a100-80",
    "name": "A100 80 Go",
    "brand": "NVIDIA",
+   "category": "datacenter",
    "year": 2020,
    "vram_gb": 80,
    "bw_gbs": 2039,
@@ -13270,6 +13334,7 @@
    "id": "h100-80",
    "name": "H100 80 Go",
    "brand": "NVIDIA",
+   "category": "datacenter",
    "year": 2022,
    "vram_gb": 80,
    "bw_gbs": 3350,
@@ -13281,6 +13346,7 @@
    "id": "mac-studio-m4-ultra",
    "name": "Mac Studio M4 Ultra (288 Go)",
    "brand": "Apple",
+   "category": "mac",
    "year": 2025,
    "vram_gb": 288,
    "bw_gbs": 853,
@@ -13292,6 +13358,7 @@
    "id": "cpu-ddr5-64",
    "name": "Ryzen 9 + 64 Go DDR5 (CPU seul)",
    "brand": "AMD",
+   "category": "cpu",
    "year": 2024,
    "vram_gb": 64,
    "bw_gbs": 105,
@@ -13303,6 +13370,7 @@
    "id": "arc-b580-12",
    "name": "Arc B580 12 Go",
    "brand": "Intel",
+   "category": "grand-public",
    "year": 2024,
    "vram_gb": 12,
    "bw_gbs": 456,
@@ -13314,6 +13382,7 @@
    "id": "arc-a770-16",
    "name": "Arc A770 16 Go",
    "brand": "Intel",
+   "category": "grand-public",
    "year": 2022,
    "vram_gb": 16,
    "bw_gbs": 512,
@@ -13325,6 +13394,7 @@
    "id": "rx-7600xt-16",
    "name": "RX 7600 XT 16 Go",
    "brand": "AMD",
+   "category": "grand-public",
    "year": 2024,
    "vram_gb": 16,
    "bw_gbs": 288,
@@ -13336,6 +13406,7 @@
    "id": "gtx-1080ti-11",
    "name": "GTX 1080 Ti 11 Go",
    "brand": "NVIDIA",
+   "category": "grand-public",
    "year": 2017,
    "vram_gb": 11,
    "bw_gbs": 484,
@@ -13347,6 +13418,7 @@
    "id": "jetson-orin-nano-8",
    "name": "Jetson Orin Nano Super 8 Go",
    "brand": "NVIDIA",
+   "category": "embarque",
    "year": 2024,
    "vram_gb": 8,
    "bw_gbs": 102,
@@ -13358,12 +13430,176 @@
    "id": "mac-mini-m4-32",
    "name": "Mac mini M4 (32 Go)",
    "brand": "Apple",
+   "category": "mac",
    "year": 2024,
    "vram_gb": 32,
    "bw_gbs": 120,
    "tdp_w": 65,
    "price_usd": 1600,
    "note": "32 Go en mémoire unifiée, bande passante famélique : ça tient, ça rame gentiment"
+  },
+  {
+   "id": "rtx-5080-16",
+   "name": "RTX 5080 16 Go",
+   "brand": "NVIDIA",
+   "category": "grand-public",
+   "year": 2025,
+   "vram_gb": 16,
+   "bw_gbs": 960,
+   "tdp_w": 360,
+   "price_usd": 999,
+   "note": "GDDR7 16 Go, lancement à 999 $",
+   "source": "https://www.tomshardware.com/pc-components/gpus/nvidia-announces-rtx-50-series-at-up-to-usd1-999"
+  },
+  {
+   "id": "rtx-5070ti-16",
+   "name": "RTX 5070 Ti 16 Go",
+   "brand": "NVIDIA",
+   "category": "grand-public",
+   "year": 2025,
+   "vram_gb": 16,
+   "bw_gbs": 896,
+   "tdp_w": 300,
+   "price_usd": 749,
+   "note": "GDDR7 16 Go, lancement à 749 $",
+   "source": "https://www.tomshardware.com/pc-components/gpus/nvidia-announces-rtx-50-series-at-up-to-usd1-999"
+  },
+  {
+   "id": "rtx-pro-6000-96",
+   "name": "RTX PRO 6000 Blackwell 96 Go",
+   "brand": "NVIDIA",
+   "category": "pro",
+   "year": 2025,
+   "vram_gb": 96,
+   "bw_gbs": 1792,
+   "tdp_w": 600,
+   "price_usd": 13250,
+   "note": "96 Go GDDR7 ECC. Prix = hausse 2026 constatée (MSRP de lancement 8 565 $)",
+   "source": "https://www.tomshardware.com/pc-components/gpus/nvidia-raises-rtx-pro-6000-blackwell-gpu-pricing-to-usd13-250-55-percent-increase-over-msrp-in-a-years-time",
+   "spec_source": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000.md"
+  },
+  {
+   "id": "radeon-ai-pro-r9700-32",
+   "name": "Radeon AI PRO R9700 32 Go",
+   "brand": "AMD",
+   "category": "pro",
+   "year": 2025,
+   "vram_gb": 32,
+   "bw_gbs": 644,
+   "tdp_w": 300,
+   "price_usd": 1299,
+   "note": "32 Go, MSRP 1 299 $ (AMD). Bande passante et TBP repris de la presse, non relevés sur la fiche AMD",
+   "source": "https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro.html"
+  },
+  {
+   "id": "intel-arc-pro-b70-32",
+   "name": "Intel Arc Pro B70 32 Go",
+   "brand": "Intel",
+   "category": "pro",
+   "year": 2026,
+   "vram_gb": 32,
+   "bw_gbs": 608,
+   "tdp_w": 290,
+   "price_usd": 949,
+   "note": "Battlemage 32 Go GDDR6, TBP réglable 160 à 290 W (prix : référence Intel)",
+   "source": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
+  },
+  {
+   "id": "intel-arc-pro-b60-24",
+   "name": "Intel Arc Pro B60 24 Go",
+   "brand": "Intel",
+   "category": "pro",
+   "year": 2025,
+   "vram_gb": 24,
+   "bw_gbs": 456,
+   "tdp_w": 200,
+   "price_usd": 599,
+   "note": "Battlemage 24 Go, TBP 120 à 200 W",
+   "source": "https://www.pcgameshardware.de/Intel-Arc-Grafikkarte-267650/News/Pro-B60-mit-24-GiByte-ab-599-US-Dollar-1482566/",
+   "spec_source": "https://www.tomshardware.com/pc-components/gpus/intel-launches-usd299-arc-pro-b50-with-16gb-of-memory-project-battlematrix-workstations-with-24gb-arc-pro-b60-gpus"
+  },
+  {
+   "id": "intel-arc-pro-b50-16",
+   "name": "Intel Arc Pro B50 16 Go",
+   "brand": "Intel",
+   "category": "pro",
+   "year": 2025,
+   "vram_gb": 16,
+   "bw_gbs": 224,
+   "tdp_w": 70,
+   "price_usd": 299,
+   "note": "Battlemage 16 Go, sans connecteur d'alimentation",
+   "source": "https://www.tomshardware.com/pc-components/gpus/intel-launches-usd299-arc-pro-b50-with-16gb-of-memory-project-battlematrix-workstations-with-24gb-arc-pro-b60-gpus"
+  },
+  {
+   "id": "dgx-spark-64",
+   "name": "NVIDIA DGX Spark 64 Go",
+   "brand": "NVIDIA",
+   "category": "mini-pc",
+   "year": 2025,
+   "vram_gb": 64,
+   "bw_gbs": 273,
+   "tdp_w": 140,
+   "price_usd": 4999,
+   "note": "mémoire unifiée LPDDR5x, 1 PFLOP FP4. TDP = puce GB10",
+   "source": "https://hwbusters.com/news/nvidia-dgx-spark-64gb-arrives-at-4999-as-the-128gb-model-jumps-to-6950/",
+   "spec_source": "https://www.nvidia.com/en-us/products/workstations/dgx-spark.md"
+  },
+  {
+   "id": "dgx-spark-128",
+   "name": "NVIDIA DGX Spark 128 Go",
+   "brand": "NVIDIA",
+   "category": "mini-pc",
+   "year": 2025,
+   "vram_gb": 128,
+   "bw_gbs": 273,
+   "tdp_w": 140,
+   "price_usd": 6950,
+   "note": "mémoire unifiée LPDDR5x, 1 PFLOP FP4. Prix relevé en octobre 2026. TDP = puce GB10",
+   "source": "https://hwbusters.com/news/nvidia-dgx-spark-64gb-arrives-at-4999-as-the-128gb-model-jumps-to-6950/",
+   "spec_source": "https://www.nvidia.com/en-us/products/workstations/dgx-spark.md"
+  },
+  {
+   "id": "framework-desktop-395-128",
+   "name": "Framework Desktop Ryzen AI Max+ 395 128 Go",
+   "brand": "AMD",
+   "category": "mini-pc",
+   "year": 2025,
+   "vram_gb": 128,
+   "bw_gbs": 256,
+   "tdp_w": 120,
+   "price_usd": 2449,
+   "note": "bus 256 bits LPDDR5x 8000 MT/s. Prix estimé : 1 999 $ de base + hausse de 450 $ de 2026",
+   "source": "https://www.tomshardware.com/desktops/gaming-pcs/diy-pc-maker-framework-finally-succumbs-to-ram-apocalypse-is-raising-prices-on-its-desktops-now-starts-at-usd1-139-with-32gb-128gb-up-usd450",
+   "spec_source": "https://frame.work/desktop?tab=specs"
+  },
+  {
+   "id": "mac-studio-m5-max",
+   "name": "Mac Studio M5 Max (à partir de 36 Go)",
+   "brand": "Apple",
+   "category": "mac",
+   "year": 2026,
+   "vram_gb": 36,
+   "bw_gbs": 460,
+   "tdp_w": null,
+   "price_usd": 2499,
+   "note": "mémoire unifiée jusqu'à 128 Go, 460 GB/s (614 GB/s en configuration haute). TDP non publié",
+   "source": "https://www.techrepublic.com/article/news-apple-mac-studio-m5-ultra-5499-worth-it/",
+   "spec_source": "https://www.apple.com/mac-studio/"
+  },
+  {
+   "id": "mac-studio-m5-ultra",
+   "name": "Mac Studio M5 Ultra (à partir de 96 Go)",
+   "brand": "Apple",
+   "category": "mac",
+   "year": 2026,
+   "vram_gb": 96,
+   "bw_gbs": 1200,
+   "tdp_w": null,
+   "price_usd": 5499,
+   "note": "mémoire unifiée jusqu'à 512 Go, 1,2 TB/s. TDP non publié",
+   "source": "https://www.techrepublic.com/article/news-apple-mac-studio-m5-ultra-5499-worth-it/",
+   "spec_source": "https://www.apple.com/mac-studio/"
   }
  ]
 }

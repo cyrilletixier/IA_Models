@@ -1282,8 +1282,17 @@ function renderHardware(dataset) {
 
 	const modelSelect = document.querySelector("#hw-model");
 	const quantSelect = document.querySelector("#hw-quant");
+	const catSelect = document.querySelector("#hw-cat");
+	const priceSelect = document.querySelector("#hw-price");
 	const countEl = document.querySelector("#hw-fit-count");
 	const tbody = host.querySelector("tbody");
+	const categories = meta.categories || [];
+	const priceBands = meta.price_bands || [];
+	const catLabel = (key) => (categories.find((c) => c.key === key) || {}).label || key;
+	/* Gamme de prix : chaque bande va de la borne précédente (incluse) à sa borne max (exclue). */
+	function bandOf(price) {
+		return priceBands.find((b) => b.max == null || price < b.max) || null;
+	}
 	const fmtTok = (t) => (t >= 10 ? t.toFixed(0) : t.toFixed(1));
 	let detected = null;
 	let editing = false;
@@ -1300,6 +1309,15 @@ function renderHardware(dataset) {
 	quantSelect.innerHTML = QUANTA
 		.map((q, i) => '<option value="' + q.key + '"' + (q.key === "q4" || (!QUANTA.some((x) => x.key === "q4") && i === 0) ? " selected" : "") + ">" + q.label + " (~" + Math.round(q.bpp * 8) + " bits)" + "</option>")
 		.join("");
+
+	catSelect.innerHTML = '<option value="all">toutes</option>' + categories
+		.map((c) => '<option value="' + esc(c.key) + '">' + esc(c.label) + "</option>")
+		.join("");
+	priceSelect.innerHTML = '<option value="all">tous prix</option>' + priceBands
+		.map((b) => '<option value="' + esc(b.key) + '">' + esc(b.label) + "</option>")
+		.join("");
+	catSelect.addEventListener("change", () => draw());
+	priceSelect.addEventListener("change", () => draw());
 
 	function hashModel() {
 		const match = (location.hash || "").match(/model=([^&]+)/);
@@ -1433,7 +1451,13 @@ function renderHardware(dataset) {
 		const activeB = m.params_active_b != null ? m.params_active_b : m.params_total_b;
 		const activeGB = activeB * q.bpp;
 
-		const rows = hw
+		const catKey = catSelect.value;
+		const bandKey = priceSelect.value;
+		const hwFiltered = hw.filter((h) =>
+			(catKey === "all" || h.category === catKey) &&
+			(bandKey === "all" || (bandOf(h.price_usd) || {}).key === bandKey));
+
+		const rows = hwFiltered
 			.map((h) => {
 				const fits = h.vram_gb >= need;
 				const tok = eff * h.bw_gbs / activeGB;
@@ -1445,16 +1469,23 @@ function renderHardware(dataset) {
 
 		tbody.innerHTML = local.html + rows
 			.map(({ h, fits, tok }) => {
-				const elecHour = (h.tdp_w / 1000 * elec).toFixed(2);
+				/* TDP absent (constructeur muet, ex. Apple) : on affiche n.c. plutôt qu'un chiffre inventé. */
+				const hasTdp = h.tdp_w != null;
+				const elecCell = hasTdp ? "$" + (h.tdp_w / 1000 * elec).toFixed(2) : '<span class="na">--</span>';
+				const tdpCell = hasTdp ? h.tdp_w + " W" : '<span class="na" title="non publié par le constructeur">n.c.</span>';
+				/* Liens vers la source des prix et des caractéristiques (https uniquement, sans doublon). */
+				const srcs = [["prix", h.source], ["fiche", h.spec_source]]
+					.filter(([, u], i, all) => u && /^https:\/\//.test(u) && all.findIndex(([, v]) => v === u) === i);
+				const srcLinks = srcs.map(([label, u]) => ' · <a href="' + esc(u) + '" target="_blank" rel="noopener">' + label + "</a>").join("");
 				return (
 					"<tr" + (fits ? "" : ' class="row-dim"') + ">" +
 					'<td><span class="cell-main"><a href="hosting.html#vram=' + h.vram_gb + '">' + esc(h.name) + "</a></span>" +
 					' <span class="badge">' + esc(h.brand) + " " + h.year + "</span>" +
-					'<div class="cell-sub">' + esc(h.note) + "</div></td>" +
+					'<div class="cell-sub">' + esc(catLabel(h.category)) + " · " + esc(h.note) + srcLinks + "</div></td>" +
 					'<td class="num">' + h.vram_gb + " Go</td>" +
 					'<td class="num dim">' + h.bw_gbs + " GB/s</td>" +
-					'<td class="num dim">' + h.tdp_w + " W</td>" +
-					'<td class="num dim">$' + elecHour + "</td>" +
+					'<td class="num dim">' + tdpCell + "</td>" +
+					'<td class="num dim">' + elecCell + "</td>" +
 					'<td class="num">$' + h.price_usd.toLocaleString("en-US") + "</td>" +
 					'<td class="num">' +
 					(fits
@@ -1473,7 +1504,7 @@ function renderHardware(dataset) {
 		const nFit = rows.filter((r) => r.fits).length;
 		const best = rows.find((r) => r.fits);
 		countEl.textContent =
-			nFit + " / " + hw.length + " configurations tiennent " + m.name + " @ " + q.label +
+			nFit + " / " + hwFiltered.length + " configurations tiennent " + m.name + " @ " + q.label +
 			" (" + need.toFixed(1) + " Go)" +
 			(best ? " — max ~" + fmtTok(best.tok) + " tok/s (" + best.h.name + ")" : "") +
 			(local.verdict
