@@ -1530,12 +1530,13 @@ function renderHardware(dataset) {
 		);
 		return;
 	}
+	// Bascule de la hiérarchie : posée avant les rendus, pour qu'une erreur ailleurs ne la rende pas inerte.
+	setupLadderSwitch();
 	try {
 		renderStatusBar(dataset);
 		renderDashboard(dataset);
 		renderAaBands(dataset);
 		renderAaLadder(dataset);
-		setupLadderSwitch();
 		renderModelsTable(dataset);
 		renderCosts(dataset);
 		renderProviders(dataset);
