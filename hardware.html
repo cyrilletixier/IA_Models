@@ -30,7 +30,7 @@
 
 	<section class="page-head">
 		<h1>hardware</h1>
-		<p>Le matériel capable de faire tourner les poids ouverts : coût initial, consommation, VRAM et tokens par seconde. Choisissez un modèle et sa quantisation, la page dit qui tient et à quelle vitesse. Cliquez un composant : sa VRAM s'injecte directement dans le filtre de la page auto-hébergement. La première ligne, <strong>Ce poste</strong>, est votre machine : détectée par le navigateur et corrigeable à la main.</p>
+		<p>Le matériel capable de faire tourner les poids ouverts : coût initial, consommation, VRAM et tokens par seconde. Choisissez un modèle et sa quantisation, la page dit qui tient et à quelle vitesse. Filtrez par catégorie (GPU grand public, pro, datacenter, Apple, mini-PC, portables, CPU, embarqué) et par gamme de prix. Cliquez un composant : sa VRAM s'injecte directement dans le filtre de la page auto-hébergement. La première ligne, <strong>Ce poste</strong>, est votre machine : détectée par le navigateur et corrigeable à la main.</p>
 	</section>
 
 	<div class="filters">
@@ -38,6 +38,10 @@
 		<select id="hw-model"></select>
 		<label class="legend" for="hw-quant">quantisation</label>
 		<select id="hw-quant"></select>
+		<label class="legend" for="hw-cat">catégorie</label>
+		<select id="hw-cat"></select>
+		<label class="legend" for="hw-price">gamme de prix</label>
+		<select id="hw-price"></select>
 		<span class="legend" id="hw-fit-count"></span>
 	</div>
 

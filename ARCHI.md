@@ -13,7 +13,7 @@ Site statique (GitHub Pages) : pas de build. Les pages HTML chargent `assets/js/
 | `costs.html` | Coûts selon des charges de travail types |
 | `providers.html` | Fournisseurs d'inférence par modèle (`#model=id`) |
 | `hosting.html` | Auto-hébergement : VRAM par quantification |
-| `hardware.html` | Matériel local et estimations tok/s |
+| `hardware.html` | Matériel local et estimations tok/s ; filtres catégorie et gamme de prix |
 
 Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajouter une page = la référencer dans chaque page.
 
@@ -30,6 +30,9 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 - `data/benchmarks.json` : liste curatée des modèles et de leurs scores (source manuelle).
 - `data/benchmarks_extra.json` : benchmarks complémentaires scrapés chaque semaine.
 - `data/hardware.json` : catalogue matériel et table de quantification.
+  - Chaque entrée porte une `category` (clé de `_meta.categories` : grand public, pro, datacenter, mini-PC, Apple, portable, CPU, embarqué).
+  - `_meta.price_bands` : gammes de prix du filtre (borne max exclue ; la dernière n'a pas de borne).
+  - `build_dataset.py` recopie `hardware` et `_meta.hardware` dans `data/models.json` : toute modification du catalogue doit être suivie d'un rebuild (ou d'une resynchro identique à ce que fait le script).
 - `data/providers.json` : prix propres de chaque fournisseur routant le modèle.
 
 Règle : pas de patch de données. Tout se régénère via les scripts ; les ajouts manuels passent par `benchmarks.json` et doivent pouvoir être réimportés.
