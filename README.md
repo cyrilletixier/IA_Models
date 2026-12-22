@@ -16,9 +16,9 @@
 
 | Page | Contenu |
 |---|---|
-| `/` (Que prendre ?) | Aide au choix : le modèle gagnant par usage (code, analyse, budget, auto-hébergement, contexte long) + top perf/prix |
+| `/` (Que prendre ?) | Aide au choix : le modèle gagnant par usage (code, analyse, budget, auto-hébergement, contexte long) |
 | `/hierarchy.html` | Hiérarchie des LLM : en descendant le score AA de 100 à 0, le modèle le moins cher qui atteint chaque niveau (escalier prix / AA) |
-| `/models.html` | Liste des modèles : contexte, prix, indices Code / Analyse / Global, perf par $ |
+| `/models.html` | Liste des modèles : contexte, prix, indices Code / Analyse / Global |
 | `/costs.html` | Coûts par scénario de charge (chat, refactoring, analyse de docs) |
 | `/providers.html` | Comparateur par modèle : prix, vitesse et latence de chaque fournisseur (OpenRouter, DeepInfra, Together, API du labo…) |
 | `/hosting.html` | Auto-hébergement : filtre par VRAM de GPU (injectable depuis la page hardware via `#vram=N`), VRAM requise aux sept quantisations (Q2 à FP16), option « seulement ce qui tient » |
@@ -31,7 +31,6 @@
 | Code | FrontierCode 2.0 (AA) : 132 tâches réelles sur des repos open source, validées par un mainteneur | Artificial Analysis |
 | Analyse | GPQA Diamond : 198 questions sciences de niveau doctorat, "Google-proof" (rerun AA utilisé, source notée, quand Epoch n'a pas publié pour le modèle) | Epoch AI Benchmarking Hub / Artificial Analysis |
 | Global | AA Intelligence Index v5.0.1 : composite 9 évaluations (knowledge work, coding, science, général). Marqueur `v4` quand seule la version 4.x est publiée pour le modèle | Artificial Analysis |
-| Perf/$ | Indice Global / prix mélangé (3:1 input:output) | calcul maison |
 
 Prix en $ / 1M tokens, mélange standard 75 % input / 25 % output : `(3×in + out) / 4`.
 
@@ -165,7 +164,7 @@ python3 scripts/build_dataset.py
 - `scripts/generate_descriptions.py` : génère des descriptions en français pour tous les
   modèles à partir des benchmarks, métadonnées (contexte, prix, fraîcheur) et tailles.
   Utilise `--write` pour appliquer, `--force` pour forcer l'écrasement.
-- `scripts/build_dataset.py` : fusionne le tout et calcule prix mélangé, perf/$ et
+- `scripts/build_dataset.py` : fusionne le tout et calcule prix mélangé et
   VRAM d'auto-hébergement à partir de `params_total_b`.
 - `data/raw/` est ignoré par git : les snapshots sont régénérables à tout moment via les scripts
   et la CI les refait à chaque run.

@@ -12,7 +12,6 @@ Sortie :
 Indices calculés :
     price_in_out      $ / 1M tokens input et output
     price_blended     (3*in + out) / 4   -- mélange 75/25 standard
-    perf_per_dollar   aa_intelligence / price_blended (perf globale par $)
 
 Auto-hebergement (modeles open_weights avec params_total_b connus) :
     vram_<q>_gb   pour chaque quantisation (Q2, Q3, Q4, Q5, Q6, Q8, FP16) :
@@ -147,8 +146,6 @@ def merge_model(bench_entry: dict, price_map: dict) -> dict:
             "out_per_m": round(price_out, 6),
             "blended_per_m": round(blended, 6),
         }
-        if aa and blended > 0:
-            model["pricing"]["perf_per_dollar"] = round(aa["value"] / blended, 4)
 
     return model
 
@@ -224,7 +221,6 @@ def main() -> int:
             "formula": {
                 "blended_per_m": "(3*price_in + price_out)/4, $/1M tokens",
             "provider_blended": "meme formule appliquee aux prix propres de chaque fournisseur",
-                "perf_per_dollar": "aa_intelligence / blended_per_m",
                 "freshness": "score 1-5 : 5 < 2 mois, 4 < 5 mois, 3 < 1 an, 2 < 2 ans, 1 plus vieux",
                 "self_host_vram": "vram = total_b * bytes_per_param + overhead_gb par quantisation (Q2..FP16), table dans data/hardware.json _meta.quant (GB, poids seuls, KV cache non inclus)",
             },
