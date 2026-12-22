@@ -435,9 +435,6 @@ function renderDashboard(dataset) {
 	/* pools */
 	const codeTop = sortedBy("frontiercode2");
 	const analysisTop = sortedBy("gpqa_diamond");
-	const valueTop = priced
-		.filter((m) => m.pricing.perf_per_dollar)
-		.sort((a, b) => b.pricing.perf_per_dollar - a.pricing.perf_per_dollar);
 	const hostable = models.filter((m) => m.self_host);
 	const host16 = aaDesc(hostable.filter((m) => m.self_host.vram_q4_gb <= 16));
 	const openAny = aaDesc(hostable);
@@ -448,9 +445,6 @@ function renderDashboard(dataset) {
 			unit: "%", sub: "FrontierCode 2.0 · " + money(codeTop[0])}) +
 		card("analyser dur (GPQA)", analysisTop[0], "gpqa_diamond", analysisTop.slice(1, 3), {
 			unit: "%", sub: "GPQA Diamond · " + money(analysisTop[0])}) +
-		card("le meilleur rapport qualité/prix", valueTop[0], "aa_intelligence", valueTop.slice(1, 3), {
-			unit: "/$", num: valueTop[0].pricing.perf_per_dollar.toFixed(0),
-			sub: "indice global par dollar · " + money(valueTop[0])}) +
 		card("le faire tourner chez soi · 16 Go @ Q4", host16[0], "aa_intelligence", host16.slice(1, 3), {
 			unit: "", sub: "indice global · tient en " + host16[0].self_host.vram_q4_gb.toFixed(1) + " Go @ Q4"}) +
 		card("l'open weights le plus costaud, RAM intendante", openAny[0], "aa_intelligence", openAny.slice(1, 3), {
@@ -458,22 +452,6 @@ function renderDashboard(dataset) {
 		card("tronquer le moins · 1M de contexte", longCtx[0], "aa_intelligence", longCtx.slice(1, 3), {
 			unit: "", sub: fmt.context(longCtx[0].context_tokens) + " tokens · " + money(longCtx[0])});
 
-	/* top perf/$ */
-	const valueRank = valueTop.slice(0, 8);
-	const tbody = document.querySelector("#top-value tbody");
-	if (tbody) {
-		tbody.innerHTML = valueRank
-			.map(
-				(m, i) =>
-					'<tr><td class="faint">' + (i + 1) + "</td><td>" +
-					'<span class="lab-dot" style="background:' + m.lab_color + '"></span>' + modelLink(m) +
-					'<span class="badge">' + esc(m.lab) + "</span></td>" +
-					'<td class="num">' + fmt.num(bmValue(m, "aa_intelligence")) + "</td>" +
-					'<td class="num">' + fmt.price(m.pricing.blended_per_m) + "</td>" +
-					'<td class="num pos">' + m.pricing.perf_per_dollar.toFixed(2) + "</td></tr>"
-			)
-			.join("");
-	}
 }
 
 /* ---------- paliers de score AA -> tâches (indicatif) ---------- */
@@ -736,7 +714,6 @@ const COLUMNS = [
 	{ key: "frontiercode2", label: "Code (FC2)", sortable: true, num: true },
 	{ key: "gpqa_diamond", label: "Analyse (GPQA)", sortable: true, num: true },
 	{ key: "aa_intelligence", label: "Global (AA)", sortable: true, num: true },
-	{ key: "perf_per_dollar", label: "Perf / $", sortable: true, num: true },
 ];
 
 function sortValue(m, key) {
@@ -750,7 +727,6 @@ function sortValue(m, key) {
 		case "frontiercode2": return bmValue(m, "frontiercode2") ?? -1;
 		case "gpqa_diamond": return bmValue(m, "gpqa_diamond") ?? -1;
 		case "aa_intelligence": return bmValue(m, "aa_intelligence") ?? -1;
-		case "perf_per_dollar": return m.pricing && m.pricing.perf_per_dollar ? m.pricing.perf_per_dollar : -1;
 		default: return 0;
 	}
 }
@@ -831,11 +807,7 @@ function renderModelsTable(dataset) {
 					barCell(bmValue(m, "gpqa_diamond"), maxGPQA, "analyse") +
 					// le tag doit être DANS la cellule : hors <td>, le navigateur l'éjecte au-dessus du tableau
 					barCell(bmValue(m, "aa_intelligence"), maxAA, "global", aaStar(m)) +
-					'<td class="num">' +
-					(p && p.perf_per_dollar
-						? '<span class="pos">' + p.perf_per_dollar.toFixed(2) + "</span>"
-						: '<span class="na">--</span>') +
-					"</td></tr>"
+					"</tr>"
 				);
 			})
 			.join("");
