@@ -544,3 +544,45 @@ tr.row-dim td .cell-main { color: var(--text-dim); }
 }
 .bench-summary .faint { color: var(--text-faint); font-weight: 400; font-size: 11px; }
 .bench-summary .stat-row:last-child { border-bottom: 1px dashed var(--border); }
+
+/* ---------- page comparateur ---------- */
+.cmp-picker { display: flex; flex-direction: column; gap: 12px; }
+.cmp-chips, .cmp-results { display: flex; flex-wrap: wrap; gap: 8px; min-height: 26px; align-items: center; }
+.cmp-chip {
+	border: 1px solid var(--border-hi);
+	padding: 3px 8px;
+	color: var(--text);
+	font-size: 12px;
+	font-weight: 700;
+}
+.cmp-chip button {
+	background: none;
+	border: 0;
+	color: var(--text-faint);
+	cursor: pointer;
+	margin-left: 6px;
+	font: inherit;
+	padding: 0;
+}
+.cmp-chip button:hover { color: var(--red); }
+.cmp-results button {
+	background: var(--bg-panel-2);
+	border: 1px solid var(--border);
+	color: var(--text-dim);
+	font: inherit;
+	font-size: 12px;
+	padding: 4px 8px;
+	cursor: pointer;
+}
+.cmp-results button:hover:not(:disabled) { color: var(--text); border-color: var(--green); }
+.cmp-results button:disabled { opacity: 0.4; cursor: not-allowed; }
+table.grid tr.cmp-group td {
+	background: var(--bg-panel-2);
+	color: var(--text-faint);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+table.grid td.cmp-best { color: var(--green); font-weight: 700; }
+table.grid td.cmp-best::after { content: " ✓"; }
+.cmp-gap { display: block; color: var(--text-faint); font-size: 11px; }

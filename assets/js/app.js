@@ -1488,6 +1488,204 @@ function renderHardware(dataset) {
 	draw();
 }
 
+/* ---------- page comparateur ---------- */
+
+/* Sélection de 2 à 4 modèles, portée par l'URL (?m=id1,id2) : un lien partageable,
+   sans aucune donnée saisie à stocker ; tout vient de data/models.json. */
+const CMP_MAX = 4;
+const CMP_MIN = 2;
+
+function cmpIdsFromUrl(known) {
+	const raw = new URLSearchParams(location.search).get("m") || "";
+	const ids = [];
+	for (const id of raw.split(",")) {
+		const t = id.trim();
+		if (t && known.has(t) && !ids.includes(t)) ids.push(t);
+	}
+	return ids.slice(0, CMP_MAX);
+}
+
+function cmpWriteUrl(ids) {
+	const url = new URL(location.href);
+	if (ids.length) url.search = "?m=" + ids.map(encodeURIComponent).join(",");
+	else url.searchParams.delete("m");
+	history.replaceState(null, "", url);
+}
+
+/* Lignes du tableau. num : valeur comparable ; show : rendu ; better : "max", "min" ou null
+   (pas de meilleur, par exemple pour la taille). digits : précision de l'écart affiché. */
+function cmpRows(dataset) {
+	const rows = [];
+	const group = (label) => rows.push({ group: label });
+	const row = (o) => rows.push(o);
+
+	group("Général");
+	row({ label: "Labo", text: (m) => esc(m.lab) });
+	row({ label: "Poids ouverts", text: (m) => (m.open_weights ? "oui" : "non") });
+	row({ label: "Contexte", num: (m) => m.context_tokens, better: "max", digits: 0,
+		fmtDelta: (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt.context(Math.abs(x)).replace(/^\$/, ""),
+		show: (m) => fmt.context(m.context_tokens) });
+	row({ label: "Taille (poids)", num: (m) => m.params_total_b, better: null, digits: 1,
+		show: (m) => (m.params_total_b != null ? sizeLabel(m) : '<span class="na">--</span>') });
+
+	group("Prix (OpenRouter)");
+	row({ label: "$ mélangé / M tokens", num: priceOf, better: "min", digits: 2, show: (m) => fmt.price(priceOf(m)) });
+	row({ label: "$ entrée / M", num: (m) => (m.pricing ? m.pricing.in_per_m : null), better: "min", digits: 2,
+		show: (m) => fmt.price(m.pricing ? m.pricing.in_per_m : null) });
+	row({ label: "$ sortie / M", num: (m) => (m.pricing ? m.pricing.out_per_m : null), better: "min", digits: 2,
+		show: (m) => fmt.price(m.pricing ? m.pricing.out_per_m : null) });
+
+	const quants = quantDefs(dataset);
+	group("Quantifications (VRAM des poids)");
+	for (const q of quants) {
+		row({ label: "VRAM " + q.label, num: (m) => (m.self_host ? m.self_host[q.field] : null), better: "min", digits: 1,
+			show: (m) => {
+				const v = m.self_host ? m.self_host[q.field] : null;
+				return v == null ? '<span class="na">--</span>' : v.toFixed(v < 10 ? 1 : 0) + " Go";
+			} });
+	}
+	const q4 = quants.find((q) => q.key === "q4");
+	if (q4) {
+		row({ label: "AA ≈ en " + q4.label, num: (m) => {
+				const aa = bmValue(m, "aa_intelligence");
+				const loss = aaQuantLossPct(m, "q4");
+				return aa == null || loss == null || !m.open_weights ? null : aa * (1 - loss / 100);
+			}, better: "max", digits: 1,
+			show: (m) => {
+				const aa = bmValue(m, "aa_intelligence");
+				const loss = aaQuantLossPct(m, "q4");
+				return aa == null || loss == null || !m.open_weights
+					? '<span class="na">--</span>'
+					: "≈ " + (aa * (1 - loss / 100)).toFixed(1);
+			} });
+	}
+
+	let cat = null;
+	for (const d of benchDefs(dataset._meta)) {
+		if (d.category !== cat) {
+			cat = d.category;
+			group("Benchmarks · " + cat);
+		}
+		row({ label: d.label, num: (m) => bmValue(m, d.key), better: "max", digits: 1,
+			show: (m) => {
+				const b = m.benchmarks[d.key];
+				if (!b || b.value == null) return '<span class="na">--</span>';
+				const unit = b.unit != null ? b.unit : d.unit || "";
+				return Number(b.value).toFixed(1) + (unit ? " " + esc(unit) : "") +
+					(d.key === "aa_intelligence" ? aaStar(m) : "");
+			} });
+	}
+	return rows;
+}
+
+function renderComparator(dataset) {
+	const root = document.querySelector("#cmp-root");
+	if (!root) return;
+	const byId = new Map(dataset.models.map((m) => [m.id, m]));
+	const input = document.querySelector("#cmp-search");
+	const results = document.querySelector("#cmp-results");
+	const chips = document.querySelector("#cmp-chips");
+	const hint = document.querySelector("#cmp-hint");
+	const table = document.querySelector("#cmp-table");
+	const rows = cmpRows(dataset);
+	let ids = cmpIdsFromUrl(new Set(byId.keys()));
+
+	const label = (m) => esc(m.name);
+
+	function drawPicker() {
+		const q = input.value.trim().toLowerCase();
+		const list = dataset.models
+			.filter((m) => !ids.includes(m.id))
+			.filter((m) => !q || (m.name + " " + m.lab + " " + m.id).toLowerCase().includes(q))
+			.sort((a, b) => (bmValue(b, "aa_intelligence") ?? -1) - (bmValue(a, "aa_intelligence") ?? -1) || a.name.localeCompare(b.name))
+			.slice(0, 15);
+		const full = ids.length >= CMP_MAX;
+		results.innerHTML = list.length
+			? list.map((m) => {
+				const aa = bmValue(m, "aa_intelligence");
+				return '<button type="button" data-add="' + encodeURIComponent(m.id) + '"' + (full ? " disabled" : "") + ">" +
+					label(m) + ' <span class="faint">' + esc(m.lab) + (aa != null ? " · AA " + aa.toFixed(1) : "") + "</span></button>";
+			}).join("")
+			: '<span class="na">aucun modèle ne correspond</span>';
+	}
+
+	function drawChips() {
+		chips.innerHTML = ids.map((id) => {
+			const m = byId.get(id);
+			return '<span class="cmp-chip">' + label(m) +
+				'<button type="button" data-remove="' + encodeURIComponent(id) + '" aria-label="retirer ' + label(m) + '">×</button></span>';
+		}).join("") || '<span class="na">aucun modèle sélectionné</span>';
+	}
+
+	function drawTable() {
+		if (ids.length < CMP_MIN) {
+			table.innerHTML = "";
+			hint.textContent = "Sélectionnez au moins " + CMP_MIN + " modèles (" + CMP_MAX + " maximum).";
+			return;
+		}
+		hint.textContent = "Le meilleur de chaque ligne est en vert ✓ ; les autres affichent leur écart au meilleur. Dernière colonne : écart entre le plus haut et le plus bas.";
+		const models = ids.map((id) => byId.get(id));
+		const head = "<thead><tr><th>Critère</th>" +
+			models.map((m) => '<th><a href="providers.html#model=' + encodeURIComponent(m.id) + '">' + label(m) + "</a>" +
+				'<div class="cell-sub">' + esc(m.lab) + "</div></th>").join("") +
+			'<th class="num">Écart</th></tr></thead>';
+
+		const body = rows.map((r) => {
+			const span = models.length + 2;
+			if (r.group) return '<tr class="cmp-group"><td colspan="' + span + '">' + esc(r.group) + "</td></tr>";
+			if (r.text) {
+				return "<tr><td>" + esc(r.label) + "</td>" + models.map((m) => '<td class="dim">' + r.text(m) + "</td>").join("") +
+					'<td class="num dim">--</td></tr>';
+			}
+			const values = models.map((m) => r.num(m));
+			const present = values.filter((v) => v != null);
+			const best = present.length >= 2 && r.better
+				? (r.better === "max" ? Math.max(...present) : Math.min(...present))
+				: null;
+			const d = r.digits || 0;
+			const sign = r.fmtDelta || ((x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
+			const cells = models.map((m, i) => {
+				const v = values[i];
+				if (v == null) return '<td class="num"><span class="na">--</span></td>';
+				const shown = r.show(m);
+				if (best == null) return '<td class="num">' + shown + "</td>";
+				if (v === best) return '<td class="num cmp-best">' + shown + "</td>";
+				return '<td class="num">' + shown + '<span class="cmp-gap">' + sign(v - best) + " vs meilleur</span></td>";
+			}).join("");
+			const gap = present.length >= 2
+				? sign(Math.max(...present) - Math.min(...present)).replace(/^[+−]/, "")
+				: null;
+			return "<tr><td>" + esc(r.label) + "</td>" + cells +
+				'<td class="num dim">' + (gap != null ? gap : '<span class="na">--</span>') + "</td></tr>";
+		}).join("");
+		table.innerHTML = head + "<tbody>" + body + "</tbody>";
+	}
+
+	function draw() {
+		drawPicker();
+		drawChips();
+		drawTable();
+		cmpWriteUrl(ids);
+	}
+
+	input.addEventListener("input", drawPicker);
+	results.addEventListener("click", (e) => {
+		const b = e.target.closest("[data-add]");
+		if (!b || ids.length >= CMP_MAX) return;
+		ids.push(decodeURIComponent(b.dataset.add));
+		input.value = "";
+		draw();
+	});
+	chips.addEventListener("click", (e) => {
+		const b = e.target.closest("[data-remove]");
+		if (!b) return;
+		const id = decodeURIComponent(b.dataset.remove);
+		ids = ids.filter((x) => x !== id);
+		draw();
+	});
+	draw();
+}
+
 /* ---------- boot ---------- */
 
 (async function boot() {
@@ -1514,6 +1712,7 @@ function renderHardware(dataset) {
 		renderProviders(dataset);
 		renderHosting(dataset);
 		renderHardware(dataset);
+		renderComparator(dataset);
 		const stamp = document.querySelector("#generated-at");
 		if (stamp) stamp.textContent = fmt.unixToISO(dataset._meta.generated_at_utc);
 		const pricingStamp = document.querySelector("#pricing-at");

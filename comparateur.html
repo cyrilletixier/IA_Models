@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA_Models — Comparateur</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=compare-1">
+</head>
+<body>
+
+<header class="topbar">
+	<div class="topbar-inner">
+		<a class="brand" href="index.html">IA_Models<span class="cursor"></span></a>
+		<nav class="nav">
+			<a href="index.html">que prendre ?</a>
+			<a href="hierarchy.html">hiérarchie</a>
+			<a href="models.html">modèles</a>
+			<a class="active" href="comparateur.html">comparateur</a>
+			<a href="costs.html">coûts</a>
+			<a href="providers.html">fournisseurs</a>
+			<a href="hosting.html">auto-hébergement</a>
+			<a href="hardware.html">hardware</a>
+		</nav>
+		<div class="top-status" id="data-status"><span class="dot">●</span> chargement…</div>
+	</div>
+</header>
+
+<main class="wrap" id="cmp-root">
+
+	<section class="page-head">
+		<h1>comparateur</h1>
+		<p>Sélectionnez de 2 à 4 modèles : scores, prix, taille, VRAM par quantification et benchmarks sur un même tableau, avec les écarts mis en évidence. Le lien de la page contient la sélection, il se partage tel quel.</p>
+	</section>
+
+	<div class="filters">
+		<input type="search" id="cmp-search" placeholder="ajouter un modèle : nom, labo, id…" size="30" aria-label="Rechercher un modèle à comparer">
+	</div>
+
+	<section class="panel">
+		<div class="panel-title">modèles retenus</div>
+		<div class="panel-body cmp-picker">
+			<div class="cmp-chips" id="cmp-chips"></div>
+			<div class="cmp-results" id="cmp-results"></div>
+		</div>
+	</section>
+
+	<p class="legend" id="cmp-hint"></p>
+
+	<section class="panel" style="overflow-x:auto">
+		<table class="grid" id="cmp-table"></table>
+	</section>
+
+	<p class="footer-note">
+		Les scores AA marqués <span class="v4-tag">*</span> viennent de l'indice v4.x et ne sont pas strictement comparables à v5.0.1.
+		VRAM = poids seuls à la quantification indiquée, hors cache de contexte ; « AA ≈ » est une estimation après quantification (voir <a href="hosting.html">auto-hébergement</a>), pas une mesure.
+		Les prix sont ceux affichés par OpenRouter. « -- » = pas de donnée publiée.
+	</p>
+
+</main>
+
+<script src="assets/js/app.js?v=compare-1"></script>
+</body>
+</html>
