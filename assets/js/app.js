@@ -1469,16 +1469,23 @@ function renderHardware(dataset) {
 
 		tbody.innerHTML = local.html + rows
 			.map(({ h, fits, tok }) => {
-				const elecHour = (h.tdp_w / 1000 * elec).toFixed(2);
+				/* TDP absent (constructeur muet, ex. Apple) : on affiche n.c. plutôt qu'un chiffre inventé. */
+				const hasTdp = h.tdp_w != null;
+				const elecCell = hasTdp ? "$" + (h.tdp_w / 1000 * elec).toFixed(2) : '<span class="na">--</span>';
+				const tdpCell = hasTdp ? h.tdp_w + " W" : '<span class="na" title="non publié par le constructeur">n.c.</span>';
+				/* Liens vers la source des prix et des caractéristiques (https uniquement, sans doublon). */
+				const srcs = [["prix", h.source], ["fiche", h.spec_source]]
+					.filter(([, u], i, all) => u && /^https:\/\//.test(u) && all.findIndex(([, v]) => v === u) === i);
+				const srcLinks = srcs.map(([label, u]) => ' · <a href="' + esc(u) + '" target="_blank" rel="noopener">' + label + "</a>").join("");
 				return (
 					"<tr" + (fits ? "" : ' class="row-dim"') + ">" +
 					'<td><span class="cell-main"><a href="hosting.html#vram=' + h.vram_gb + '">' + esc(h.name) + "</a></span>" +
 					' <span class="badge">' + esc(h.brand) + " " + h.year + "</span>" +
-					'<div class="cell-sub">' + esc(catLabel(h.category)) + " · " + esc(h.note) + "</div></td>" +
+					'<div class="cell-sub">' + esc(catLabel(h.category)) + " · " + esc(h.note) + srcLinks + "</div></td>" +
 					'<td class="num">' + h.vram_gb + " Go</td>" +
 					'<td class="num dim">' + h.bw_gbs + " GB/s</td>" +
-					'<td class="num dim">' + h.tdp_w + " W</td>" +
-					'<td class="num dim">$' + elecHour + "</td>" +
+					'<td class="num dim">' + tdpCell + "</td>" +
+					'<td class="num dim">' + elecCell + "</td>" +
 					'<td class="num">$' + h.price_usd.toLocaleString("en-US") + "</td>" +
 					'<td class="num">' +
 					(fits

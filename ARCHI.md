@@ -32,6 +32,7 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 - `data/hardware.json` : catalogue matériel et table de quantification.
   - Chaque entrée porte une `category` (clé de `_meta.categories` : grand public, pro, datacenter, mini-PC, Apple, portable, CPU, embarqué).
   - `_meta.price_bands` : gammes de prix du filtre (borne max exclue ; la dernière n'a pas de borne).
+  - `source` / `spec_source` (URL https) : où ont été relevés le prix et les caractéristiques d'une ligne ajoutée ; affichés en liens. `tdp_w: null` = TDP non publié (affiché n.c.).
   - `build_dataset.py` recopie `hardware` et `_meta.hardware` dans `data/models.json` : toute modification du catalogue doit être suivie d'un rebuild (ou d'une resynchro identique à ce que fait le script).
 - `data/providers.json` : prix propres de chaque fournisseur routant le modèle.
 
