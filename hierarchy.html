@@ -30,7 +30,7 @@
 
 	<section class="page-head">
 		<h1>hiérarchie des LLM</h1>
-		<p>Pour chaque niveau de score AA, le modèle le moins cher qui l'atteint. Dernière génération du dataset : <span id="generated-at">--</span>.</p>
+		<p>Pour chaque niveau de score AA, le modèle le moins cher (prix) ou le plus petit (taille) qui l'atteint. Dernière génération du dataset : <span id="generated-at">--</span>.</p>
 	</section>
 
 	<section class="panel">
@@ -54,6 +54,30 @@
 			Construction : on descend le score AA de 100 à 0. Le premier modèle rencontré devient le choix courant ; en continuant à descendre, il est remplacé par tout modèle atteint qui coûte moins cher.
 			Chaque ligne donne donc le modèle le moins cher qui garantit au moins le score visé (si vous avez besoin d'un AA entre la borne haute et le score du modèle, c'est lui qu'il faut prendre).
 			Prix = prix mélangé <code>(3·in + out)/4</code> en $/1M tokens ; seuls les modèles ayant un score AA et un prix sont classés. Recalculé à chaque mise à jour du dataset.
+			Un score marqué <span class="v4-tag">*</span> vient de l'indice v4.x et n'est placé qu'approximativement.
+		</div>
+	</section>
+
+	<section class="panel">
+		<div class="panel-title">hiérarchie des LLM — le plus petit pour chaque niveau AA</div>
+		<div class="panel-body" style="padding:0">
+			<table class="grid" id="aa-size-ladder">
+				<thead>
+					<tr>
+						<th class="num">#</th>
+						<th>Score AA visé</th>
+						<th>Modèle</th>
+						<th class="num">Score AA</th>
+						<th class="num">Taille</th>
+						<th class="num">vs marche précédente</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<div class="panel-body footer-note" style="margin-top:0">
+			Même construction que l'échelle prix, avec la taille à la place du prix. Taille = paramètres <strong>actifs</strong> pour les modèles MoE (ceux qui travaillent à chaque token), paramètres totaux sinon ; le total est indiqué à côté quand il diffère.
+			Seuls les modèles à poids ouverts dont la taille est publiée sont classés. Les tailles ne disent rien de la VRAM réellement nécessaire, qui dépend du total et de la quantification (voir <a href="hosting.html">auto-hébergement</a>).
 			Un score marqué <span class="v4-tag">*</span> vient de l'indice v4.x et n'est placé qu'approximativement.
 		</div>
 	</section>
