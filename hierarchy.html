@@ -30,10 +30,16 @@
 
 	<section class="page-head">
 		<h1>hiérarchie des LLM</h1>
-		<p>Pour chaque niveau de score AA, le modèle le moins cher (prix) ou le plus petit (taille) qui l'atteint. Dernière génération du dataset : <span id="generated-at">--</span>.</p>
+		<p>Pour chaque niveau de score AA, le modèle le moins cher (prix), le plus petit (taille) ou la quantisation la moins gourmande en VRAM (quantification) qui l'atteint. Dernière génération du dataset : <span id="generated-at">--</span>.</p>
 	</section>
 
-	<section class="panel">
+	<div class="ladder-switch" role="group" aria-label="Classement affiché">
+		<button type="button" data-ladder="price" aria-pressed="true">Prix</button>
+		<button type="button" data-ladder="size" aria-pressed="false">Taille</button>
+		<button type="button" data-ladder="quant" aria-pressed="false">Quantification</button>
+	</div>
+
+	<section class="panel ladder-panel" data-ladder-panel="price">
 		<div class="panel-title">hiérarchie des LLM — le moins cher pour chaque niveau AA</div>
 		<div class="panel-body" style="padding:0">
 			<table class="grid" id="aa-ladder">
@@ -58,7 +64,7 @@
 		</div>
 	</section>
 
-	<section class="panel">
+	<section class="panel ladder-panel" data-ladder-panel="size" hidden>
 		<div class="panel-title">hiérarchie des LLM — le plus petit pour chaque niveau AA</div>
 		<div class="panel-body" style="padding:0">
 			<table class="grid" id="aa-size-ladder">
@@ -78,6 +84,31 @@
 		<div class="panel-body footer-note" style="margin-top:0">
 			Même construction que l'échelle prix, avec la taille à la place du prix. Taille = paramètres <strong>actifs</strong> pour les modèles MoE (ceux qui travaillent à chaque token), paramètres totaux sinon ; le total est indiqué à côté quand il diffère.
 			Seuls les modèles à poids ouverts dont la taille est publiée sont classés. Les tailles ne disent rien de la VRAM réellement nécessaire, qui dépend du total et de la quantification (voir <a href="hosting.html">auto-hébergement</a>).
+			Un score marqué <span class="v4-tag">*</span> vient de l'indice v4.x et n'est placé qu'approximativement.
+		</div>
+	</section>
+
+	<section class="panel ladder-panel" data-ladder-panel="quant" hidden>
+		<div class="panel-title">hiérarchie des LLM — la quantisation la moins gourmande pour chaque niveau AA</div>
+		<div class="panel-body" style="padding:0">
+			<table class="grid" id="aa-quant-ladder">
+				<thead>
+					<tr>
+						<th class="num">#</th>
+						<th>Score AA visé</th>
+						<th>Modèle · quantisation</th>
+						<th class="num">Score AA ≈</th>
+						<th class="num">VRAM (poids)</th>
+						<th class="num">vs marche précédente</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<div class="panel-body footer-note" style="margin-top:0">
+			Même construction que les autres échelles, mais chaque option est un couple modèle × quantisation. Score AA ≈ : estimation après quantisation (score × (1 − perte typique)), AA ne publiant aucun score quantifié.
+			VRAM = mémoire des poids à cette quantisation (hors cache de contexte). Une même marche peut donc être le même modèle dans une quantisation différente.
+			Seuls les modèles à poids ouverts dont la taille est publiée sont classés. Pertes et méthode : voir <a href="hosting.html">auto-hébergement</a>.
 			Un score marqué <span class="v4-tag">*</span> vient de l'indice v4.x et n'est placé qu'approximativement.
 		</div>
 	</section>

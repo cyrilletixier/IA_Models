@@ -654,6 +654,74 @@ function renderLadder(tableId, steps, cost, fmtCost, nothing) {
 function renderAaLadder(dataset) {
 	renderLadder("#aa-ladder", aaLadder(dataset.models, priceOf), priceOf, (m) => fmt.price(priceOf(m)), "aucun modèle");
 	renderLadder("#aa-size-ladder", aaLadder(dataset.models, sizeOf), sizeOf, sizeLabel, "aucun modèle à poids ouverts");
+	renderQuantLadder(dataset);
+}
+
+/* Quantification : chaque couple (modèle, quantisation) est une option. Score = AA estimé après
+   quantisation (aaQuantLossPct, indicatif) ; coût = VRAM des poids à cette quantisation. Même
+   construction d'escalier que ci-dessus, avec la VRAM à minimiser. Modèles à poids ouverts et
+   taille publiée uniquement, comme sur la page auto-hébergement. */
+function quantOptions(models, quants) {
+	const opts = [];
+	for (const m of models) {
+		const aa = bmValue(m, "aa_intelligence");
+		if (aa == null || !m.open_weights || !m.self_host) continue;
+		for (const q of quants) {
+			const vram = m.self_host[q.field];
+			const loss = aaQuantLossPct(m, q.key);
+			if (vram == null || loss == null) continue;
+			opts.push({ m, q, est: aa * (1 - loss / 100), vram });
+		}
+	}
+	return opts;
+}
+
+function quantStairs(opts) {
+	const ranked = opts.slice().sort((a, b) => b.est - a.est || a.vram - b.vram);
+	const steps = [];
+	for (const o of ranked) {
+		if (!steps.length || o.vram < steps[steps.length - 1].vram) steps.push(o);
+	}
+	return steps;
+}
+
+function renderQuantLadder(dataset) {
+	const tbody = document.querySelector("#aa-quant-ladder tbody");
+	if (!tbody) return;
+	const steps = quantStairs(quantOptions(dataset.models, quantDefs(dataset)));
+	tbody.innerHTML = steps.map((o, i) => {
+		const to = i === steps.length - 1 ? 0 : steps[i + 1].est;
+		const prev = i > 0 ? steps[i - 1].vram : null;
+		const gain = prev ? "÷ " + (prev / o.vram).toFixed(prev / o.vram < 10 ? 1 : 0) : "";
+		const last = i === steps.length - 1;
+		const range = o.est.toFixed(1) + " → " + (last ? "0" : to.toFixed(1));
+		const sub = i === 0 ? "au-delà de " + o.est.toFixed(1) + " : aucun modèle" : (last ? "jusqu'en bas de l'échelle" : "borne basse exclue");
+		return (
+			"<tr>" +
+			'<td class="num">' + (i + 1) + "</td>" +
+			'<td><span class="cell-main">' + range + '</span><div class="cell-sub">' + sub + "</div></td>" +
+			"<td>" + modelLink(o.m) + ' <span class="faint">' + o.q.label + "</span></td>" +
+			'<td class="num">≈ ' + o.est.toFixed(1) + aaStar(o.m) + "</td>" +
+			'<td class="num">' + o.vram.toFixed(o.vram < 10 ? 1 : 0) + " Go</td>" +
+			'<td class="num dim">' + (gain || '<span class="na">--</span>') + "</td>" +
+			"</tr>"
+		);
+	}).join("");
+}
+
+/* Bascule entre les trois classements : un seul affiché à la fois. */
+function setupLadderSwitch() {
+	const buttons = document.querySelectorAll("[data-ladder]");
+	const panels = document.querySelectorAll("[data-ladder-panel]");
+	if (!buttons.length) return;
+	function show(key) {
+		buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ladder === key)));
+		panels.forEach((p) => {
+			p.hidden = p.dataset.ladderPanel !== key;
+		});
+	}
+	buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.ladder)));
+	show("price");
 }
 
 /* ---------- page modèles ---------- */
@@ -1467,6 +1535,7 @@ function renderHardware(dataset) {
 		renderDashboard(dataset);
 		renderAaBands(dataset);
 		renderAaLadder(dataset);
+		setupLadderSwitch();
 		renderModelsTable(dataset);
 		renderCosts(dataset);
 		renderProviders(dataset);

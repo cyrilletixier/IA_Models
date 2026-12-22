@@ -385,6 +385,22 @@ table.grid td.faint { color: var(--text-faint); }
 .warn { color: var(--amber); }
 .na { color: var(--text-faint); }
 
+/* bascule entre classements (hiérarchie) */
+.ladder-switch { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.ladder-switch button {
+	background: var(--bg);
+	border: 1px solid var(--border-hi);
+	color: var(--text-dim);
+	font-family: var(--mono);
+	font-size: 13px;
+	padding: 6px 12px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+.ladder-switch button:hover { color: var(--text); }
+.ladder-switch button[aria-pressed="true"] { color: var(--green); border-color: var(--green); }
+.ladder-panel[hidden] { display: none; }
+
 /* filtres */
 .filters { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
 
