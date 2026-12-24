@@ -5,6 +5,7 @@ Entrées :
     data/benchmarks.json          benchmarks curatés (id OpenRouter + scores sourcés)
     data/raw/openrouter_models.json  snapshot prix/contexte (scripts/fetch_pricing.py)
     data/benchmarks_extra.json    benchmarks complementaires (scripts/fetch_benchmarks.py)
+    data/eci.json                 Epoch Capabilities Index (scripts/fetch_eci.py), optionnel
 
 Sortie :
     data/models.json             dataset consommé par le site statique
@@ -37,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BENCH_FILE = ROOT / "data" / "benchmarks.json"
 PRICING_FILE = ROOT / "data" / "raw" / "openrouter_models.json"
 EXTRA_FILE = ROOT / "data" / "benchmarks_extra.json"
+ECI_FILE = ROOT / "data" / "eci.json"
 PROVIDERS_FILE = ROOT / "data" / "providers.json"
 HARDWARE_FILE = ROOT / "data" / "hardware.json"
 OUT_FILE = ROOT / "data" / "models.json"
@@ -166,6 +168,15 @@ def merge_providers(model: dict, providers_by_model: dict) -> None:
     model["providers"] = out
 
 
+def merge_eci(model: dict, eci_by_model: dict) -> None:
+    """Ajoute l'ECI (Epoch Capabilities Index) : echelle relative, pas un pourcentage."""
+    entry = eci_by_model.get(model["id"])
+    model["eci"] = (
+        {"value": entry["eci"], "ci_low": entry.get("ci_low"), "ci_high": entry.get("ci_high")}
+        if entry else None
+    )
+
+
 CURATED_KEYS = ("aa_intelligence", "frontiercode2", "gpqa_diamond")
 
 
@@ -201,11 +212,14 @@ def main() -> int:
     providers_by_model = (providers_snapshot or {}).get("by_model", {})
     extra_snapshot = load_json(EXTRA_FILE) if EXTRA_FILE.exists() else {}
     extra_by_model = extra_snapshot.get("by_model", {})
+    eci_snapshot = load_json(ECI_FILE) if ECI_FILE.exists() else {}
+    eci_by_model = eci_snapshot.get("by_model", {})
 
     models = [merge_model(e, price_map) for e in bench["models"]]
     for m in models:
         merge_providers(m, providers_by_model)
         merge_extra_benchmarks(m, extra_by_model)
+        merge_eci(m, eci_by_model)
 
     dataset = {
         "_meta": {
@@ -218,6 +232,11 @@ def main() -> int:
             "sources": dict(bench["_meta"].get("sources", {})),
             "extra_benchmarks": (extra_snapshot.get("_meta") or {}).get("benchmarks", []),
             "extra_benchmarks_fetched_at_utc": (extra_snapshot.get("_meta") or {}).get("updated"),
+            "eci": {
+                "source": (eci_snapshot.get("_meta") or {}).get("source"),
+                "updated": (eci_snapshot.get("_meta") or {}).get("updated"),
+                "scale_note": (eci_snapshot.get("_meta") or {}).get("scale_note"),
+            },
             "formula": {
                 "blended_per_m": "(3*price_in + price_out)/4, $/1M tokens",
             "provider_blended": "meme formule appliquee aux prix propres de chaque fournisseur",

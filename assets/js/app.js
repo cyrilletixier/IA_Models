@@ -714,6 +714,7 @@ const COLUMNS = [
 	{ key: "frontiercode2", label: "Code (FC2)", sortable: true, num: true },
 	{ key: "gpqa_diamond", label: "Analyse (GPQA)", sortable: true, num: true },
 	{ key: "aa_intelligence", label: "Global (AA)", sortable: true, num: true },
+	{ key: "eci", label: "ECI (Epoch)", sortable: true, num: true },
 ];
 
 function sortValue(m, key) {
@@ -727,6 +728,7 @@ function sortValue(m, key) {
 		case "frontiercode2": return bmValue(m, "frontiercode2") ?? -1;
 		case "gpqa_diamond": return bmValue(m, "gpqa_diamond") ?? -1;
 		case "aa_intelligence": return bmValue(m, "aa_intelligence") ?? -1;
+		case "eci": return m.eci ? m.eci.value : -1;
 		default: return 0;
 	}
 }
@@ -739,6 +741,16 @@ function selfHostTag(m) {
 	const title = "auto-hébergeable" + (q4 != null ? " · ~" + q4.toFixed(1) + " Go VRAM @ Q4 (poids seuls)" : " · taille non publiée");
 	const href = "hosting.html" + (q4 != null ? "#vram=" + Math.ceil(q4) : "");
 	return '<a class="selfhost-tag" href="' + href + '" title="' + esc(title) + '">🏠</a>';
+}
+
+// ECI : échelle relative (pas un %), valeur seule, intervalle en infobulle
+function eciCell(m) {
+	if (!m.eci) return '<td class="num"><span class="na">--</span></td>';
+	const e = m.eci;
+	const title = "ECI " + e.value.toFixed(1) +
+		(e.ci_low != null && e.ci_high != null ? " · IC " + e.ci_low.toFixed(1) + " à " + e.ci_high.toFixed(1) : "") +
+		" · échelle relative";
+	return '<td class="num" title="' + esc(title) + '">' + e.value.toFixed(0) + "</td>";
 }
 
 function renderModelsTable(dataset) {
@@ -807,6 +819,7 @@ function renderModelsTable(dataset) {
 					barCell(bmValue(m, "gpqa_diamond"), maxGPQA, "analyse") +
 					// le tag doit être DANS la cellule : hors <td>, le navigateur l'éjecte au-dessus du tableau
 					barCell(bmValue(m, "aa_intelligence"), maxAA, "global", aaStar(m)) +
+					eciCell(m) +
 					"</tr>"
 				);
 			})
@@ -842,6 +855,14 @@ function renderModelsTable(dataset) {
 			'<option value="">Tous les labos</option>' +
 			labs.map((l) => '<option value="' + esc(l) + '">' + esc(l) + "</option>").join("");
 		select.addEventListener("change", () => { labFilter = select.value; draw(); });
+	}
+
+	const eciNote = document.querySelector("#eci-note");
+	if (eciNote) {
+		const eci = dataset._meta && dataset._meta.eci;
+		eciNote.textContent = eci && eci.updated
+			? "ECI (Epoch) : échelle relative ancrée (Claude 3.5 Sonnet = 130, GPT-5 = 150), mise à jour du " + eci.updated.slice(0, 10) + ". Pas un pourcentage."
+			: "ECI (Epoch) : données non encore collectées.";
 	}
 
 	draw();

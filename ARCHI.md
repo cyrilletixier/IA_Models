@@ -29,6 +29,8 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 - `data/models.json` : dataset généré (modèles, prix, benchmarks, VRAM, métadonnées `_meta`). Affiché tel quel par le site.
 - `data/benchmarks.json` : liste curatée des modèles et de leurs scores (source manuelle).
 - `data/benchmarks_extra.json` : benchmarks complémentaires scrapés chaque semaine.
+- `data/eci.json` : Epoch Capabilities Index par modèle (`fetch_eci.py`, CSV eci-public). Échelle relative, pas un %. Absent tant que `ECI_CSV_URL` (variable de dépôt) n'est pas renseignée.
+- `data/eci_mapping.json` : correspondance curatée `openrouter_id` → nom Epoch, quand le nom normalisé ne suffit pas.
 - `data/hardware.json` : catalogue matériel et table de quantification.
   - Chaque entrée porte une `category` (clé de `_meta.categories` : grand public, pro, datacenter, mini-PC, Apple, portable, CPU, embarqué).
   - `_meta.price_bands` : gammes de prix du filtre (borne max exclue ; la dernière n'a pas de borne).
@@ -41,8 +43,9 @@ Règle : pas de patch de données. Tout se régénère via les scripts ; les ajo
 ## Scripts (`scripts/`)
 
 - `fetch_pricing.py`, `fetch_providers.py`, `fetch_benchmarks.py`, `fetch_descriptions.py` : collecte (OpenRouter, BenchLeader).
+- `fetch_eci.py` : collecte de l'ECI (CSV eci-public, `--input` ou `ECI_CSV_URL`) → `data/eci.json`. Sans source, ne modifie rien.
 - `generate_descriptions.py` : descriptions FR générées à partir des scores.
-- `build_dataset.py` : assemble `data/models.json` (lit `data/raw/`, non versionné).
+- `build_dataset.py` : assemble `data/models.json` (lit `data/raw/`, non versionné ; y fusionne `data/eci.json` s'il existe, champ `eci` par modèle).
 - `compare_openrouter.py`, `report_failures.sh` : contrôle et signalement.
 
 ## CI et déploiement

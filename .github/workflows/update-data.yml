@@ -42,6 +42,14 @@ jobs:
         continue-on-error: true
         run: python3 scripts/fetch_benchmarks.py
 
+      # ECI : URL du CSV dans la variable de depot ECI_CSV_URL ; sans elle, rien ne change.
+      - id: eci
+        name: Fetch Epoch Capabilities Index
+        continue-on-error: true
+        env:
+          ECI_CSV_URL: ${{ vars.ECI_CSV_URL }}
+        run: python3 scripts/fetch_eci.py
+
       - id: build
         name: Rebuild dataset
         run: python3 scripts/build_dataset.py
