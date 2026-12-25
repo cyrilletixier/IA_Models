@@ -714,6 +714,7 @@ const COLUMNS = [
 	{ key: "frontiercode2", label: "Code (FC2)", sortable: true, num: true },
 	{ key: "gpqa_diamond", label: "Analyse (GPQA)", sortable: true, num: true },
 	{ key: "aa_intelligence", label: "Global (AA)", sortable: true, num: true },
+	{ key: "eci", label: "ECI (Epoch)", sortable: true, num: true },
 ];
 
 function sortValue(m, key) {
@@ -727,6 +728,7 @@ function sortValue(m, key) {
 		case "frontiercode2": return bmValue(m, "frontiercode2") ?? -1;
 		case "gpqa_diamond": return bmValue(m, "gpqa_diamond") ?? -1;
 		case "aa_intelligence": return bmValue(m, "aa_intelligence") ?? -1;
+		case "eci": return m.eci ? m.eci.value : -1;
 		default: return 0;
 	}
 }
@@ -739,6 +741,16 @@ function selfHostTag(m) {
 	const title = "auto-hébergeable" + (q4 != null ? " · ~" + q4.toFixed(1) + " Go VRAM @ Q4 (poids seuls)" : " · taille non publiée");
 	const href = "hosting.html" + (q4 != null ? "#vram=" + Math.ceil(q4) : "");
 	return '<a class="selfhost-tag" href="' + href + '" title="' + esc(title) + '">🏠</a>';
+}
+
+// ECI : échelle relative (pas un %), valeur seule, intervalle en infobulle
+function eciCell(m) {
+	if (!m.eci) return '<td class="num"><span class="na">--</span></td>';
+	const e = m.eci;
+	const title = "ECI " + e.value.toFixed(1) +
+		(e.ci_low != null && e.ci_high != null ? " · IC " + e.ci_low.toFixed(1) + " à " + e.ci_high.toFixed(1) : "") +
+		" · échelle relative";
+	return '<td class="num" title="' + esc(title) + '">' + e.value.toFixed(0) + "</td>";
 }
 
 function renderModelsTable(dataset) {
@@ -807,6 +819,7 @@ function renderModelsTable(dataset) {
 					barCell(bmValue(m, "gpqa_diamond"), maxGPQA, "analyse") +
 					// le tag doit être DANS la cellule : hors <td>, le navigateur l'éjecte au-dessus du tableau
 					barCell(bmValue(m, "aa_intelligence"), maxAA, "global", aaStar(m)) +
+					eciCell(m) +
 					"</tr>"
 				);
 			})
@@ -844,7 +857,140 @@ function renderModelsTable(dataset) {
 		select.addEventListener("change", () => { labFilter = select.value; draw(); });
 	}
 
+	const eciNote = document.querySelector("#eci-note");
+	if (eciNote) {
+		const eci = dataset._meta && dataset._meta.eci;
+		eciNote.textContent = eci && eci.updated
+			? "ECI (Epoch) : échelle relative ancrée (Claude 3.5 Sonnet = 130, GPT-5 = 150), mise à jour du " + eci.updated.slice(0, 10) + ". Pas un pourcentage."
+			: "ECI (Epoch) : données non encore collectées.";
+	}
+
 	draw();
+}
+
+/* ---------- page ECI et AA ---------- */
+
+// Nuage ECI (y) en fonction de l'AA (x), pour les modèles qui ont les deux scores.
+function renderEciPage(dataset) {
+	const host = document.querySelector("#eci-scatter");
+	if (!host) return;
+	const pts = dataset.models
+		.filter((m) => m.eci && bmValue(m, "aa_intelligence") != null)
+		.map((m) => ({ m, x: bmValue(m, "aa_intelligence"), y: m.eci.value }));
+	const countEl = document.querySelector("#eci-count");
+	if (countEl) countEl.textContent = pts.length + " modèles avec les deux scores";
+	const noteEl = document.querySelector("#eci-note");
+	if (noteEl) {
+		const eci = dataset._meta && dataset._meta.eci;
+		noteEl.textContent = eci && eci.updated
+			? "ECI mis à jour le " + eci.updated.slice(0, 10) + "."
+			: "ECI : données non encore collectées (variable de dépôt ECI_CSV_URL).";
+	}
+	if (pts.length === 0) {
+		host.innerHTML = '<p class="legend">Aucun modèle n\'a encore les deux scores.</p>';
+	} else {
+		const W = 900, H = 460, L = 56, R = 16, T = 16, B = 44;
+		const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+		const x0 = Math.floor(Math.min(...xs) / 5) * 5 - 2, x1 = Math.ceil(Math.max(...xs) / 5) * 5 + 2;
+		const y0 = Math.floor(Math.min(...ys) / 5) * 5 - 2, y1 = Math.ceil(Math.max(...ys) / 5) * 5 + 2;
+		const sx = (v) => L + ((v - x0) / (x1 - x0)) * (W - L - R);
+		const sy = (v) => H - B - ((v - y0) / (y1 - y0)) * (H - T - B);
+		const grid = [];
+		for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5)
+			grid.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(v) + '" y2="' + sy(v) +
+				'" stroke="var(--line)" stroke-dasharray="2 4"/><text x="' + (L - 6) + '" y="' + (sy(v) + 4) +
+				'" text-anchor="end" font-size="11" fill="var(--text-faint)">' + v + "</text>");
+		for (let v = Math.ceil(x0 / 5) * 5; v <= x1; v += 5)
+			grid.push('<text x="' + sx(v) + '" y="' + (H - B + 16) + '" text-anchor="middle" font-size="11" fill="var(--text-faint)">' + v + "</text>");
+		const dots = pts.map((p) => {
+			const color = p.m.open_weights ? "#d97757" : "#5b9bd5";
+			const title = p.m.name + " · AA " + p.x.toFixed(1) + " · ECI " + p.y.toFixed(1);
+			return '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="' + color +
+				'" fill-opacity="0.85"><title>' + esc(title) + "</title></circle>";
+		});
+		host.innerHTML =
+			'<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="ECI en fonction de l\'AA">' +
+			grid.join("") +
+			'<line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--text-faint)"/>' +
+			'<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="var(--text-faint)"/>' +
+			'<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="var(--text-dim)">AA Intelligence Index (0-100)</text>' +
+			'<text transform="translate(14,' + ((T + H - B) / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text-dim)">ECI (échelle relative)</text>' +
+			dots.join("") + "</svg>";
+	}
+
+	const table = document.querySelector("#eci-table");
+	if (!table) return;
+	const rows = pts.slice().sort((a, b) => b.y - a.y);
+	table.innerHTML =
+		"<thead><tr><th>Modèle</th><th>Labo</th><th>Type</th>" +
+		'<th class="num">ECI</th><th class="num">IC 90 %</th><th class="num">AA</th></tr></thead><tbody>' +
+		rows.map((p) => {
+			const e = p.m.eci;
+			const ic = e.ci_low != null && e.ci_high != null ? e.ci_low.toFixed(1) + " – " + e.ci_high.toFixed(1) : "--";
+			return "<tr><td>" + modelLink(p.m) + "</td><td>" + esc(p.m.lab) + "</td><td>" +
+				(p.m.open_weights ? "ouvert" : "fermé") + '</td><td class="num">' + e.value.toFixed(1) +
+				'</td><td class="num dim">' + ic + '</td><td class="num">' + p.x.toFixed(1) + "</td></tr>";
+		}).join("") + "</tbody>";
+}
+
+// Courbe temporelle : ECI en fonction de la date de sortie, fermés et ouverts séparés.
+function renderEciTime(dataset) {
+	const host = document.querySelector("#eci-time");
+	if (!host) return;
+	const pts = dataset.models
+		.filter((m) => m.eci && m.released_at)
+		.map((m) => {
+			const d = new Date(m.released_at + "T00:00:00Z");
+			return { m, x: 1970 + d.getTime() / 31557600000, y: m.eci.value };
+		});
+	if (pts.length === 0) {
+		host.innerHTML = '<p class="legend">Aucun modèle avec ECI et date de sortie.</p>';
+		return;
+	}
+	const W = 900, H = 400, L = 56, R = 16, T = 16, B = 44;
+	const x0 = Math.floor(Math.min(...pts.map((p) => p.x))), x1 = Math.ceil(Math.max(...pts.map((p) => p.x))) + 0.5;
+	const ys = pts.map((p) => p.y);
+	const y0 = Math.floor(Math.min(...ys) / 5) * 5 - 2, y1 = Math.ceil(Math.max(...ys) / 5) * 5 + 2;
+	const sx = (v) => L + ((v - x0) / (x1 - x0)) * (W - L - R);
+	const sy = (v) => H - B - ((v - y0) / (y1 - y0)) * (H - T - B);
+	const grid = [];
+	for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5)
+		grid.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(v) + '" y2="' + sy(v) +
+			'" stroke="var(--line)" stroke-dasharray="2 4"/><text x="' + (L - 6) + '" y="' + (sy(v) + 4) +
+			'" text-anchor="end" font-size="11" fill="var(--text-faint)">' + v + "</text>");
+	for (let y = x0; y <= x1; y += 1)
+		grid.push('<text x="' + sx(y) + '" y="' + (H - B + 16) + '" text-anchor="middle" font-size="11" fill="var(--text-faint)">' + y + "</text>");
+	const dots = pts.map((p) => {
+		const color = p.m.open_weights ? "#d97757" : "#5b9bd5";
+		const title = p.m.name + " · " + p.m.released_at + " · ECI " + p.y.toFixed(1);
+		return '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="' + color +
+			'" fill-opacity="0.85"><title>' + esc(title) + "</title></circle>";
+	});
+	host.innerHTML =
+		'<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="ECI en fonction de la date de sortie">' +
+		grid.join("") +
+		'<line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--text-faint)"/>' +
+		'<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="var(--text-faint)"/>' +
+		'<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="var(--text-dim)">Date de sortie</text>' +
+		'<text transform="translate(14,' + ((T + H - B) / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text-dim)">ECI (échelle relative)</text>' +
+		dots.join("") + "</svg>";
+}
+
+// Couverture : quels modèles de référence ont un ECI et un AA, et lesquels manquent.
+function renderEciCoverage(dataset) {
+	const cov = document.querySelector("#eci-coverage");
+	const host = document.querySelector("#eci-missing");
+	if (!cov || !host) return;
+	const ref = dataset.models;
+	const withEci = ref.filter((m) => m.eci).length;
+	const withAa = ref.filter((m) => bmValue(m, "aa_intelligence") != null).length;
+	const both = ref.filter((m) => m.eci && bmValue(m, "aa_intelligence") != null).length;
+	cov.textContent = ref.length + " modèles de référence · " + withAa + " avec AA · " + withEci + " avec ECI · " + both + " avec les deux";
+	const missing = ref.filter((m) => !m.eci);
+	host.innerHTML = missing.length === 0
+		? '<p class="legend">Tous les modèles de référence ont un ECI.</p>'
+		: "<details><summary>" + missing.length + " modèles sans ECI</summary><p class=\"legend\">" +
+		  missing.map((m) => esc(m.name) + " (" + esc(m.id) + ")").join(" · ") + "</p></details>";
 }
 
 /* ---------- page coûts ---------- */
@@ -1744,6 +1890,9 @@ function renderComparator(dataset) {
 		renderHosting(dataset);
 		renderHardware(dataset);
 		renderComparator(dataset);
+		renderEciPage(dataset);
+		renderEciTime(dataset);
+		renderEciCoverage(dataset);
 		const stamp = document.querySelector("#generated-at");
 		if (stamp) stamp.textContent = fmt.unixToISO(dataset._meta.generated_at_utc);
 		const pricingStamp = document.querySelector("#pricing-at");

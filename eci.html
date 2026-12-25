@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA_Models — ECI et AA</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+	<div class="topbar-inner">
+		<a class="brand" href="index.html">IA_Models<span class="cursor"></span></a>
+		<nav class="nav">
+			<a href="index.html">que prendre ?</a>
+			<a href="hierarchy.html">hiérarchie</a>
+			<a href="models.html">modèles</a>
+			<a href="comparateur.html">comparateur</a>
+			<a href="costs.html">coûts</a>
+			<a href="providers.html">fournisseurs</a>
+			<a href="hosting.html">auto-hébergement</a>
+			<a href="hardware.html">hardware</a>
+			<a class="active" href="eci.html">ECI</a>
+		</nav>
+		<div class="top-status" id="data-status"><span class="dot">●</span> chargement…</div>
+	</div>
+</header>
+
+<main class="wrap">
+
+	<section class="page-head">
+		<h1>ECI et AA</h1>
+		<p>Deux indices de capacité côte à côte : l'AA Intelligence Index (0-100) et l'Epoch Capabilities Index (ECI, échelle relative). Chaque point est un modèle qui a les deux scores. Survolez un point pour son nom.</p>
+	</section>
+
+	<section class="panel">
+		<div class="panel-head" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>ECI en fonction de l'AA</span><span class="legend" id="eci-count"></span></div>
+		<div class="panel-body" id="eci-scatter"></div>
+	</section>
+
+	<section class="panel">
+		<div class="panel-head" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>ECI dans le temps</span><span class="legend">date de sortie (OpenRouter) en abscisse</span></div>
+		<div class="panel-body" id="eci-time"></div>
+	</section>
+
+	<section class="panel">
+		<div class="panel-head" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Couverture des modèles de référence</span><span class="legend" id="eci-coverage"></span></div>
+		<div class="panel-body" id="eci-missing"></div>
+	</section>
+
+	<section class="panel" style="overflow-x:auto">
+		<div class="panel-head" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Détail</span><span class="legend">trié par ECI décroissant</span></div>
+		<table class="grid" id="eci-table"></table>
+	</section>
+
+	<p class="footer-note">
+		<b>AA</b> = AA Intelligence Index v5.0.1 (0-100). <b>ECI</b> = Epoch Capabilities Index, échelle relative ancrée (Claude 3.5 Sonnet = 130, GPT-5 = 150) : ce n'est pas un pourcentage, et ses valeurs sont recalculées à chaque mise à jour d'Epoch.
+		Points bleus = modèles fermés, orange = poids ouverts. Les modèles sans ECI ou sans AA n'apparaissent pas.
+		<span id="eci-note"></span>
+	</p>
+
+</main>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
