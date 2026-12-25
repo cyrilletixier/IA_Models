@@ -933,6 +933,66 @@ function renderEciPage(dataset) {
 		}).join("") + "</tbody>";
 }
 
+// Courbe temporelle : ECI en fonction de la date de sortie, fermés et ouverts séparés.
+function renderEciTime(dataset) {
+	const host = document.querySelector("#eci-time");
+	if (!host) return;
+	const pts = dataset.models
+		.filter((m) => m.eci && m.released_at)
+		.map((m) => {
+			const d = new Date(m.released_at + "T00:00:00Z");
+			return { m, x: 1970 + d.getTime() / 31557600000, y: m.eci.value };
+		});
+	if (pts.length === 0) {
+		host.innerHTML = '<p class="legend">Aucun modèle avec ECI et date de sortie.</p>';
+		return;
+	}
+	const W = 900, H = 400, L = 56, R = 16, T = 16, B = 44;
+	const x0 = Math.floor(Math.min(...pts.map((p) => p.x))), x1 = Math.ceil(Math.max(...pts.map((p) => p.x))) + 0.5;
+	const ys = pts.map((p) => p.y);
+	const y0 = Math.floor(Math.min(...ys) / 5) * 5 - 2, y1 = Math.ceil(Math.max(...ys) / 5) * 5 + 2;
+	const sx = (v) => L + ((v - x0) / (x1 - x0)) * (W - L - R);
+	const sy = (v) => H - B - ((v - y0) / (y1 - y0)) * (H - T - B);
+	const grid = [];
+	for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5)
+		grid.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(v) + '" y2="' + sy(v) +
+			'" stroke="var(--line)" stroke-dasharray="2 4"/><text x="' + (L - 6) + '" y="' + (sy(v) + 4) +
+			'" text-anchor="end" font-size="11" fill="var(--text-faint)">' + v + "</text>");
+	for (let y = x0; y <= x1; y += 1)
+		grid.push('<text x="' + sx(y) + '" y="' + (H - B + 16) + '" text-anchor="middle" font-size="11" fill="var(--text-faint)">' + y + "</text>");
+	const dots = pts.map((p) => {
+		const color = p.m.open_weights ? "#d97757" : "#5b9bd5";
+		const title = p.m.name + " · " + p.m.released_at + " · ECI " + p.y.toFixed(1);
+		return '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="' + color +
+			'" fill-opacity="0.85"><title>' + esc(title) + "</title></circle>";
+	});
+	host.innerHTML =
+		'<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="ECI en fonction de la date de sortie">' +
+		grid.join("") +
+		'<line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--text-faint)"/>' +
+		'<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="var(--text-faint)"/>' +
+		'<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="var(--text-dim)">Date de sortie</text>' +
+		'<text transform="translate(14,' + ((T + H - B) / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text-dim)">ECI (échelle relative)</text>' +
+		dots.join("") + "</svg>";
+}
+
+// Couverture : quels modèles de référence ont un ECI et un AA, et lesquels manquent.
+function renderEciCoverage(dataset) {
+	const cov = document.querySelector("#eci-coverage");
+	const host = document.querySelector("#eci-missing");
+	if (!cov || !host) return;
+	const ref = dataset.models;
+	const withEci = ref.filter((m) => m.eci).length;
+	const withAa = ref.filter((m) => bmValue(m, "aa_intelligence") != null).length;
+	const both = ref.filter((m) => m.eci && bmValue(m, "aa_intelligence") != null).length;
+	cov.textContent = ref.length + " modèles de référence · " + withAa + " avec AA · " + withEci + " avec ECI · " + both + " avec les deux";
+	const missing = ref.filter((m) => !m.eci);
+	host.innerHTML = missing.length === 0
+		? '<p class="legend">Tous les modèles de référence ont un ECI.</p>'
+		: "<details><summary>" + missing.length + " modèles sans ECI</summary><p class=\"legend\">" +
+		  missing.map((m) => esc(m.name) + " (" + esc(m.id) + ")").join(" · ") + "</p></details>";
+}
+
 /* ---------- page coûts ---------- */
 
 const WORKLOADS = {
@@ -1831,6 +1891,8 @@ function renderComparator(dataset) {
 		renderHardware(dataset);
 		renderComparator(dataset);
 		renderEciPage(dataset);
+		renderEciTime(dataset);
+		renderEciCoverage(dataset);
 		const stamp = document.querySelector("#generated-at");
 		if (stamp) stamp.textContent = fmt.unixToISO(dataset._meta.generated_at_utc);
 		const pricingStamp = document.querySelector("#pricing-at");

@@ -133,6 +133,7 @@ def main() -> int:
             "scale_note": SCALE_NOTE,
             "matched": len(by_model),
             "unmatched": len(unmatched),
+            "unmatched_ids": unmatched,
         },
         "by_model": by_model,
     }
