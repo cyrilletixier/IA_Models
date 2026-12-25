@@ -5,6 +5,11 @@ Entree : un CSV de scores ECI au format de sortie de eci-public
 (https://github.com/epoch-research/eci-public, scripts/fit_eci.py, eci_df) :
     colonnes Model, eci, eci_ci_low, eci_ci_high
 
+Source possible B : un snapshot eci-live (data/eci-source/*.json, copie brute de
+soffits/eci-live, branche data, dossier snapshots/ : fit eci-public sur le benchmark_data.zip
+d'Epoch, sha256 de l'entrée enregistré). Option --snapshot. Pour chaque groupe de modèles, on
+prend le variant non « pro » au score ECI le plus élevé.
+
 Source de l'URL : variable d'environnement ECI_CSV_URL (dans le workflow,
 variable de depot `vars.ECI_CSV_URL`), ou --url, ou --input (fichier local).
 Sans URL ni fichier, le script ne fait rien et garde data/eci.json tel quel.
@@ -54,6 +59,26 @@ def norm(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
+def snapshot_rows(path: Path) -> tuple[list[dict], dict]:
+    """Une ligne par groupe de modèles : variant non « pro » au score ECI le plus élevé."""
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    best: dict = {}
+    for m in snap["models"]:
+        if m.get("pro") or m.get("eci") is None:
+            continue
+        g = m["group"]
+        if g not in best or m["eci"] > best[g]["eci"]:
+            best[g] = m
+    rows = [
+        {COL_MODEL: g, COL_ECI: str(m["eci"]), COL_LOW: str(m["ci_low"]), COL_HIGH: str(m["ci_high"]),
+         "variant": m["version"]}
+        for g, m in best.items()
+    ]
+    meta = {"snapshot_id": snap.get("id"), "input_sha256": snap["input"]["sha256"],
+            "fetched_at": snap["input"]["fetched_at"], "eci_public_commit": snap["fit"]["eci_public_commit"]}
+    return rows, meta
+
+
 def read_csv_text(text: str) -> list[dict]:
     reader = csv.DictReader(io.StringIO(text))
     missing = [c for c in (COL_MODEL, COL_ECI) if c not in (reader.fieldnames or [])]
@@ -86,9 +111,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", help="CSV local (sortie eci-public)")
     ap.add_argument("--url", help="URL du CSV (defaut : variable ECI_CSV_URL)")
+    ap.add_argument("--snapshot", help="snapshot eci-live versionné (data/eci-source/*.json)")
     args = ap.parse_args()
 
-    if args.input:
+    snap_meta = None
+    if args.snapshot:
+        rows, snap_meta = snapshot_rows(Path(args.snapshot))
+    elif args.input:
         text = Path(args.input).read_text(encoding="utf-8")
     else:
         url = args.url or os.environ.get("ECI_CSV_URL", "").strip()
@@ -99,8 +128,7 @@ def main() -> int:
         if text is None:
             print("[warn] telechargement ECI echoue : entree precedente conservee")
             return 0
-
-    rows = read_csv_text(text)
+        rows = read_csv_text(text)
     by_name = {norm(r[COL_MODEL]): r for r in rows if r.get(COL_MODEL)}
     by_exact = {r[COL_MODEL]: r for r in rows if r.get(COL_MODEL)}
 
@@ -128,12 +156,17 @@ def main() -> int:
 
     out = {
         "_meta": {
-            "source": "Epoch AI, Epoch Capabilities Index (eci-public, fit_eci.py)",
+            "source": (
+                "Epoch AI, Epoch Capabilities Index (CC BY 4.0), recalcul par soffits/eci-live "
+                "avec eci-public (non officiel, snapshot versionné dans data/eci-source/)"
+                if snap_meta else "Epoch AI, Epoch Capabilities Index (eci-public, fit_eci.py)"
+            ),
             "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "scale_note": SCALE_NOTE,
             "matched": len(by_model),
             "unmatched": len(unmatched),
             "unmatched_ids": unmatched,
+            "snapshot": snap_meta,
         },
         "by_model": by_model,
     }

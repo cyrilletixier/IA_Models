@@ -1,1 +1,10 @@
-{}
+{
+ "google/gemma-4-31b-it": "Gemma 4 31B IT",
+ "google/gemma-4-26b-a4b-it": "Gemma 4 26B A4B",
+ "nvidia/nemotron-3-super-120b-a12b": "Nemotron 3 Super",
+ "meta/muse-ember": "Muse Ember",
+ "tencent/hy4": "Tencent Hy4",
+ "amazon/ergo-1.0": "Amazon Ergo",
+ "mistralai/mistral-5-flash": "Mistral 5 Flash Preview",
+ "mistralai/mistral-5-nano": "Mistral 5 Nano Preview"
+}
