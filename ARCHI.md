@@ -14,6 +14,7 @@ Site statique (GitHub Pages) : pas de build. Les pages HTML chargent `assets/js/
 | `providers.html` | Fournisseurs d'inférence par modèle (`#model=id`) |
 | `hosting.html` | Auto-hébergement : VRAM par quantification |
 | `hardware.html` | Matériel local et estimations tok/s ; filtres catégorie et gamme de prix |
+| `eci.html` | ECI (Epoch) en fonction de l'AA (nuage) et tableau détaillé ; modèles avec les deux scores |
 
 Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajouter une page = la référencer dans chaque page.
 
@@ -29,7 +30,7 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 - `data/models.json` : dataset généré (modèles, prix, benchmarks, VRAM, métadonnées `_meta`). Affiché tel quel par le site.
 - `data/benchmarks.json` : liste curatée des modèles et de leurs scores (source manuelle).
 - `data/benchmarks_extra.json` : benchmarks complémentaires scrapés chaque semaine.
-- `data/eci.json` : Epoch Capabilities Index par modèle (`fetch_eci.py`, CSV eci-public). Échelle relative, pas un %. Absent tant que `ECI_CSV_URL` (variable de dépôt) n'est pas renseignée.
+- `data/eci.json` : Epoch Capabilities Index par modèle (`fetch_eci.py`, CSV eci-public). Échelle relative, pas un %. Absent tant que `ECI_CSV_URL` (variable de dépôt) n'est pas renseignée. Lu par `models.html` (colonne) et `eci.html` (nuage ECI/AA).
 - `data/eci_mapping.json` : correspondance curatée `openrouter_id` → nom Epoch, quand le nom normalisé ne suffit pas.
 - `data/hardware.json` : catalogue matériel et table de quantification.
   - Chaque entrée porte une `category` (clé de `_meta.categories` : grand public, pro, datacenter, mini-PC, Apple, portable, CPU, embarqué).
