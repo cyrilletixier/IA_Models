@@ -1,0 +1,337 @@
+{
+ "_meta": {
+  "source": "Epoch AI, Epoch Capabilities Index (CC BY 4.0), recalcul par soffits/eci-live avec eci-public (non officiel, snapshot versionné dans data/eci-source/)",
+  "updated": "2026-12-25T19:43:43Z",
+  "scale_note": "Echelle relative ancree (Claude 3.5 Sonnet = 130, GPT-5 = 150) ; recalculee a chaque mise a jour.",
+  "matched": 49,
+  "unmatched": 24,
+  "unmatched_ids": [
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4-flash",
+   "ibm-granite/granite-4.2-8b",
+   "inclusionai/ling-3.0-tiny",
+   "inclusionai/ling-3.0-flash",
+   "mistralai/ministral-8b-2512",
+   "mistralai/ministral-14b-2512",
+   "nvidia/nemotron-3.5-lightning",
+   "nvidia/nemotron-3-nano-30b-a3b",
+   "liquid/lfm-2.5-24b-a2b",
+   "meta/muse-glimmer-30b",
+   "mistralai/devstral-2512",
+   "inclusionai/ling-3.1-flash",
+   "minimax/minimax-m4",
+   "stepfun/step-5",
+   "inclusionai/ling-3.2-flash",
+   "baidu/ernie-5.5-flash-preview",
+   "tencent/hy4-flash",
+   "inclusionai/ling-3.2-air",
+   "liquid/lfm-3-1.7b",
+   "kt/midm-k-3.0-pro",
+   "minimax/minimax-m4",
+   "stepfun/step-5",
+   "upstage/solar-mini-4-5"
+  ],
+  "snapshot": {
+   "snapshot_id": "2026-12-25T1830Z-b2578e37",
+   "input_sha256": "b2578e3781b37a891853614cd9ab3edb61daf715471f4cf4ad966077df096686",
+   "fetched_at": "2026-12-25T18:30:17Z",
+   "eci_public_commit": "e937446cd8ac0e910ea578516b1cab2b00c06d25"
+  }
+ },
+ "by_model": {
+  "anthropic/claude-fable-5.2": {
+   "model": "Claude Fable 5.2",
+   "eci": 172.87,
+   "ci_low": 167.52,
+   "ci_high": 179.01
+  },
+  "openai/gpt-6.2-astra": {
+   "model": "GPT-6.2 Astra",
+   "eci": 171.88,
+   "ci_low": 167.89,
+   "ci_high": 177.63
+  },
+  "google/gemini-4-neon": {
+   "model": "Gemini 4 Neon",
+   "eci": 172.18,
+   "ci_low": 167.91,
+   "ci_high": 177.9
+  },
+  "google/gemini-4-carbon": {
+   "model": "Gemini 4 Carbon",
+   "eci": 169.86,
+   "ci_low": 166.31,
+   "ci_high": 175.24
+  },
+  "anthropic/claude-opus-5.5": {
+   "model": "Claude Opus 5.5",
+   "eci": 168.54,
+   "ci_low": 165.22,
+   "ci_high": 173.53
+  },
+  "openai/gpt-6.2-sol": {
+   "model": "GPT-6.2 Sol",
+   "eci": 169.41,
+   "ci_low": 165.49,
+   "ci_high": 174.47
+  },
+  "openai/gpt-6-astra": {
+   "model": "GPT-6 Astra",
+   "eci": 169.69,
+   "ci_low": 165.99,
+   "ci_high": 175.08
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "model": "Claude Sonnet 5.5",
+   "eci": 166.64,
+   "ci_low": 163.21,
+   "ci_high": 171.16
+  },
+  "openai/gpt-6.1-terra": {
+   "model": "GPT-6.1 Terra",
+   "eci": 168.04,
+   "ci_low": 164.64,
+   "ci_high": 172.65
+  },
+  "openai/gpt-6.1-sol": {
+   "model": "GPT-6.1 Sol",
+   "eci": 168.67,
+   "ci_low": 163.79,
+   "ci_high": 173.72
+  },
+  "google/gemini-4-hydrogen": {
+   "model": "Gemini 4 Hydrogen",
+   "eci": 165.43,
+   "ci_low": 162.16,
+   "ci_high": 169.57
+  },
+  "google/gemini-4-argon": {
+   "model": "Gemini 4 Argon",
+   "eci": 166.41,
+   "ci_low": 163.3,
+   "ci_high": 170.8
+  },
+  "moonshotai/kimi-k3.1-pro": {
+   "model": "Kimi K3.1 Pro",
+   "eci": 161.46,
+   "ci_low": 158.8,
+   "ci_high": 164.78
+  },
+  "qwen/qwen4-max": {
+   "model": "Qwen4-Max",
+   "eci": 159.23,
+   "ci_low": 156.92,
+   "ci_high": 162.26
+  },
+  "x-ai/grok-4.7": {
+   "model": "Grok 4.7",
+   "eci": 155.43,
+   "ci_low": 153.6,
+   "ci_high": 157.87
+  },
+  "anthropic/claude-haiku-5.5": {
+   "model": "Claude Haiku 5.5",
+   "eci": 160.31,
+   "ci_low": 157.45,
+   "ci_high": 163.83
+  },
+  "openai/gpt-6-luna": {
+   "model": "GPT-6 Luna",
+   "eci": 156.98,
+   "ci_low": 154.44,
+   "ci_high": 159.74
+  },
+  "mistralai/mistral-large-4-0": {
+   "model": "Mistral Large 4",
+   "eci": 152.8,
+   "ci_low": 150.92,
+   "ci_high": 154.42
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "model": "DeepSeek V4.1 Flash",
+   "eci": 157.05,
+   "ci_low": 154.84,
+   "ci_high": 159.83
+  },
+  "deepseek/deepseek-v4.1-flash-1017": {
+   "model": "DeepSeek V4.1 Flash 1017",
+   "eci": 158.35,
+   "ci_low": 156.01,
+   "ci_high": 161.27
+  },
+  "deepseek/deepseek-v4-pro-0813": {
+   "model": "DeepSeek V4 Pro 0813",
+   "eci": 155.89,
+   "ci_low": 153.94,
+   "ci_high": 158.27
+  },
+  "deepseek/deepseek-v4-flash-0731": {
+   "model": "DeepSeek V4 Flash 0731",
+   "eci": 155.15,
+   "ci_low": 152.68,
+   "ci_high": 157.49
+  },
+  "deepseek/deepseek-v3.2": {
+   "model": "DeepSeek-V3.2",
+   "eci": 147.79,
+   "ci_low": 145.17,
+   "ci_high": 149.36
+  },
+  "qwen/qwen3.5-9b": {
+   "model": "Qwen3.5-9B",
+   "eci": 140.17,
+   "ci_low": 138.04,
+   "ci_high": 143.56
+  },
+  "qwen/qwen3.8-27b": {
+   "model": "Qwen 3.8 27B",
+   "eci": 151.08,
+   "ci_low": 147.5,
+   "ci_high": 153.38
+  },
+  "qwen/qwen3.5-35b-a3b": {
+   "model": "Qwen3.5-35B-A3B",
+   "eci": 141.83,
+   "ci_low": 139.8,
+   "ci_high": 144.96
+  },
+  "qwen/qwen3.5-122b-a10b": {
+   "model": "Qwen3.5-122B-A10B",
+   "eci": 146.84,
+   "ci_low": 144.91,
+   "ci_high": 149.44
+  },
+  "google/gemma-4-31b-it": {
+   "model": "Gemma 4 31B IT",
+   "eci": 145.6,
+   "ci_low": 141.68,
+   "ci_high": 147.96
+  },
+  "google/gemma-4-26b-a4b-it": {
+   "model": "Gemma 4 26B A4B",
+   "eci": 142.76,
+   "ci_low": 139.25,
+   "ci_high": 144.65
+  },
+  "cohere/command-a": {
+   "model": "Command A+",
+   "eci": 129.76,
+   "ci_low": 123.9,
+   "ci_high": 132.8
+  },
+  "xiaomi/mimo-v2.6-flash": {
+   "model": "MiMo-V2.6 Flash",
+   "eci": 157.69,
+   "ci_low": 153.86,
+   "ci_high": 160.15
+  },
+  "stepfun/step-5-preview": {
+   "model": "Step 5 Preview",
+   "eci": 155.49,
+   "ci_low": 153.66,
+   "ci_high": 157.84
+  },
+  "z-ai/glm-5.3": {
+   "model": "GLM-5.3",
+   "eci": 156.4,
+   "ci_low": 154.43,
+   "ci_high": 158.86
+  },
+  "mistralai/ministral-3b-2512": {
+   "model": "Ministral 3 3B",
+   "eci": 121.62,
+   "ci_low": 112.16,
+   "ci_high": 124.11
+  },
+  "thinkingmachines/inkling-2-mini": {
+   "model": "Inkling 2 Mini",
+   "eci": 151.46,
+   "ci_low": 148.67,
+   "ci_high": 153.72
+  },
+  "qwen/qwen3.6-35b-a3b": {
+   "model": "Qwen 3.6 35B-A3B",
+   "eci": 143.55,
+   "ci_low": 140.97,
+   "ci_high": 146.14
+  },
+  "openai/gpt-oss-20b": {
+   "model": "gpt-oss-20b",
+   "eci": 138.68,
+   "ci_low": 134.26,
+   "ci_high": 140.52
+  },
+  "qwen/qwen3.5-27b": {
+   "model": "Qwen3.5-27B",
+   "eci": 144.1,
+   "ci_low": 140.82,
+   "ci_high": 146.65
+  },
+  "nvidia/nemotron-3-super-120b-a12b": {
+   "model": "Nemotron 3 Super",
+   "eci": 139.69,
+   "ci_low": 137.29,
+   "ci_high": 140.86
+  },
+  "z-ai/glm-5.4": {
+   "model": "GLM-5.4",
+   "eci": 160.83,
+   "ci_low": 158.58,
+   "ci_high": 163.92
+  },
+  "amazon/ergo-1.0": {
+   "model": "Amazon Ergo",
+   "eci": 157.13,
+   "ci_low": 154.66,
+   "ci_high": 159.93
+  },
+  "meta/muse-ember": {
+   "model": "Muse Ember",
+   "eci": 158.65,
+   "ci_low": 156.64,
+   "ci_high": 161.3
+  },
+  "tencent/hy4": {
+   "model": "Tencent Hy4",
+   "eci": 160.29,
+   "ci_low": 157.8,
+   "ci_high": 163.45
+  },
+  "thinkingmachines/inkling-2-small": {
+   "model": "Inkling 2 Small",
+   "eci": 158.13,
+   "ci_low": 155.21,
+   "ci_high": 160.77
+  },
+  "qwen/qwen4-35b-a3b": {
+   "model": "Qwen4-35B-A3B",
+   "eci": 149.51,
+   "ci_low": 146.24,
+   "ci_high": 151.76
+  },
+  "openai/gpt-6.3-astra": {
+   "model": "GPT-6.3 Astra",
+   "eci": 175.93,
+   "ci_low": 170.75,
+   "ci_high": 183.1
+  },
+  "google/gemini-helium": {
+   "model": "Gemini Helium",
+   "eci": 167.36,
+   "ci_low": 164.02,
+   "ci_high": 172.12
+  },
+  "mistralai/mistral-5-flash": {
+   "model": "Mistral 5 Flash Preview",
+   "eci": 159.26,
+   "ci_low": 156.52,
+   "ci_high": 162.22
+  },
+  "mistralai/mistral-5-nano": {
+   "model": "Mistral 5 Nano Preview",
+   "eci": 156.67,
+   "ci_low": 152.01,
+   "ci_high": 159.57
+  }
+ }
+}

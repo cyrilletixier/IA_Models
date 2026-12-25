@@ -31,6 +31,7 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 - `data/benchmarks.json` : liste curatée des modèles et de leurs scores (source manuelle).
 - `data/benchmarks_extra.json` : benchmarks complémentaires scrapés chaque semaine.
 - `data/eci.json` : Epoch Capabilities Index par modèle (`fetch_eci.py`, CSV eci-public). Échelle relative, pas un %. Absent tant que `ECI_CSV_URL` (variable de dépôt) n'est pas renseignée. Lu par `models.html` (colonne) et `eci.html` (nuage ECI/AA).
+- `data/eci-source/eci-live-snapshot-*.json` : snapshot brut du recalcul ECI (soffits/eci-live, branche `data`, copie verbatim). Entrée = `benchmark_data.zip` d'Epoch, sha256 et version eci-public enregistrés dans le fichier. `fetch_eci.py --snapshot` le lit ; une nouvelle version = un nouveau fichier versionné.
 - `data/eci_mapping.json` : correspondance curatée `openrouter_id` → nom Epoch, quand le nom normalisé ne suffit pas.
 - `data/hardware.json` : catalogue matériel et table de quantification.
   - Chaque entrée porte une `category` (clé de `_meta.categories` : grand public, pro, datacenter, mini-PC, Apple, portable, CPU, embarqué).
