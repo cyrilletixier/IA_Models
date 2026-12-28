@@ -39,6 +39,7 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
   - `source` / `spec_source` (URL https) : où ont été relevés le prix et les caractéristiques d'une ligne ajoutée ; affichés en liens. `tdp_w: null` = TDP non publié (affiché n.c.).
   - `build_dataset.py` recopie `hardware` et `_meta.hardware` dans `data/models.json` : toute modification du catalogue doit être suivie d'un rebuild (ou d'une resynchro identique à ce que fait le script).
 - `data/providers.json` : prix propres de chaque fournisseur routant le modèle.
+- `data/openrouter_index.json` : index de toute la liste OpenRouter (id, nom, date de création, contexte, prix $/token, open weights, drapeau `recent` sur 60 jours), généré par `openrouter_index.py` à partir du snapshot brut. Lu par la routine hebdomadaire depuis le dépôt, car WebFetch tronque la liste complète.
 
 Règle : pas de patch de données. Tout se régénère via les scripts ; les ajouts manuels passent par `benchmarks.json` et doivent pouvoir être réimportés.
 
@@ -48,6 +49,7 @@ Règle : pas de patch de données. Tout se régénère via les scripts ; les ajo
 - `fetch_eci.py` : collecte de l'ECI (CSV eci-public, `--input` ou `ECI_CSV_URL`) → `data/eci.json`. Sans source, ne modifie rien.
 - `generate_descriptions.py` : descriptions FR générées à partir des scores.
 - `build_dataset.py` : assemble `data/models.json` (lit `data/raw/`, non versionné ; y fusionne `data/eci.json` s'il existe, champ `eci` par modèle).
+- `openrouter_index.py` : snapshot brut → `data/openrouter_index.json` (fenêtre de 60 jours calculée depuis `fetched_at_utc`, donc reprocessable). `--candidates` liste les modèles récents absents de `benchmarks.json`.
 - `compare_openrouter.py`, `report_failures.sh` : contrôle et signalement.
 
 ## CI et déploiement

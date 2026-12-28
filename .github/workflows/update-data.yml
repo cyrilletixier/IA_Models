@@ -27,6 +27,12 @@ jobs:
         continue-on-error: true
         run: python3 scripts/fetch_pricing.py
 
+      # Index versionné de toute la liste OpenRouter (sans descriptions), lu par la
+      # routine hebdomadaire depuis le dépôt : pas de WebFetch tronqué.
+      - id: index
+        name: Build committed OpenRouter index (60 jours)
+        run: python3 scripts/openrouter_index.py
+
       - id: descriptions_src
         name: Fetch OpenRouter descriptions
         continue-on-error: true
