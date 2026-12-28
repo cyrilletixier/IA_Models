@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "sources": {
    "aa_intelligence": "Artificial Analysis Intelligence Index v5.0.1 (leaderboards et pages synthese via BenchLeader, data as of 2026-11-25)",
    "frontiercode2": "FrontierCode 2.0 (AA), 132 tasks by Cognition (leaderboards et pages synthese via BenchLeader, data as of 2026-11-25)",
@@ -1795,6 +1795,110 @@
    },
    "benchleader_slug": "mistral-5-nano",
    "description": "Mistral 5 Nano est un modèle de Mistral AI à poids ouverts (licence Mistral Ecosystem Open-Weight). MoE de 95B paramètres dont 6,7B actifs, contexte 1M, entrées texte et image. Très récent, très bas coût. Scores : AA Intelligence 33,3."
+  },
+  {
+   "openrouter_id": "anthropic/claude-opus-5.6",
+   "name": "Claude Opus 5.6",
+   "lab": "Anthropic",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 62.1,
+     "setting": "xhigh",
+     "date": "2026-12-28",
+     "version": "v5.1.1"
+    },
+    "frontiercode2": {
+     "value": 57.6,
+     "setting": "xhigh",
+     "date": "2026-12-28"
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "claude-opus-5-6"
+  },
+  {
+   "openrouter_id": "anthropic/claude-sonnet-5.6",
+   "name": "Claude Sonnet 5.6",
+   "lab": "Anthropic",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 57.4,
+     "setting": "xhigh",
+     "date": "2026-12-28",
+     "version": "v5.1.1"
+    },
+    "frontiercode2": {
+     "value": 52.1,
+     "setting": "xhigh",
+     "date": "2026-12-28"
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "claude-sonnet-5-6"
+  },
+  {
+   "openrouter_id": "moonshotai/kimi-k3.2-flash",
+   "name": "Kimi K3.2 Flash",
+   "lab": "Moonshot AI",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 43.7,
+     "setting": "not stated",
+     "date": "2026-12-28",
+     "version": "v5.1.1"
+    },
+    "frontiercode2": {
+     "value": 30.3,
+     "setting": "not stated",
+     "date": "2026-12-28"
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "kimi-k3-2-flash"
+  },
+  {
+   "openrouter_id": "subquadratic/subq-savant-1.5",
+   "name": "SubQ Savant 1.5",
+   "lab": "Subquadratic",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 37.5,
+     "setting": "not stated",
+     "date": "2026-12-28",
+     "version": "v5.1.1"
+    },
+    "frontiercode2": {
+     "value": 31.9,
+     "setting": "not stated",
+     "date": "2026-12-28"
+    },
+    "gpqa_diamond": null
+   },
+   "benchleader_slug": "subq-savant-1-5"
+  },
+  {
+   "openrouter_id": "meta/muse-ember-1.1",
+   "name": "Muse Ember 1.1",
+   "lab": "Meta",
+   "benchmarks": {
+    "aa_intelligence": {
+     "value": 35.7,
+     "setting": "xhigh",
+     "date": "2026-12-28",
+     "version": "v5.1.1"
+    },
+    "frontiercode2": {
+     "value": 27.0,
+     "setting": "xhigh",
+     "date": "2026-12-28"
+    },
+    "gpqa_diamond": {
+     "value": 92.3,
+     "setting": "max",
+     "date": "2026-12-28"
+    }
+   },
+   "benchleader_slug": "muse-ember-1-1"
   }
  ]
 }
