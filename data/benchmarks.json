@@ -1814,7 +1814,8 @@
     },
     "gpqa_diamond": null
    },
-   "benchleader_slug": "claude-opus-5-6"
+   "benchleader_slug": "claude-opus-5-6",
+   "description": "Claude Opus 5.6 est un modèle haut de gamme d'Anthropic (poids fermés). Il excelle en code, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 62.1, FrontierCode2 57.6."
   },
   {
    "openrouter_id": "anthropic/claude-sonnet-5.6",
@@ -1834,7 +1835,8 @@
     },
     "gpqa_diamond": null
    },
-   "benchleader_slug": "claude-sonnet-5-6"
+   "benchleader_slug": "claude-sonnet-5-6",
+   "description": "Claude Sonnet 5.6 est un modèle haut de gamme d'Anthropic (poids fermés). Il excelle en code, intelligence générale avec contexte 1M, très récent, coût modéré. Scores : AA Intelligence 57.4, FrontierCode2 52.1."
   },
   {
    "openrouter_id": "moonshotai/kimi-k3.2-flash",
@@ -1854,7 +1856,8 @@
     },
     "gpqa_diamond": null
    },
-   "benchleader_slug": "kimi-k3-2-flash"
+   "benchleader_slug": "kimi-k3-2-flash",
+   "description": "Kimi K3.2 Flash est un modèle milieu de gamme de Moonshot AI (poids fermés). Il obtient de bons résultats en code correct avec contexte 1M, très récent, bas coût. Scores : AA Intelligence 43.7, FrontierCode2 30.3."
   },
   {
    "openrouter_id": "subquadratic/subq-savant-1.5",
@@ -1874,7 +1877,8 @@
     },
     "gpqa_diamond": null
    },
-   "benchleader_slug": "subq-savant-1-5"
+   "benchleader_slug": "subq-savant-1-5",
+   "description": "SubQ Savant 1.5 est un modèle milieu de gamme de Subquadratic (poids fermés). Il obtient de bons résultats en code correct avec contexte 4M, très récent, très bas coût. Scores : AA Intelligence 37.5, FrontierCode2 31.9."
   },
   {
    "openrouter_id": "meta/muse-ember-1.1",
@@ -1898,7 +1902,8 @@
      "date": "2026-12-28"
     }
    },
-   "benchleader_slug": "muse-ember-1-1"
+   "benchleader_slug": "muse-ember-1-1",
+   "description": "Muse Ember 1.1 est un modèle milieu de gamme de Meta (poids fermés). Il obtient de bons résultats en code correct, raisonnement scientifique avec contexte 1M, très récent, très bas coût. Scores : AA Intelligence 35.7, FrontierCode2 27.0, GPQA Diamond 92.3."
   }
  ]
 }
