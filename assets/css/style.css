@@ -244,19 +244,18 @@ tr.row-local-edit td { background: rgba(56, 189, 248, 0.04); }
 	word-break: break-word;
 }
 
-/* Tooltip via data-desc attribute (used on the 💬 badge) */
+/* Infobulle des descriptions (💬) : élément fixe ajouté au <body> par app.js,
+   pour ne pas être rognée par .panel (overflow hidden) */
 [data-desc] {
-	position: relative;
 	cursor: help;
 }
-[data-desc]::after {
-	content: attr(data-desc);
-	position: absolute;
-	bottom: 130%;
-	left: 50%;
-	transform: translateX(-50%);
+.desc-tip {
+	position: fixed;
+	top: 0;
+	left: 0;
+	display: none;
 	width: max-content;
-	max-width: 320px;
+	max-width: min(320px, calc(100vw - 16px));
 	padding: 8px 10px;
 	background: var(--bg-panel-2);
 	border: 1px solid var(--border-hi);
@@ -267,32 +266,10 @@ tr.row-local-edit td { background: rgba(56, 189, 248, 0.04); }
 	color: var(--text);
 	line-height: 1.4;
 	white-space: normal;
-	z-index: 100;
-	opacity: 0;
+	overflow-wrap: anywhere;
+	z-index: 1000;
 	pointer-events: none;
-	transition: opacity 0.15s;
 	box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-}
-[data-desc]::before {
-	content: "";
-	position: absolute;
-	bottom: 120%;
-	left: 50%;
-	transform: translateX(-50%);
-	border: 5px solid transparent;
-	border-top-color: var(--border-hi);
-	opacity: 0;
-	pointer-events: none;
-	transition: opacity 0.15s;
-	z-index: 100;
-}
-[data-desc]:hover::after,
-[data-desc]:hover::before {
-	opacity: 1;
-}
-[data-desc]:focus::after,
-[data-desc]:focus::before {
-	opacity: 1;
 }
 
 /* ---------- table ---------- */

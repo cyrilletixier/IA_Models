@@ -23,6 +23,7 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 - `assets/js/app.js` : une seule fonction `boot()` charge les données puis appelle chaque `render*`. Chaque rendu ne fait rien si son élément est absent de la page.
   - Helpers : `fmt`, `esc`, `bmValue`, `aaStar`, `sizeOf`, `priceOf`, `quantDefs`, `aaQuantLossPct`, `benchDefs`.
   - Comparateur : `cmpIdsFromUrl`, `cmpWriteUrl`, `cmpRows`, `renderComparator`. État = URL uniquement, aucune donnée saisie.
+  - Infobulle des descriptions (badge 💬, classe `.desc-badge`, attribut `data-desc`) : élément fixe `.desc-tip` ajouté au `<body>` et placé à la volée (bornée à la fenêtre, au-dessus ou en dessous du badge). Ne passe pas par `::after`, car `.panel` a `overflow: hidden` et rognait l'infobulle.
 - `assets/css/style.css` : thème terminal ; classes de tableau `table.grid`, `.panel`, `.filters`, `.cell-main`, `.cell-sub`.
 
 ## Données

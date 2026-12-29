@@ -1912,3 +1912,41 @@ function showBootError(msg) {
 		'<div class="panel"><div class="panel-body" style="color:var(--red)">' + msg + "</div></div>"
 	);
 }
+
+// Infobulle des descriptions (💬) : affichée dans un élément fixe du <body>,
+// donc jamais rognée par un conteneur (.panel a overflow: hidden) et toujours dans la fenêtre.
+(function () {
+	let tip = null;
+	const badgeOf = (e) => (e.target && e.target.closest ? e.target.closest(".desc-badge") : null);
+	function show(el) {
+		const text = el.getAttribute("data-desc");
+		if (!text) return;
+		if (!tip) {
+			tip = document.createElement("div");
+			tip.className = "desc-tip";
+			tip.setAttribute("role", "tooltip");
+			document.body.appendChild(tip);
+		}
+		tip.textContent = text;
+		tip.style.display = "block";
+		const r = el.getBoundingClientRect();
+		const margin = 8;
+		const w = tip.offsetWidth;
+		const h = tip.offsetHeight;
+		let left = r.left + r.width / 2 - w / 2;
+		left = Math.max(margin, Math.min(left, window.innerWidth - w - margin));
+		let top = r.top - h - 8;
+		if (top < margin) top = r.bottom + 8;
+		tip.style.left = left + "px";
+		tip.style.top = top + "px";
+	}
+	function hide() {
+		if (tip) tip.style.display = "none";
+	}
+	document.addEventListener("mouseover", (e) => { const el = badgeOf(e); if (el) show(el); });
+	document.addEventListener("mouseout", (e) => { if (badgeOf(e)) hide(); });
+	document.addEventListener("focusin", (e) => { const el = badgeOf(e); if (el) show(el); });
+	document.addEventListener("focusout", (e) => { if (badgeOf(e)) hide(); });
+	window.addEventListener("scroll", hide, true);
+	window.addEventListener("resize", hide);
+})();
