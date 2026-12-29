@@ -364,7 +364,7 @@
    "tdp_w": 360,
    "price_usd": 999,
    "note": "GDDR7 16 Go, lancement à 999 $",
-   "source": "https://www.tomshardware.com/pc-components/gpus/nvidia-announces-rtx-50-series-at-up-to-usd1-999"
+   "source": "https://www.bestbuy.com/product/nvidia-geforce-rtx-5080-16gb-gddr7-graphics-card-gun-metal/J3GWYHGP8C"
   },
   {
    "id": "rtx-5070ti-16",
@@ -377,7 +377,7 @@
    "tdp_w": 300,
    "price_usd": 749,
    "note": "GDDR7 16 Go, lancement à 749 $",
-   "source": "https://www.tomshardware.com/pc-components/gpus/nvidia-announces-rtx-50-series-at-up-to-usd1-999"
+   "source": "https://www.bestbuy.com/product/msi-nvidia-geforce-geforce-rtx-5070-ti-16g-ventus-3x-oc-16gb-gddr7-pci-express-gen-5-graphics-card-black/J3P7TX6K9J"
   },
   {
    "id": "rtx-pro-6000-96",
@@ -390,7 +390,7 @@
    "tdp_w": 600,
    "price_usd": 13250,
    "note": "96 Go GDDR7 ECC.\nPrix = hausse 2026 constatée (MSRP de lancement 8 565 $)",
-   "source": "https://www.tomshardware.com/pc-components/gpus/nvidia-raises-rtx-pro-6000-blackwell-gpu-pricing-to-usd13-250-55-percent-increase-over-msrp-in-a-years-time",
+   "source": "https://www.bhphotovideo.com/c/product/1898470-REG/pny_vcnrtxpro6000b_pb_nvidia_rtx_pro_6000.html",
    "spec_source": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000.md"
   },
   {
@@ -417,7 +417,7 @@
    "tdp_w": 290,
    "price_usd": 949,
    "note": "Battlemage 32 Go GDDR6,\nTBP réglable 160 à 290 W (prix : référence Intel)",
-   "source": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
+   "source": "https://www.bhphotovideo.com/c/product/1959142-REG/intel_33p01ib0bb_arc_pro_b70_32gb.html"
   },
   {
    "id": "intel-arc-pro-b60-24",
@@ -430,7 +430,7 @@
    "tdp_w": 200,
    "price_usd": 599,
    "note": "Battlemage 24 Go, TBP 120 à 200 W",
-   "source": "https://www.pcgameshardware.de/Intel-Arc-Grafikkarte-267650/News/Pro-B60-mit-24-GiByte-ab-599-US-Dollar-1482566/",
+   "source": "https://www.newegg.com/asrock-intel-arc-pro-b60-24gb-graphics/p/N82E16814930148",
    "spec_source": "https://www.tomshardware.com/pc-components/gpus/intel-launches-usd299-arc-pro-b50-with-16gb-of-memory-project-battlematrix-workstations-with-24gb-arc-pro-b60-gpus"
   },
   {
@@ -444,7 +444,7 @@
    "tdp_w": 70,
    "price_usd": 299,
    "note": "Battlemage 16 Go, sans connecteur d'alimentation",
-   "source": "https://www.tomshardware.com/pc-components/gpus/intel-launches-usd299-arc-pro-b50-with-16gb-of-memory-project-battlematrix-workstations-with-24gb-arc-pro-b60-gpus"
+   "source": "https://www.newegg.com/intel-arc-pro-b50-16gb-workstation-sff-graphics-card/p/N82E16814883007"
   },
   {
    "id": "dgx-spark-64",
@@ -457,7 +457,7 @@
    "tdp_w": 140,
    "price_usd": 4999,
    "note": "mémoire unifiée LPDDR5x, 1 PFLOP FP4. TDP = puce GB10",
-   "source": "https://hwbusters.com/news/nvidia-dgx-spark-64gb-arrives-at-4999-as-the-128gb-model-jumps-to-6950/",
+   "source": "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark",
    "spec_source": "https://www.nvidia.com/en-us/products/workstations/dgx-spark.md"
   },
   {
@@ -471,7 +471,7 @@
    "tdp_w": 140,
    "price_usd": 6950,
    "note": "mémoire unifiée LPDDR5x, 1 PFLOP FP4.\nPrix relevé en octobre 2026. TDP = puce GB10",
-   "source": "https://hwbusters.com/news/nvidia-dgx-spark-64gb-arrives-at-4999-as-the-128gb-model-jumps-to-6950/",
+   "source": "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark",
    "spec_source": "https://www.nvidia.com/en-us/products/workstations/dgx-spark.md"
   },
   {
@@ -485,7 +485,7 @@
    "tdp_w": 120,
    "price_usd": 2449,
    "note": "bus 256 bits LPDDR5x 8000 MT/s. Prix estimé :\n1 999 $ de base + hausse de 450 $ de 2026",
-   "source": "https://www.tomshardware.com/desktops/gaming-pcs/diy-pc-maker-framework-finally-succumbs-to-ram-apocalypse-is-raising-prices-on-its-desktops-now-starts-at-usd1-139-with-32gb-128gb-up-usd450",
+   "source": "https://frame.work/desktop",
    "spec_source": "https://frame.work/desktop?tab=specs"
   },
   {
@@ -499,7 +499,7 @@
    "tdp_w": null,
    "price_usd": 2499,
    "note": "mémoire unifiée jusqu'à 128 Go,\n460 GB/s (614 GB/s en configuration haute). TDP non publié",
-   "source": "https://www.techrepublic.com/article/news-apple-mac-studio-m5-ultra-5499-worth-it/",
+   "source": "https://www.apple.com/mac-studio/",
    "spec_source": "https://www.apple.com/mac-studio/"
   },
   {
@@ -513,7 +513,7 @@
    "tdp_w": null,
    "price_usd": 5499,
    "note": "mémoire unifiée jusqu'à 512 Go,\n1,2 TB/s. TDP non publié",
-   "source": "https://www.techrepublic.com/article/news-apple-mac-studio-m5-ultra-5499-worth-it/",
+   "source": "https://www.apple.com/mac-studio/",
    "spec_source": "https://www.apple.com/mac-studio/"
   }
  ]
