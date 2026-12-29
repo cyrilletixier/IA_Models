@@ -334,6 +334,9 @@ table.grid td.faint { color: var(--text-faint); }
 
 .cell-main { font-weight: 700; color: var(--text); }
 .cell-sub { color: var(--text-faint); font-size: 11px; }
+/* description du matériel : les retours à la ligne des données sont respectés */
+.hw-note { white-space: pre-line; }
+.row-local .cell-sub { white-space: normal; }
 
 .badge {
 	display: inline-block;
