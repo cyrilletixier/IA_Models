@@ -171,7 +171,7 @@
    "bw_gbs": 1872,
    "tdp_w": 700,
    "price_usd": 1400,
-   "note": "le combo culte du self-host, assurez votre compteur electrique"
+   "note": "le combo culte du self-host,\nassurez votre compteur electrique"
   },
   {
    "id": "rtx-4090-24",
@@ -231,7 +231,7 @@
    "bw_gbs": 300,
    "tdp_w": 72,
    "price_usd": 2000,
-   "note": "basse conso (72 W), pour les serveurs ou l'electricite compte"
+   "note": "basse conso (72 W),\npour les serveurs ou l'electricite compte"
   },
   {
    "id": "a100-80",
@@ -255,7 +255,7 @@
    "bw_gbs": 3350,
    "tdp_w": 700,
    "price_usd": 25000,
-   "note": "le stade de football personnel, import a vos risques et perils"
+   "note": "le stade de football personnel,\nimport a vos risques et perils"
   },
   {
    "id": "mac-studio-m4-ultra",
@@ -267,7 +267,7 @@
    "bw_gbs": 853,
    "tdp_w": 175,
    "price_usd": 9500,
-   "note": "memoire unifiee : gros modeles lents mais ils tiennent, 175 W"
+   "note": "memoire unifiee :\ngros modeles lents mais ils tiennent, 175 W"
   },
   {
    "id": "cpu-ddr5-64",
@@ -291,7 +291,7 @@
    "bw_gbs": 456,
    "tdp_w": 190,
    "price_usd": 250,
-   "note": "Battlemage, le meilleur rapport Go/$ du neuf, drivers IPEX-LLM en progrès"
+   "note": "Battlemage, le meilleur rapport Go/$ du neuf,\ndrivers IPEX-LLM en progrès"
   },
   {
    "id": "arc-a770-16",
@@ -303,7 +303,7 @@
    "bw_gbs": 512,
    "tdp_w": 225,
    "price_usd": 280,
-   "note": "16 Go pas chers, support logiciel homemade mais ça marche"
+   "note": "16 Go pas chers,\nsupport logiciel homemade mais ça marche"
   },
   {
    "id": "rx-7600xt-16",
@@ -327,7 +327,7 @@
    "bw_gbs": 484,
    "tdp_w": 250,
    "price_usd": 120,
-   "note": "9 ans et toujours vendue : 11 Go à 120 $, Pascal, llama.cpp ou rien"
+   "note": "9 ans et toujours vendue : 11 Go à 120 $,\nPascal, llama.cpp ou rien"
   },
   {
    "id": "jetson-orin-nano-8",
@@ -339,7 +339,7 @@
    "bw_gbs": 102,
    "tdp_w": 25,
    "price_usd": 249,
-   "note": "8 Go dans 25 W, pour les bricoleurs embarqués et les robots"
+   "note": "8 Go dans 25 W,\npour les bricoleurs embarqués et les robots"
   },
   {
    "id": "mac-mini-m4-32",
@@ -351,7 +351,7 @@
    "bw_gbs": 120,
    "tdp_w": 65,
    "price_usd": 1600,
-   "note": "32 Go en mémoire unifiée, bande passante famélique : ça tient, ça rame gentiment"
+   "note": "32 Go en mémoire unifiée, bande passante famélique :\nça tient, ça rame gentiment"
   },
   {
    "id": "rtx-5080-16",
@@ -389,7 +389,7 @@
    "bw_gbs": 1792,
    "tdp_w": 600,
    "price_usd": 13250,
-   "note": "96 Go GDDR7 ECC. Prix = hausse 2026 constatée (MSRP de lancement 8 565 $)",
+   "note": "96 Go GDDR7 ECC.\nPrix = hausse 2026 constatée (MSRP de lancement 8 565 $)",
    "source": "https://www.tomshardware.com/pc-components/gpus/nvidia-raises-rtx-pro-6000-blackwell-gpu-pricing-to-usd13-250-55-percent-increase-over-msrp-in-a-years-time",
    "spec_source": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000.md"
   },
@@ -403,7 +403,7 @@
    "bw_gbs": 644,
    "tdp_w": 300,
    "price_usd": 1299,
-   "note": "32 Go, MSRP 1 299 $ (AMD). Bande passante et TBP repris de la presse, non relevés sur la fiche AMD",
+   "note": "32 Go, MSRP 1 299 $ (AMD). Bande passante et TBP repris de la presse,\nnon relevés sur la fiche AMD",
    "source": "https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro.html"
   },
   {
@@ -416,7 +416,7 @@
    "bw_gbs": 608,
    "tdp_w": 290,
    "price_usd": 949,
-   "note": "Battlemage 32 Go GDDR6, TBP réglable 160 à 290 W (prix : référence Intel)",
+   "note": "Battlemage 32 Go GDDR6,\nTBP réglable 160 à 290 W (prix : référence Intel)",
    "source": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
   },
   {
@@ -470,7 +470,7 @@
    "bw_gbs": 273,
    "tdp_w": 140,
    "price_usd": 6950,
-   "note": "mémoire unifiée LPDDR5x, 1 PFLOP FP4. Prix relevé en octobre 2026. TDP = puce GB10",
+   "note": "mémoire unifiée LPDDR5x, 1 PFLOP FP4.\nPrix relevé en octobre 2026. TDP = puce GB10",
    "source": "https://hwbusters.com/news/nvidia-dgx-spark-64gb-arrives-at-4999-as-the-128gb-model-jumps-to-6950/",
    "spec_source": "https://www.nvidia.com/en-us/products/workstations/dgx-spark.md"
   },
@@ -484,7 +484,7 @@
    "bw_gbs": 256,
    "tdp_w": 120,
    "price_usd": 2449,
-   "note": "bus 256 bits LPDDR5x 8000 MT/s. Prix estimé : 1 999 $ de base + hausse de 450 $ de 2026",
+   "note": "bus 256 bits LPDDR5x 8000 MT/s. Prix estimé :\n1 999 $ de base + hausse de 450 $ de 2026",
    "source": "https://www.tomshardware.com/desktops/gaming-pcs/diy-pc-maker-framework-finally-succumbs-to-ram-apocalypse-is-raising-prices-on-its-desktops-now-starts-at-usd1-139-with-32gb-128gb-up-usd450",
    "spec_source": "https://frame.work/desktop?tab=specs"
   },
@@ -498,7 +498,7 @@
    "bw_gbs": 460,
    "tdp_w": null,
    "price_usd": 2499,
-   "note": "mémoire unifiée jusqu'à 128 Go, 460 GB/s (614 GB/s en configuration haute). TDP non publié",
+   "note": "mémoire unifiée jusqu'à 128 Go,\n460 GB/s (614 GB/s en configuration haute). TDP non publié",
    "source": "https://www.techrepublic.com/article/news-apple-mac-studio-m5-ultra-5499-worth-it/",
    "spec_source": "https://www.apple.com/mac-studio/"
   },
@@ -512,7 +512,7 @@
    "bw_gbs": 1200,
    "tdp_w": null,
    "price_usd": 5499,
-   "note": "mémoire unifiée jusqu'à 512 Go, 1,2 TB/s. TDP non publié",
+   "note": "mémoire unifiée jusqu'à 512 Go,\n1,2 TB/s. TDP non publié",
    "source": "https://www.techrepublic.com/article/news-apple-mac-studio-m5-ultra-5499-worth-it/",
    "spec_source": "https://www.apple.com/mac-studio/"
   }

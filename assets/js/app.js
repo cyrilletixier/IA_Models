@@ -1627,7 +1627,7 @@ function renderHardware(dataset) {
 					"<tr" + (fits ? "" : ' class="row-dim"') + ">" +
 					'<td><span class="cell-main"><a href="hosting.html#vram=' + h.vram_gb + '">' + esc(h.name) + "</a></span>" +
 					' <span class="badge">' + esc(h.brand) + " " + h.year + "</span>" +
-					'<div class="cell-sub">' + esc(catLabel(h.category)) + " · " + esc(h.note) + srcLinks + "</div></td>" +
+					'<div class="cell-sub">' + esc(catLabel(h.category)) + " · " + '<span class="hw-note">' + esc(h.note) + "</span>" + srcLinks + "</div></td>" +
 					'<td class="num">' + h.vram_gb + " Go</td>" +
 					'<td class="num dim">' + h.bw_gbs + " GB/s</td>" +
 					'<td class="num dim">' + tdpCell + "</td>" +
