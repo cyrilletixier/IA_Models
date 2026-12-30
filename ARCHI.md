@@ -29,7 +29,8 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 ## Données
 
 - `data/models.json` : dataset généré (modèles, prix, benchmarks, VRAM, métadonnées `_meta`). Affiché tel quel par le site.
-  - Deux origines : les modèles curatés de `benchmarks.json` (`curated: true`, avec scores) et tout le reste du catalogue OpenRouter du snapshot (`curated: false`, sans scores ni VRAM, laboratoire déduit du préfixe). Exclus : identifiants en `:batch` ou `:free` (`build_dataset.py`, `_meta.openrouter_catalogue`).
+  - Deux origines : les modèles curatés de `benchmarks.json` (`curated: true`, avec scores) et tout le reste du catalogue OpenRouter du snapshot (`curated: false`, sans scores ni VRAM, laboratoire déduit du préfixe). Exclus : identifiants en `:batch` ou `:free`, et préfixés par `~` (alias de routage) (`build_dataset.py`, `_meta.openrouter_catalogue`).
+  - Descriptions en français : `data/descriptions_fr.json` (`by_model`, clé = identifiant OpenRouter), traduction manuelle réimportable. Un identifiant absent garde la description anglaise d'OpenRouter : à traduire dans ce fichier après chaque nouvel import.
 - `data/benchmarks.json` : liste curatée des modèles et de leurs scores (source manuelle).
 - `data/benchmarks_extra.json` : benchmarks complémentaires scrapés chaque semaine.
 - `data/eci.json` : Epoch Capabilities Index par modèle (`fetch_eci.py`, CSV eci-public). Échelle relative, pas un %. Absent tant que `ECI_CSV_URL` (variable de dépôt) n'est pas renseignée. Lu par `models.html` (colonne) et `eci.html` (nuage ECI/AA).

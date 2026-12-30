@@ -28,7 +28,7 @@ Le site affiche :
 
 Catalogue OpenRouter complet : tout modèle du snapshot absent de benchmarks.json
 est ajouté (curated = false, sans scores ni VRAM). Exclus : identifiants se
-terminant par :batch ou :free (variantes de routage, pas des modèles distincts).
+terminant par :batch ou :free, et préfixés par ~ (alias de routage).
 Le laboratoire est déduit du préfixe de l'identifiant (anthropic/, openai/…) ;
 la correspondance préfixe -> laboratoire vient de benchmarks.json.
 
@@ -186,10 +186,19 @@ def merge_eci(model: dict, eci_by_model: dict) -> None:
 
 
 EXCLUDED_SUFFIXES = (":batch", ":free")
+EXCLUDED_PREFIXES = ("~",)  # alias de routage OpenRouter (ex. ~anthropic/…), pas des modèles
+DESCRIPTIONS_FR_FILE = ROOT / "data" / "descriptions_fr.json"
 
 
 def is_excluded_variant(model_id: str) -> bool:
-    return model_id.endswith(EXCLUDED_SUFFIXES)
+    return model_id.endswith(EXCLUDED_SUFFIXES) or model_id.startswith(EXCLUDED_PREFIXES)
+
+
+def load_descriptions_fr() -> dict:
+    """Traductions françaises des descriptions OpenRouter hors curation (id -> texte)."""
+    if not DESCRIPTIONS_FR_FILE.exists():
+        return {}
+    return json.loads(DESCRIPTIONS_FR_FILE.read_text(encoding="utf-8")).get("by_model", {})
 
 
 # Préfixes OpenRouter qui ne sont pas le nom du laboratoire tel qu'affiché ailleurs.
@@ -278,6 +287,9 @@ def main() -> int:
     eci_by_model = eci_snapshot.get("by_model", {})
 
     extra_or_entries = openrouter_only_entries(bench["models"], price_map)
+    fr_by_id = load_descriptions_fr()
+    for e in extra_or_entries:
+        e["description"] = fr_by_id.get(e["openrouter_id"], "")
     models = [merge_model(e, price_map) for e in bench["models"] + extra_or_entries]
     for m in models:
         merge_providers(m, providers_by_model)
@@ -297,6 +309,8 @@ def main() -> int:
                 "curated_count": len(bench["models"]),
                 "openrouter_only_count": len(extra_or_entries),
                 "excluded_suffixes": list(EXCLUDED_SUFFIXES),
+                "excluded_prefixes": list(EXCLUDED_PREFIXES),
+                "translated_count": sum(1 for e in extra_or_entries if e["description"]),
             },
             "extra_benchmarks": (extra_snapshot.get("_meta") or {}).get("benchmarks", []),
             "extra_benchmarks_fetched_at_utc": (extra_snapshot.get("_meta") or {}).get("updated"),
