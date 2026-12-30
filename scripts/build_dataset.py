@@ -26,6 +26,12 @@ Le site affiche :
     idx_analyse   GPQA Diamond (%)
     idx_global    AA Intelligence Index (0-100)
 
+Catalogue OpenRouter complet : tout modèle du snapshot absent de benchmarks.json
+est ajouté (curated = false, sans scores ni VRAM). Exclus : identifiants se
+terminant par :batch ou :free (variantes de routage, pas des modèles distincts).
+Le laboratoire est déduit du préfixe de l'identifiant (anthropic/, openai/…) ;
+la correspondance préfixe -> laboratoire vient de benchmarks.json.
+
 Usage :
     python3 scripts/build_dataset.py
 """
@@ -113,6 +119,8 @@ def merge_model(bench_entry: dict, price_map: dict) -> dict:
         "self_host": None,
     }
 
+    model["curated"] = bench_entry.get("curated", True)
+
     params_total = model["params_total_b"]
     if model["open_weights"] and params_total:
         # poids seuls ; MoE = la totalite des poids reside en VRAM, KV cache non inclus
@@ -177,6 +185,46 @@ def merge_eci(model: dict, eci_by_model: dict) -> None:
     )
 
 
+EXCLUDED_SUFFIXES = (":batch", ":free")
+
+
+def is_excluded_variant(model_id: str) -> bool:
+    return model_id.endswith(EXCLUDED_SUFFIXES)
+
+
+def lab_by_prefix(bench_models: list) -> dict:
+    """Préfixe OpenRouter (anthropic, openai…) -> laboratoire, d'après benchmarks.json."""
+    mapping = {}
+    for e in bench_models:
+        prefix = e["openrouter_id"].split("/", 1)[0]
+        if e.get("lab"):
+            mapping.setdefault(prefix, e["lab"])
+    return mapping
+
+
+def openrouter_only_entries(bench_models: list, price_map: dict) -> list:
+    """Entrées synthétiques (même forme que benchmarks.json) pour les modèles OpenRouter non curatés."""
+    curated_ids = {e["openrouter_id"] for e in bench_models}
+    labs = lab_by_prefix(bench_models)
+    entries = []
+    for or_id, info in price_map.items():
+        if or_id in curated_ids or is_excluded_variant(or_id):
+            continue
+        prefix = or_id.split("/", 1)[0]
+        entries.append({
+            "openrouter_id": or_id,
+            "name": info.get("name") or or_id,
+            "lab": labs.get(prefix, prefix),
+            "open_weights": bool(info.get("open_weights")),
+            "params_total_b": None,
+            "params_active_b": None,
+            "description": "",
+            "benchmarks": {},
+            "curated": False,
+        })
+    return entries
+
+
 CURATED_KEYS = ("aa_intelligence", "frontiercode2", "gpqa_diamond")
 
 
@@ -215,7 +263,8 @@ def main() -> int:
     eci_snapshot = load_json(ECI_FILE) if ECI_FILE.exists() else {}
     eci_by_model = eci_snapshot.get("by_model", {})
 
-    models = [merge_model(e, price_map) for e in bench["models"]]
+    extra_or_entries = openrouter_only_entries(bench["models"], price_map)
+    models = [merge_model(e, price_map) for e in bench["models"] + extra_or_entries]
     for m in models:
         merge_providers(m, providers_by_model)
         merge_extra_benchmarks(m, extra_by_model)
@@ -230,6 +279,11 @@ def main() -> int:
             "providers_source": (providers_snapshot or {}).get("_meta", {}).get("source"),
             "hardware": (hardware_snapshot or {}).get("_meta", {}),
             "sources": dict(bench["_meta"].get("sources", {})),
+            "openrouter_catalogue": {
+                "curated_count": len(bench["models"]),
+                "openrouter_only_count": len(extra_or_entries),
+                "excluded_suffixes": list(EXCLUDED_SUFFIXES),
+            },
             "extra_benchmarks": (extra_snapshot.get("_meta") or {}).get("benchmarks", []),
             "extra_benchmarks_fetched_at_utc": (extra_snapshot.get("_meta") or {}).get("updated"),
             "eci": {
@@ -260,7 +314,7 @@ def main() -> int:
     n_hostable = sum(1 for m in models if m["self_host"])
     n_offers = sum(len(m["providers"]) for m in models)
     n_multi = sum(1 for m in models if len(m["providers"]) > 1)
-    print(f"[done] {len(models)} modeles, {n_priced} prix OpenRouter, "
+    print(f"[done] {len(models)} modeles ({len(extra_or_entries)} hors curation), {n_priced} prix OpenRouter, "
           f"{n_benched} avec indice global, {n_open} open weights, "
           f"{n_hostable} avec VRAM calculee, {n_offers} offres fournisseurs "
           f"({n_multi} modeles multi-offres) -> {OUT_FILE}")
