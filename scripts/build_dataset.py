@@ -192,9 +192,23 @@ def is_excluded_variant(model_id: str) -> bool:
     return model_id.endswith(EXCLUDED_SUFFIXES)
 
 
+# Préfixes OpenRouter qui ne sont pas le nom du laboratoire tel qu'affiché ailleurs.
+PREFIX_LAB_ALIASES = {
+    "meta-llama": "Meta",
+    "x-ai": "SpaceXAI",
+    "moonshotai": "Moonshot AI",
+    "mistralai": "Mistral AI",
+    "z-ai": "Z.ai",
+    "qwen": "Alibaba",
+    "bytedance-seed": "ByteDance",
+    "bytedance": "ByteDance",
+    "inclusionai": "inclusionAI",
+}
+
+
 def lab_by_prefix(bench_models: list) -> dict:
-    """Préfixe OpenRouter (anthropic, openai…) -> laboratoire, d'après benchmarks.json."""
-    mapping = {}
+    """Préfixe OpenRouter (anthropic, openai…) -> laboratoire, d'après benchmarks.json puis alias."""
+    mapping = dict(PREFIX_LAB_ALIASES)
     for e in bench_models:
         prefix = e["openrouter_id"].split("/", 1)[0]
         if e.get("lab"):
