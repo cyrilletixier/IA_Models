@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "generated_at_utc": "2026-12-30T17:57:37Z",
-  "pricing_fetched_at_utc": "2026-12-30T17:57:16Z",
+  "generated_at_utc": "2026-12-30T17:58:35Z",
+  "pricing_fetched_at_utc": "2026-12-30T17:58:13Z",
   "benchmarks_updated": "2026-12-28",
-  "providers_fetched_at_utc": "2026-12-30T17:57:31Z",
+  "providers_fetched_at_utc": "2026-12-30T17:58:24Z",
   "providers_source": "BenchLeader pages modeles, section 'API pricing: where to run it' : prix propres de chaque fournisseur routant le modele via OpenRouter",
   "hardware": {
    "updated": "2026-12-22",
@@ -217,7 +217,7 @@
     "publisher": "LMArena"
    }
   ],
-  "extra_benchmarks_fetched_at_utc": "2026-12-30T17:57:37Z",
+  "extra_benchmarks_fetched_at_utc": "2026-12-30T17:58:35Z",
   "eci": {
    "source": "Epoch AI, Epoch Capabilities Index (CC BY 4.0), recalcul par soffits/eci-live avec eci-public (non officiel, snapshot versionné dans data/eci-source/)",
    "updated": "2026-12-25T19:43:43Z",
@@ -17566,7 +17566,7 @@
   {
    "id": "bytedance-seed/seed-2-1-turbo",
    "name": "ByteDance Seed: Seed 2.1 Turbo",
-   "lab": "bytedance-seed",
+   "lab": "ByteDance",
    "lab_color": "#7aa2f7",
    "open_weights": false,
    "params_total_b": null,
@@ -19846,7 +19846,7 @@
   {
    "id": "bytedance-seed/seed-2.0-lite",
    "name": "ByteDance Seed: Seed-2.0-Lite",
-   "lab": "bytedance-seed",
+   "lab": "ByteDance",
    "lab_color": "#7aa2f7",
    "open_weights": false,
    "params_total_b": null,
@@ -19936,7 +19936,7 @@
   {
    "id": "bytedance-seed/seed-2.0-mini",
    "name": "ByteDance Seed: Seed-2.0-Mini",
-   "lab": "bytedance-seed",
+   "lab": "ByteDance",
    "lab_color": "#7aa2f7",
    "open_weights": false,
    "params_total_b": null,
@@ -21916,7 +21916,7 @@
   {
    "id": "bytedance/ui-tars-1.5-7b",
    "name": "ByteDance: UI-TARS 7B ",
-   "lab": "bytedance",
+   "lab": "ByteDance",
    "lab_color": "#7aa2f7",
    "open_weights": true,
    "params_total_b": null,
@@ -22186,8 +22186,8 @@
   {
    "id": "meta-llama/llama-guard-4-12b",
    "name": "Meta: Llama Guard 4 12B",
-   "lab": "meta-llama",
-   "lab_color": "#7aa2f7",
+   "lab": "Meta",
+   "lab_color": "#0866ff",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,
@@ -22396,8 +22396,8 @@
   {
    "id": "meta-llama/llama-4-maverick",
    "name": "Meta: Llama 4 Maverick",
-   "lab": "meta-llama",
-   "lab_color": "#7aa2f7",
+   "lab": "Meta",
+   "lab_color": "#0866ff",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,
@@ -22426,8 +22426,8 @@
   {
    "id": "meta-llama/llama-4-scout",
    "name": "Meta: Llama 4 Scout",
-   "lab": "meta-llama",
-   "lab_color": "#7aa2f7",
+   "lab": "Meta",
+   "lab_color": "#0866ff",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,
@@ -22996,8 +22996,8 @@
   {
    "id": "meta-llama/llama-3.3-70b-instruct",
    "name": "Meta: Llama 3.3 70B Instruct",
-   "lab": "meta-llama",
-   "lab_color": "#7aa2f7",
+   "lab": "Meta",
+   "lab_color": "#0866ff",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,
@@ -23206,8 +23206,8 @@
   {
    "id": "meta-llama/llama-3.2-3b-instruct",
    "name": "Meta: Llama 3.2 3B Instruct",
-   "lab": "meta-llama",
-   "lab_color": "#7aa2f7",
+   "lab": "Meta",
+   "lab_color": "#0866ff",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,
@@ -23386,8 +23386,8 @@
   {
    "id": "meta-llama/llama-3.1-70b-instruct",
    "name": "Meta: Llama 3.1 70B Instruct",
-   "lab": "meta-llama",
-   "lab_color": "#7aa2f7",
+   "lab": "Meta",
+   "lab_color": "#0866ff",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,
@@ -23416,8 +23416,8 @@
   {
    "id": "meta-llama/llama-3.1-8b-instruct",
    "name": "Meta: Llama 3.1 8B Instruct",
-   "lab": "meta-llama",
-   "lab_color": "#7aa2f7",
+   "lab": "Meta",
+   "lab_color": "#0866ff",
    "open_weights": true,
    "params_total_b": null,
    "params_active_b": null,

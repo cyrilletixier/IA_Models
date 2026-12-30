@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-30T17:57:37Z",
+  "updated": "2026-12-30T17:58:35Z",
   "source": "BenchLeader pages modeles, tableaux de scores par benchmark et reglage d'effort",
   "note": "Meilleur score publie par benchmark, reglage note. Elo pour Arena, % sinon (AA-Omniscience : indice -100..100). Un fetch echoue garde l'entree precedente.",
   "benchmarks": [
@@ -93,7 +93,7 @@
  "by_model": {
   "amazon/ergo-1.0": {
    "slug": "ergo-1-0",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:32Z",
    "scores": {
     "aa_omniscience": {
      "value": 19.1,
@@ -155,7 +155,7 @@
   },
   "anthropic/claude-fable-5.2": {
    "slug": "claude-fable-5-2",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:25Z",
    "scores": {
     "aa_lcr": {
      "value": 83.3,
@@ -259,7 +259,7 @@
   },
   "anthropic/claude-haiku-5.5": {
    "slug": "claude-haiku-5-5",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:27Z",
    "scores": {
     "aa_lcr": {
      "value": 82.7,
@@ -363,7 +363,7 @@
   },
   "anthropic/claude-opus-5.5": {
    "slug": "claude-opus-5-5",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:25Z",
    "scores": {
     "aa_lcr": {
      "value": 84.7,
@@ -460,7 +460,7 @@
   },
   "anthropic/claude-opus-5.6": {
    "slug": "claude-opus-5-6",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 68.8,
@@ -522,7 +522,7 @@
   },
   "anthropic/claude-sonnet-5.5": {
    "slug": "claude-sonnet-5-5",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:26Z",
    "scores": {
     "aa_lcr": {
      "value": 82.7,
@@ -619,7 +619,7 @@
   },
   "anthropic/claude-sonnet-5.6": {
    "slug": "claude-sonnet-5-6",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 61.8,
@@ -681,7 +681,7 @@
   },
   "baidu/ernie-5.5-flash-preview": {
    "slug": "ernie-5-5-flash-preview",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_omniscience": {
      "value": 5.8,
@@ -701,7 +701,7 @@
   },
   "cohere/command-a": {
    "slug": "command-a",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 21.3,
@@ -735,7 +735,7 @@
   },
   "deepseek/deepseek-v3.2": {
    "slug": "deepseek-v3-2",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 73.3,
@@ -797,7 +797,7 @@
   },
   "deepseek/deepseek-v4-flash": {
    "slug": "deepseek-v4-flash-0420",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 74.3,
@@ -852,7 +852,7 @@
   },
   "deepseek/deepseek-v4-flash-0731": {
    "slug": "deepseek-v4-flash",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 79.7,
@@ -928,7 +928,7 @@
   },
   "deepseek/deepseek-v4-pro": {
    "slug": "deepseek-v4-pro-0424",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 74.7,
@@ -1004,7 +1004,7 @@
   },
   "deepseek/deepseek-v4-pro-0813": {
    "slug": "deepseek-v4-pro",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 80.3,
@@ -1094,7 +1094,7 @@
   },
   "deepseek/deepseek-v4.1-flash": {
    "slug": "deepseek-v4-1-flash",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 84.0,
@@ -1170,7 +1170,7 @@
   },
   "deepseek/deepseek-v4.1-flash-1017": {
    "slug": "deepseek-v4-1-flash-1017",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 82.7,
@@ -1267,7 +1267,7 @@
   },
   "google/gemini-4-argon": {
    "slug": "gemini-4-argon",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:26Z",
    "scores": {
     "aa_lcr": {
      "value": 79.7,
@@ -1357,7 +1357,7 @@
   },
   "google/gemini-4-carbon": {
    "slug": "gemini-4-carbon",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:25Z",
    "scores": {
     "aa_omniscience": {
      "value": 53.5,
@@ -1440,7 +1440,7 @@
   },
   "google/gemini-4-hydrogen": {
    "slug": "gemini-4-hydrogen",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:26Z",
    "scores": {
     "aa_omniscience": {
      "value": 46.3,
@@ -1516,7 +1516,7 @@
   },
   "google/gemini-4-neon": {
    "slug": "gemini-4-neon",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:25Z",
    "scores": {
     "aa_omniscience": {
      "value": 54.8,
@@ -1585,7 +1585,7 @@
   },
   "google/gemini-helium": {
    "slug": "gemini-helium",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 48.0,
@@ -1647,7 +1647,7 @@
   },
   "google/gemma-4-26b-a4b-it": {
    "slug": "gemma-4-26b-a4b",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 65.7,
@@ -1709,7 +1709,7 @@
   },
   "google/gemma-4-31b-it": {
    "slug": "gemma-4-31b",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 69.7,
@@ -1771,7 +1771,7 @@
   },
   "ibm-granite/granite-4.2-8b": {
    "slug": "granite-4-2-8b",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 45.0,
@@ -1819,7 +1819,7 @@
   },
   "inclusionai/ling-3.0-flash": {
    "slug": "ling-3-0-flash",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 73.0,
@@ -1853,7 +1853,7 @@
   },
   "inclusionai/ling-3.0-tiny": {
    "slug": "ling-3-0-tiny",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 60.3,
@@ -1894,7 +1894,7 @@
   },
   "inclusionai/ling-3.1-flash": {
    "slug": "ling-3-1-flash",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:31Z",
    "scores": {
     "aa_lcr": {
      "value": 83.0,
@@ -1928,7 +1928,7 @@
   },
   "inclusionai/ling-3.2-air": {
    "slug": "ling-3-2-air",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_omniscience": {
      "value": -13.4,
@@ -1948,7 +1948,7 @@
   },
   "inclusionai/ling-3.2-flash": {
    "slug": "ling-3-2-flash",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:32Z",
    "scores": {
     "aa_omniscience": {
      "value": 8.2,
@@ -1968,7 +1968,7 @@
   },
   "kt/midm-k-3.0-pro": {
    "slug": "midm-k-3-0-pro",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_omniscience": {
      "value": -6.8,
@@ -1988,7 +1988,7 @@
   },
   "liquid/lfm-3-1.7b": {
    "slug": "lfm3-1-7b",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_omniscience": {
      "value": -1.2,
@@ -2008,7 +2008,7 @@
   },
   "meta/muse-ember": {
    "slug": "muse-ember",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:32Z",
    "scores": {
     "aa_omniscience": {
      "value": 7.7,
@@ -2049,7 +2049,7 @@
   },
   "meta/muse-ember-1.1": {
    "slug": "muse-ember-1-1",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:35Z",
    "scores": {
     "aa_omniscience": {
      "value": 9.4,
@@ -2104,7 +2104,7 @@
   },
   "meta/muse-glimmer-30b": {
    "slug": "muse-glimmer-30b",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:31Z",
    "scores": {
     "aa_lcr": {
      "value": 83.3,
@@ -2159,7 +2159,7 @@
   },
   "minimax/minimax-m4": {
    "slug": "minimax-m4",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 16.4,
@@ -2200,7 +2200,7 @@
   },
   "mistralai/devstral-2512": {
    "slug": "devstral-2",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:31Z",
    "scores": {
     "aa_lcr": {
      "value": 32.3,
@@ -2234,7 +2234,7 @@
   },
   "mistralai/ministral-14b-2512": {
    "slug": "ministral-3-14b",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 26.3,
@@ -2268,7 +2268,7 @@
   },
   "mistralai/ministral-3b-2512": {
    "slug": "ministral-3-3b",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 17.0,
@@ -2309,7 +2309,7 @@
   },
   "mistralai/ministral-8b-2512": {
    "slug": "ministral-3-8b",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 25.7,
@@ -2350,7 +2350,7 @@
   },
   "mistralai/mistral-5-flash": {
    "slug": "mistral-5-flash",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 8.2,
@@ -2412,7 +2412,7 @@
   },
   "mistralai/mistral-5-nano": {
    "slug": "mistral-5-nano",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 5.5,
@@ -2474,7 +2474,7 @@
   },
   "mistralai/mistral-large-4-0": {
    "slug": "mistral-large-4",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:27Z",
    "scores": {
     "aa_lcr": {
      "value": 81.3,
@@ -2557,7 +2557,7 @@
   },
   "moonshotai/kimi-k3.1-pro": {
    "slug": "kimi-k3-1-pro",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:27Z",
    "scores": {
     "aa_lcr": {
      "value": 86.3,
@@ -2647,7 +2647,7 @@
   },
   "moonshotai/kimi-k3.2-flash": {
    "slug": "kimi-k3-2-flash",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:35Z",
    "scores": {
     "aa_omniscience": {
      "value": 16.0,
@@ -2695,7 +2695,7 @@
   },
   "nvidia/nemotron-3-nano-30b-a3b": {
    "slug": "nemotron-3-nano-30b-a3b",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 38.0,
@@ -2736,7 +2736,7 @@
   },
   "nvidia/nemotron-3-super-120b-a12b": {
    "slug": "nemotron-3-super-120b-a12b",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:31Z",
    "scores": {
     "aa_lcr": {
      "value": 65.7,
@@ -2784,7 +2784,7 @@
   },
   "nvidia/nemotron-3.5-lightning": {
    "slug": "nemotron-3-5-lightning",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 60.3,
@@ -2832,7 +2832,7 @@
   },
   "openai/gpt-6-astra": {
    "slug": "gpt-6-astra",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:25Z",
    "scores": {
     "aa_lcr": {
      "value": 80.7,
@@ -2922,7 +2922,7 @@
   },
   "openai/gpt-6-luna": {
    "slug": "gpt-6-luna",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:27Z",
    "scores": {
     "aa_lcr": {
      "value": 83.3,
@@ -3019,7 +3019,7 @@
   },
   "openai/gpt-6.1-sol": {
    "slug": "gpt-6-1-sol",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:26Z",
    "scores": {
     "aa_lcr": {
      "value": 84.0,
@@ -3116,7 +3116,7 @@
   },
   "openai/gpt-6.1-terra": {
    "slug": "gpt-6-1-terra",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:26Z",
    "scores": {
     "aa_lcr": {
      "value": 82.7,
@@ -3213,7 +3213,7 @@
   },
   "openai/gpt-6.2-astra": {
    "slug": "gpt-6-2-astra",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:25Z",
    "scores": {
     "aa_omniscience": {
      "value": 50.0,
@@ -3275,7 +3275,7 @@
   },
   "openai/gpt-6.2-sol": {
    "slug": "gpt-6-2-sol",
-   "fetched_at": "2026-12-30T17:57:31Z",
+   "fetched_at": "2026-12-30T17:58:25Z",
    "scores": {
     "aa_omniscience": {
      "value": 40.4,
@@ -3351,7 +3351,7 @@
   },
   "openai/gpt-6.3-astra": {
    "slug": "gpt-6-3-astra",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_omniscience": {
      "value": 44.9,
@@ -3420,7 +3420,7 @@
   },
   "openai/gpt-oss-20b": {
    "slug": "gpt-oss-20b",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 34.7,
@@ -3475,7 +3475,7 @@
   },
   "qwen/qwen3.5-122b-a10b": {
    "slug": "qwen3-5-122b-a10b",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 76.3,
@@ -3523,7 +3523,7 @@
   },
   "qwen/qwen3.5-27b": {
    "slug": "qwen3-5-27b",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:31Z",
    "scores": {
     "aa_lcr": {
      "value": 77.7,
@@ -3557,7 +3557,7 @@
   },
   "qwen/qwen3.5-35b-a3b": {
    "slug": "qwen3-5-35b-a3b",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 72.0,
@@ -3612,7 +3612,7 @@
   },
   "qwen/qwen3.5-9b": {
    "slug": "qwen3-5-9b",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 70.0,
@@ -3660,7 +3660,7 @@
   },
   "qwen/qwen3.6-35b-a3b": {
    "slug": "qwen3-6-35b-a3b",
-   "fetched_at": "2026-12-30T17:57:35Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 71.7,
@@ -3715,7 +3715,7 @@
   },
   "qwen/qwen3.8-27b": {
    "slug": "qwen3-8-27b",
-   "fetched_at": "2026-12-30T17:57:33Z",
+   "fetched_at": "2026-12-30T17:58:28Z",
    "scores": {
     "aa_lcr": {
      "value": 82.0,
@@ -3798,7 +3798,7 @@
   },
   "qwen/qwen4-35b-a3b": {
    "slug": "qwen4-35b-a3b",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_omniscience": {
      "value": 3.2,
@@ -3853,7 +3853,7 @@
   },
   "qwen/qwen4-max": {
    "slug": "qwen4-max",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:27Z",
    "scores": {
     "aa_omniscience": {
      "value": 27.7,
@@ -3908,7 +3908,7 @@
   },
   "stepfun/step-5": {
    "slug": "step-5",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 32.1,
@@ -3928,7 +3928,7 @@
   },
   "stepfun/step-5-preview": {
    "slug": "step-5",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_omniscience": {
      "value": 32.1,
@@ -3948,7 +3948,7 @@
   },
   "subquadratic/subq-savant-1.5": {
    "slug": "subq-savant-1-5",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:35Z",
    "scores": {
     "aa_omniscience": {
      "value": 1.4,
@@ -3968,7 +3968,7 @@
   },
   "tencent/hy4": {
    "slug": "hy4",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:32Z",
    "scores": {
     "aa_omniscience": {
      "value": 5.4,
@@ -3988,7 +3988,7 @@
   },
   "tencent/hy4-flash": {
    "slug": "hy4-flash",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_omniscience": {
      "value": -24.7,
@@ -4008,7 +4008,7 @@
   },
   "thinkingmachines/inkling-2-mini": {
    "slug": "inkling-2-mini",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_omniscience": {
      "value": -8.6,
@@ -4077,7 +4077,7 @@
   },
   "thinkingmachines/inkling-2-small": {
    "slug": "inkling-2-small",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:33Z",
    "scores": {
     "aa_lcr": {
      "value": 83.3,
@@ -4146,7 +4146,7 @@
   },
   "upstage/solar-mini-4-5": {
    "slug": "solar-mini-4-5",
-   "fetched_at": "2026-12-30T17:57:37Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 5.0,
@@ -4166,7 +4166,7 @@
   },
   "x-ai/grok-4.7": {
    "slug": "grok-4-7",
-   "fetched_at": "2026-12-30T17:57:32Z",
+   "fetched_at": "2026-12-30T17:58:27Z",
    "scores": {
     "aa_lcr": {
      "value": 80.0,
@@ -4263,7 +4263,7 @@
   },
   "xiaomi/mimo-v2.6-flash": {
    "slug": "mimo-v2-6-flash",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:29Z",
    "scores": {
     "aa_lcr": {
      "value": 74.3,
@@ -4318,7 +4318,7 @@
   },
   "z-ai/glm-5.3": {
    "slug": "glm-5-3",
-   "fetched_at": "2026-12-30T17:57:34Z",
+   "fetched_at": "2026-12-30T17:58:30Z",
    "scores": {
     "aa_lcr": {
      "value": 79.7,
@@ -4401,7 +4401,7 @@
   },
   "z-ai/glm-5.4": {
    "slug": "glm-5-4",
-   "fetched_at": "2026-12-30T17:57:36Z",
+   "fetched_at": "2026-12-30T17:58:34Z",
    "scores": {
     "aa_omniscience": {
      "value": 17.2,
