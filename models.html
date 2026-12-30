@@ -31,12 +31,14 @@
 
 	<section class="page-head">
 		<h1>modèles</h1>
-		<p>Performance par modèle, orienté analyse et code. Cliquez un en-tête pour trier, le tri par défaut est l'indice global. Cliquez un nom de modèle pour voir ses fournisseurs.</p>
+		<p>Une valeur par modèle, celle du benchmark choisi dans le sélecteur. Cliquez un en-tête pour trier, le tri par défaut suit le benchmark choisi. Cliquez un nom de modèle pour voir ses fournisseurs, et tous ses scores sur sa fiche.</p>
 	</section>
 
 	<div class="filters">
 		<input type="search" id="model-search" placeholder="grep -i modele, labo, id…" size="24">
 		<select id="lab-filter"></select>
+		<label class="legend" for="bench-select">score</label>
+		<select id="bench-select" aria-label="benchmark affiché"></select>
 		<span class="legend" id="row-count"></span>
 	</div>
 
@@ -45,8 +47,9 @@
 	</section>
 
 	<p class="footer-note">
-		Indices : <b>Code</b> = FrontierCode 2.0 (%), <b>Analyse</b> = GPQA Diamond (%, Epoch AI, ou rerun AA marqué dans les données),
-		<b>Global</b> = AA Intelligence Index v5.0.1 (0-100), marqueur <span class="v4-tag">*</span> quand seule l'ancienne version est publiée pour le modèle.
+		<b>Score</b> = la valeur du benchmark choisi dans le sélecteur (liste limitée aux benchmarks ayant au moins un score publié ;
+		le réglage et la source de chaque score sont dans la fiche du modèle). Par défaut : AA Intelligence Index v5.0.1 (0-100), marqueur <span class="v4-tag">*</span> quand seule l'ancienne version est publiée pour le modèle.
+		Les échelles diffèrent d'un benchmark à l'autre (%, Elo, indice -100 à 100) : comparez à l'intérieur d'un même benchmark.
 		<b>ECI</b> = Epoch Capabilities Index, échelle relative (pas un %), « -- » = modèle absent du calcul d'Epoch.
 		<span id="eci-note"></span>
 		Prix $/1M tokens, mélangé = (3·in + out)/4. Badge OPEN = poids ouverts, 🏠 = auto-hébergeable (lien vers la page auto-hébergement, VRAM pré-réglée sur le besoin Q4). « -- » = pas de résultat publié.

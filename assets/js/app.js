@@ -93,7 +93,7 @@ function modelNameWithDots(m) {
 
 function barCell(value, max, cssClass, extraHtml) {
 	if (value == null) return '<td class="num"><span class="na">--</span></td>';
-	const pct = max > 0 ? Math.round((value / max) * 100) : 0;
+	const pct = max > 0 ? Math.max(0, Math.round((value / max) * 100)) : 0;
 	return (
 		'<td class="num"><div class="bar-cell">' +
 		'<div class="bar ' + cssClass + '"><span style="width:' + pct + '%"></span></div>' +
@@ -711,9 +711,7 @@ const COLUMNS = [
 	{ key: "in", label: "$ IN /M", sortable: true, num: true },
 	{ key: "out", label: "$ OUT /M", sortable: true, num: true },
 	{ key: "blended", label: "$ mélangé /M", sortable: true, num: true },
-	{ key: "frontiercode2", label: "Code (FC2)", sortable: true, num: true },
-	{ key: "gpqa_diamond", label: "Analyse (GPQA)", sortable: true, num: true },
-	{ key: "aa_intelligence", label: "Global (AA)", sortable: true, num: true },
+	{ key: "bench", label: "Score", sortable: true, num: true },
 	{ key: "eci", label: "ECI (Epoch)", sortable: true, num: true },
 ];
 
@@ -757,11 +755,26 @@ function renderModelsTable(dataset) {
 	const host = document.querySelector("#models-table");
 	if (!host) return;
 	const models = dataset.models;
-	const maxFC = Math.max(...models.map((m) => bmValue(m, "frontiercode2") || 0), 1);
-	const maxGPQA = Math.max(...models.map((m) => bmValue(m, "gpqa_diamond") || 0), 1);
-	const maxAA = Math.max(...models.map((m) => bmValue(m, "aa_intelligence") || 0), 1);
 
-	let sortKey = "aa_intelligence";
+	// Benchmarks proposés : ceux pour lesquels au moins un modèle a un score publié.
+	const defs = benchDefs(dataset._meta).filter((d) => models.some((m) => bmValue(m, d.key) != null));
+	const benchSelect = document.querySelector("#bench-select");
+	let benchKey = defs.some((d) => d.key === "aa_intelligence") ? "aa_intelligence" : (defs[0] || {}).key;
+	const defOf = (key) => defs.find((d) => d.key === key) || { key, label: key, unit: "" };
+	const headerLabel = () => {
+		const d = defOf(benchKey);
+		return esc(d.label) + (d.unit ? " (" + esc(d.unit) + ")" : "");
+	};
+
+	if (benchSelect) {
+		benchSelect.innerHTML = defs
+			.map((d) => '<option value="' + esc(d.key) + '">' + esc(d.label) + (d.unit ? " (" + esc(d.unit) + ")" : "") + "</option>")
+			.join("");
+		benchSelect.value = benchKey;
+		benchSelect.addEventListener("change", () => { benchKey = benchSelect.value; draw(); });
+	}
+
+	let sortKey = "bench";
 	let sortDir = -1;
 	let query = "";
 	let labFilter = "";
@@ -774,13 +787,17 @@ function renderModelsTable(dataset) {
 		COLUMNS.map(
 			(c) =>
 				'<th class="sortable' + (c.num ? " num" : "") + '" data-key="' + c.key + '">' +
-				c.label + '<span class="arrow"></span></th>'
+				(c.key === "bench" ? '<span class="bench-head"></span>' : c.label) + '<span class="arrow"></span></th>'
 		).join("") +
 		"</tr>";
 	const tbody = document.createElement("tbody");
 	host.append(thead, tbody);
 
 	function draw() {
+		const maxBench = Math.max(...models.map((m) => Math.abs(bmValue(m, benchKey) || 0)), 1);
+		const benchHead = thead.querySelector(".bench-head");
+		if (benchHead) benchHead.innerHTML = headerLabel();
+
 		let rows = models.filter((m) => {
 			if (labFilter && m.lab !== labFilter) return false;
 			if (query) {
@@ -793,9 +810,10 @@ function renderModelsTable(dataset) {
 			}
 			return true;
 		});
+		const valueOf = (m) => (sortKey === "bench" ? (bmValue(m, benchKey) ?? -1) : sortValue(m, sortKey));
 		rows.sort((a, b) => {
-			const va = sortValue(a, sortKey);
-			const vb = sortValue(b, sortKey);
+			const va = valueOf(a);
+			const vb = valueOf(b);
 			if (va < vb) return -1 * sortDir;
 			if (va > vb) return 1 * sortDir;
 			return 0;
@@ -815,10 +833,8 @@ function renderModelsTable(dataset) {
 					'<td class="num">' + (p ? fmt.price(p.in_per_m) : '<span class="na">--</span>') + "</td>" +
 					'<td class="num">' + (p ? fmt.price(p.out_per_m) : '<span class="na">--</span>') + "</td>" +
 					'<td class="num">' + (p ? fmt.price(p.blended_per_m) : '<span class="na">--</span>') + "</td>" +
-					barCell(bmValue(m, "frontiercode2"), maxFC, "code") +
-					barCell(bmValue(m, "gpqa_diamond"), maxGPQA, "analyse") +
 					// le tag doit être DANS la cellule : hors <td>, le navigateur l'éjecte au-dessus du tableau
-					barCell(bmValue(m, "aa_intelligence"), maxAA, "global", aaStar(m)) +
+					barCell(bmValue(m, benchKey), maxBench, "global", benchKey === "aa_intelligence" ? aaStar(m) : "") +
 					eciCell(m) +
 					"</tr>"
 				);

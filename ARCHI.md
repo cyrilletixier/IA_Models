@@ -8,7 +8,7 @@ Site statique (GitHub Pages) : pas de build. Les pages HTML chargent `assets/js/
 |---|---|
 | `index.html` | « que prendre ? » : recommandations par usage et bandes AA |
 | `hierarchy.html` | Escaliers AA → prix / taille / quantification |
-| `models.html` | Tableau des modèles, tri et recherche |
+| `models.html` | Tableau des modèles, tri et recherche ; sélecteur de benchmark (une seule colonne de score, tri par cette valeur) |
 | `comparateur.html` | Comparaison de 2 à 4 modèles côte à côte (sélection dans `?m=id1,id2`) |
 | `costs.html` | Coûts selon des charges de travail types |
 | `providers.html` | Fournisseurs d'inférence par modèle (`#model=id`) |
@@ -22,6 +22,7 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 
 - `assets/js/app.js` : une seule fonction `boot()` charge les données puis appelle chaque `render*`. Chaque rendu ne fait rien si son élément est absent de la page.
   - Helpers : `fmt`, `esc`, `bmValue`, `aaStar`, `sizeOf`, `priceOf`, `quantDefs`, `aaQuantLossPct`, `benchDefs`.
+  - Tableau des modèles (`renderModelsTable`) : `#bench-select` liste `benchDefs` (benchmarks ayant au moins un score) ; la colonne « Score » affiche et trie la valeur du benchmark choisi (défaut AA). Le choix n'est pas persisté.
   - Comparateur : `cmpIdsFromUrl`, `cmpWriteUrl`, `cmpRows`, `renderComparator`. État = URL uniquement, aucune donnée saisie.
   - Infobulle des descriptions (badge 💬, classe `.desc-badge`, attribut `data-desc`) : élément fixe `.desc-tip` ajouté au `<body>` et placé à la volée (bornée à la fenêtre, au-dessus ou en dessous du badge). Ne passe pas par `::after`, car `.panel` a `overflow: hidden` et rognait l'infobulle.
 - `assets/css/style.css` : thème terminal ; classes de tableau `table.grid`, `.panel`, `.filters`, `.cell-main`, `.cell-sub`.
