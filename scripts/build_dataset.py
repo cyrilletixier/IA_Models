@@ -186,7 +186,10 @@ def merge_eci(model: dict, eci_by_model: dict) -> None:
 
 
 EXCLUDED_SUFFIXES = (":batch", ":free", ":tee")
-EXCLUDED_PREFIXES = ("~",)  # alias de routage OpenRouter (ex. ~anthropic/…), pas des modèles
+EXCLUDED_PREFIXES = (
+    "~",           # alias de routage OpenRouter (ex. ~anthropic/…), pas des modèles
+    "openrouter/",  # endpoints de routage (openrouter/auto…), pas des modèles
+)
 DESCRIPTIONS_FR_FILE = ROOT / "data" / "descriptions_fr.json"
 
 
