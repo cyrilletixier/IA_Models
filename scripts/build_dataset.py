@@ -186,7 +186,10 @@ def merge_eci(model: dict, eci_by_model: dict) -> None:
 
 
 EXCLUDED_SUFFIXES = (":batch", ":free", ":tee")
-EXCLUDED_PREFIXES = ("~",)  # alias de routage OpenRouter (ex. ~anthropic/…), pas des modèles
+EXCLUDED_PREFIXES = (
+    "~",           # alias de routage OpenRouter (ex. ~anthropic/…), pas des modèles
+    "openrouter/",  # endpoints de routage (openrouter/auto…), pas des modèles
+)
 DESCRIPTIONS_FR_FILE = ROOT / "data" / "descriptions_fr.json"
 
 
@@ -272,10 +275,23 @@ def load_quant_table() -> dict:
     return table
 
 
+def check_unique_ids(bench_models: list) -> None:
+    """Refuse les identifiants curatés en double : sinon le modèle apparaît deux fois dans le site."""
+    seen: set = set()
+    dups = sorted({e["openrouter_id"] for e in bench_models
+                   if e["openrouter_id"] in seen or seen.add(e["openrouter_id"])})
+    if dups:
+        raise SystemExit(
+            "[erreur] data/benchmarks.json : identifiants en double (une seule entrée par modèle) : "
+            + ", ".join(dups)
+        )
+
+
 def main() -> int:
     global QUANT_TABLE
     QUANT_TABLE = load_quant_table()
     bench = load_json(BENCH_FILE)
+    check_unique_ids(bench["models"])
     pricing_snapshot = load_json(PRICING_FILE)
     providers_snapshot = load_json(PROVIDERS_FILE) if PROVIDERS_FILE.exists() else None
     hardware_snapshot = load_json(HARDWARE_FILE) if HARDWARE_FILE.exists() else None
