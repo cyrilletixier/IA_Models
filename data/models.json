@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "generated_at_utc": "2026-12-31T14:39:20Z",
-  "pricing_fetched_at_utc": "2026-12-31T14:38:53Z",
+  "generated_at_utc": "2026-12-31T15:02:37Z",
+  "pricing_fetched_at_utc": "2026-12-31T15:02:19Z",
   "benchmarks_updated": "2026-12-28",
-  "providers_fetched_at_utc": "2026-12-31T14:39:10Z",
+  "providers_fetched_at_utc": "2026-12-31T15:02:31Z",
   "providers_source": "BenchLeader pages modeles, section 'API pricing: where to run it' : prix propres de chaque fournisseur routant le modele via OpenRouter",
   "hardware": {
    "updated": "2026-12-22",
@@ -125,16 +125,17 @@
   },
   "openrouter_catalogue": {
    "curated_count": 76,
-   "openrouter_only_count": 261,
+   "openrouter_only_count": 254,
    "excluded_suffixes": [
     ":batch",
     ":free",
     ":tee"
    ],
    "excluded_prefixes": [
-    "~"
+    "~",
+    "openrouter/"
    ],
-   "translated_count": 261
+   "translated_count": 254
   },
   "extra_benchmarks": [
    {
@@ -222,7 +223,7 @@
     "publisher": "LMArena"
    }
   ],
-  "extra_benchmarks_fetched_at_utc": "2026-12-31T14:39:19Z",
+  "extra_benchmarks_fetched_at_utc": "2026-12-31T15:02:37Z",
   "eci": {
    "source": "Epoch AI, Epoch Capabilities Index (CC BY 4.0), recalcul par soffits/eci-live avec eci-public (non officiel, snapshot versionné dans data/eci-source/)",
    "updated": "2026-12-25T19:43:43Z",
@@ -21381,66 +21382,6 @@
    "eci": null
   },
   {
-   "id": "openrouter/auto",
-   "name": "Auto Router",
-   "lab": "openrouter",
-   "lab_color": "#7aa2f7",
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "context_tokens": 2000000,
-   "released_at": "2026-11-05",
-   "freshness": {
-    "score": 5,
-    "age_months": 1.8
-   },
-   "description": "Auto est le routeur de modèles phare d'OpenRouter, conçu pour un usage généraliste. Chaque requête est facturée au tarif du modèle routé (l'API affiche -1). Il s'adapte à chaque requête en choisissant les modèles au meilleur coût...",
-   "benchmarks": {
-    "aa_intelligence": null,
-    "frontiercode2": null,
-    "gpqa_diamond": null
-   },
-   "pricing": {
-    "in_per_m": -1000000.0,
-    "out_per_m": -1000000.0,
-    "blended_per_m": -1000000.0
-   },
-   "self_host": null,
-   "curated": false,
-   "providers": [],
-   "eci": null
-  },
-  {
-   "id": "openrouter/auto-code",
-   "name": "Auto Code",
-   "lab": "openrouter",
-   "lab_color": "#7aa2f7",
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "context_tokens": 2000000,
-   "released_at": "2026-11-05",
-   "freshness": {
-    "score": 5,
-    "age_months": 1.8
-   },
-   "description": "Auto Code est le routeur d'OpenRouter conçu spécifiquement pour les agents de code et leurs harnais. Chaque requête est facturée au tarif du modèle routé (l'API affiche -1). Il utilise le même moteur de routage...",
-   "benchmarks": {
-    "aa_intelligence": null,
-    "frontiercode2": null,
-    "gpqa_diamond": null
-   },
-   "pricing": {
-    "in_per_m": -1000000.0,
-    "out_per_m": -1000000.0,
-    "blended_per_m": -1000000.0
-   },
-   "self_host": null,
-   "curated": false,
-   "providers": [],
-   "eci": null
-  },
-  {
    "id": "typesafe/jev-router",
    "name": "TypeSafe: Jev Router",
    "lab": "typesafe",
@@ -21485,156 +21426,6 @@
     "age_months": 3.3
    },
    "description": "Switchyard est un système de routage de modèles open source qui alterne entre plusieurs modèles pour optimiser le coût des requêtes. Par défaut, il utilise les données de marché d'OpenRouter pour sélectionner le plus...",
-   "benchmarks": {
-    "aa_intelligence": null,
-    "frontiercode2": null,
-    "gpqa_diamond": null
-   },
-   "pricing": {
-    "in_per_m": -1000000.0,
-    "out_per_m": -1000000.0,
-    "blended_per_m": -1000000.0
-   },
-   "self_host": null,
-   "curated": false,
-   "providers": [],
-   "eci": null
-  },
-  {
-   "id": "openrouter/auto-beta",
-   "name": "Auto Router (Beta)",
-   "lab": "openrouter",
-   "lab_color": "#7aa2f7",
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "context_tokens": 2000000,
-   "released_at": "2026-07-17",
-   "freshness": {
-    "score": 3,
-    "age_months": 5.5
-   },
-   "description": "La version expérimentale de notre routeur Auto, où nous testons de nouvelles améliorations. Chaque requête est facturée au tarif du modèle routé (l'API affiche -1). Utilisez-le pour obtenir les dernières...",
-   "benchmarks": {
-    "aa_intelligence": null,
-    "frontiercode2": null,
-    "gpqa_diamond": null
-   },
-   "pricing": {
-    "in_per_m": -1000000.0,
-    "out_per_m": -1000000.0,
-    "blended_per_m": -1000000.0
-   },
-   "self_host": null,
-   "curated": false,
-   "providers": [],
-   "eci": null
-  },
-  {
-   "id": "openrouter/fusion",
-   "name": "OpenRouter: Fusion",
-   "lab": "openrouter",
-   "lab_color": "#7aa2f7",
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "context_tokens": 1000000,
-   "released_at": "2026-06-13",
-   "freshness": {
-    "score": 3,
-    "age_months": 6.6
-   },
-   "description": "Fusion transforme votre prompt en une petite délibération multi-modèles. Chaque requête est facturée aux tarifs des modèles appelés (l'API affiche -1). Un panel de modèles experts (voir...",
-   "benchmarks": {
-    "aa_intelligence": null,
-    "frontiercode2": null,
-    "gpqa_diamond": null
-   },
-   "pricing": {
-    "in_per_m": -1000000.0,
-    "out_per_m": -1000000.0,
-    "blended_per_m": -1000000.0
-   },
-   "self_host": null,
-   "curated": false,
-   "providers": [],
-   "eci": null
-  },
-  {
-   "id": "openrouter/pareto-code",
-   "name": "Pareto Code Router",
-   "lab": "openrouter",
-   "lab_color": "#7aa2f7",
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "context_tokens": 2000000,
-   "released_at": "2026-04-21",
-   "freshness": {
-    "score": 3,
-    "age_months": 8.3
-   },
-   "description": "Le routeur Pareto maintient une liste courte et hiérarchisée de modèles de code performants, classés selon les centiles de code d'[Artificial Analysis](https://artificialanalysis.ai/). Chaque requête est facturée au tarif du modèle routé (l'API affiche -1). Définissez...",
-   "benchmarks": {
-    "aa_intelligence": null,
-    "frontiercode2": null,
-    "gpqa_diamond": null
-   },
-   "pricing": {
-    "in_per_m": -1000000.0,
-    "out_per_m": -1000000.0,
-    "blended_per_m": -1000000.0
-   },
-   "self_host": null,
-   "curated": false,
-   "providers": [],
-   "eci": null
-  },
-  {
-   "id": "openrouter/free",
-   "name": "Free Models Router",
-   "lab": "openrouter",
-   "lab_color": "#7aa2f7",
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "context_tokens": 200000,
-   "released_at": "2026-02-01",
-   "freshness": {
-    "score": 3,
-    "age_months": 10.9
-   },
-   "description": "La façon la plus simple d'obtenir une inférence gratuite. openrouter/free est un routeur qui sélectionne au hasard des modèles gratuits parmi ceux disponibles sur OpenRouter. Le routeur filtre intelligemment les modèles qui...",
-   "benchmarks": {
-    "aa_intelligence": null,
-    "frontiercode2": null,
-    "gpqa_diamond": null
-   },
-   "pricing": {
-    "in_per_m": 0.0,
-    "out_per_m": 0.0,
-    "blended_per_m": 0.0
-   },
-   "self_host": null,
-   "curated": false,
-   "providers": [],
-   "eci": null
-  },
-  {
-   "id": "openrouter/bodybuilder",
-   "name": "Body Builder (beta)",
-   "lab": "openrouter",
-   "lab_color": "#7aa2f7",
-   "open_weights": false,
-   "params_total_b": null,
-   "params_active_b": null,
-   "context_tokens": 128000,
-   "released_at": "2025-12-05",
-   "freshness": {
-    "score": 2,
-    "age_months": 12.8
-   },
-   "description": "Transforme vos demandes en langage naturel en objets de requête structurés pour l'API OpenRouter. Décrivez ce que vous voulez accomplir avec les modèles d'IA, et Body Builder construira les appels d'API appropriés. Exemple :...",
    "benchmarks": {
     "aa_intelligence": null,
     "frontiercode2": null,
