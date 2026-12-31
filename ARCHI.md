@@ -38,7 +38,7 @@ Toutes les pages partagent la barre de navigation (`<nav class="nav">`) : ajoute
 - `data/eci-source/eci-live-snapshot-*.json` : snapshot brut du recalcul ECI (soffits/eci-live, branche `data`, copie verbatim). Entrée = `benchmark_data.zip` d'Epoch, sha256 et version eci-public enregistrés dans le fichier. `fetch_eci.py --snapshot` le lit ; une nouvelle version = un nouveau fichier versionné.
 - `data/eci_mapping.json` : correspondance curatée `openrouter_id` → nom Epoch, quand le nom normalisé ne suffit pas.
 - `data/hardware.json` : catalogue matériel et table de quantification.
-  - Chaque entrée porte une `category` (clé de `_meta.categories` : grand public, pro, datacenter, mini-PC, Apple, portable, CPU, embarqué).
+  - Chaque entrée porte une `category` (clé de `_meta.categories` : grand-public, pro, datacenter, mini-pc, mac, cpu, embarque). Un PC portable va dans `cpu` (ex. `gh-runner-i7-8665u`), sa puce et sa mémoire partagée étant décrites dans `note`.
   - `_meta.price_bands` : gammes de prix du filtre (borne max exclue ; la dernière n'a pas de borne).
   - `source` / `spec_source` (URL https) : où ont été relevés le prix et les caractéristiques d'une ligne ajoutée ; affichés en liens. `source` (prix) doit pointer vers un vendeur (boutique, revendeur, site constructeur), jamais vers un article de presse. `tdp_w: null` = TDP non publié (affiché n.c.).
   - `build_dataset.py` recopie `hardware` et `_meta.hardware` dans `data/models.json` : toute modification du catalogue doit être suivie d'un rebuild (ou d'une resynchro identique à ce que fait le script).
