@@ -28,7 +28,7 @@ Le site affiche :
 
 Catalogue OpenRouter complet : tout modèle du snapshot absent de benchmarks.json
 est ajouté (curated = false, sans scores ni VRAM). Exclus : identifiants se
-terminant par :batch ou :free, et préfixés par ~ (alias de routage).
+terminant par :batch, :free ou :tee, et préfixés par ~ (alias de routage).
 Le laboratoire est déduit du préfixe de l'identifiant (anthropic/, openai/…) ;
 la correspondance préfixe -> laboratoire vient de benchmarks.json.
 
@@ -185,7 +185,7 @@ def merge_eci(model: dict, eci_by_model: dict) -> None:
     )
 
 
-EXCLUDED_SUFFIXES = (":batch", ":free")
+EXCLUDED_SUFFIXES = (":batch", ":free", ":tee")
 EXCLUDED_PREFIXES = ("~",)  # alias de routage OpenRouter (ex. ~anthropic/…), pas des modèles
 DESCRIPTIONS_FR_FILE = ROOT / "data" / "descriptions_fr.json"
 
