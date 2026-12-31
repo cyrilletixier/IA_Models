@@ -282,6 +282,19 @@
    "note": "le goulot memoire en personne : ca tient, ca rame"
   },
   {
+   "id": "gh-runner-i7-8665u",
+   "name": "gh-runner, Intel Core i7-8665U (PC portable HP, 32 Go)",
+   "brand": "Intel",
+   "category": "cpu",
+   "year": 2019,
+   "vram_gb": 27,
+   "bw_gbs": 38,
+   "tdp_w": 15,
+   "price_usd": 827,
+   "note": "puce de PC portable 2019 : 4 cœurs / 8 threads, AVX2, pas d'AVX-512 ; 2 × 16 Go DDR4-2400 (32 Go partagés, ~27 Go utilisables) ; GPU Radeon 540X/550X non utilisée ; disque 442 Go ; ~0,01 $/h élec pour 30 W PC entier. Prix : reconditionné comparable (portable i7-8665U 32 Go, GPU intégrée UHD 620), pas le modèle exact.",
+   "source": "https://www.bestbuy.com/product/hp-840-g6-14-refurbished-1920x1080-fhd-intel-8th-gen-core-i7-8665u-intel-uhd-graphics-620-with-32gb-and-1tb-ssd-silver/J3P8K4FTKX"
+  },
+  {
    "id": "arc-b580-12",
    "name": "Arc B580 12 Go",
    "brand": "Intel",
