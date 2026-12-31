@@ -1706,7 +1706,8 @@ function cmpWriteUrl(ids) {
 }
 
 /* Lignes du tableau. num : valeur comparable ; show : rendu ; better : "max", "min" ou null
-   (pas de meilleur, par exemple pour la taille). digits : précision de l'écart affiché. */
+   (pas de meilleur, par exemple pour la taille). digits : précision de l'écart affiché.
+   gu : unité de l'écart affiché (défaut "pts" ; "" si la valeur a déjà son unité, comme le contexte). */
 function cmpRows(dataset) {
 	const rows = [];
 	const group = (label) => rows.push({ group: label });
@@ -1715,23 +1716,23 @@ function cmpRows(dataset) {
 	group("Général");
 	row({ label: "Labo", text: (m) => esc(m.lab) });
 	row({ label: "Poids ouverts", text: (m) => (m.open_weights ? "oui" : "non") });
-	row({ label: "Contexte", num: (m) => m.context_tokens, better: "max", digits: 0,
+	row({ label: "Contexte", num: (m) => m.context_tokens, better: "max", digits: 0, gu: "",
 		fmtDelta: (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt.context(Math.abs(x)).replace(/^\$/, ""),
 		show: (m) => fmt.context(m.context_tokens) });
 	row({ label: "Taille (poids)", num: (m) => m.params_total_b, better: null, digits: 1,
 		show: (m) => (m.params_total_b != null ? sizeLabel(m) : '<span class="na">--</span>') });
 
 	group("Prix (OpenRouter)");
-	row({ label: "$ mélangé / M tokens", num: priceOf, better: "min", digits: 2, show: (m) => fmt.price(priceOf(m)) });
-	row({ label: "$ entrée / M", num: (m) => (m.pricing ? m.pricing.in_per_m : null), better: "min", digits: 2,
+	row({ label: "$ mélangé / M tokens", num: priceOf, better: "min", digits: 2, gu: "$", show: (m) => fmt.price(priceOf(m)) });
+	row({ label: "$ entrée / M", num: (m) => (m.pricing ? m.pricing.in_per_m : null), better: "min", digits: 2, gu: "$",
 		show: (m) => fmt.price(m.pricing ? m.pricing.in_per_m : null) });
-	row({ label: "$ sortie / M", num: (m) => (m.pricing ? m.pricing.out_per_m : null), better: "min", digits: 2,
+	row({ label: "$ sortie / M", num: (m) => (m.pricing ? m.pricing.out_per_m : null), better: "min", digits: 2, gu: "$",
 		show: (m) => fmt.price(m.pricing ? m.pricing.out_per_m : null) });
 
 	const quants = quantDefs(dataset);
 	group("Quantifications (VRAM des poids)");
 	for (const q of quants) {
-		row({ label: "VRAM " + q.label, num: (m) => (m.self_host ? m.self_host[q.field] : null), better: "min", digits: 1,
+		row({ label: "VRAM " + q.label, num: (m) => (m.self_host ? m.self_host[q.field] : null), better: "min", digits: 1, gu: "Go",
 			show: (m) => {
 				const v = m.self_host ? m.self_host[q.field] : null;
 				return v == null ? '<span class="na">--</span>' : v.toFixed(v < 10 ? 1 : 0) + " Go";
@@ -1769,6 +1770,15 @@ function cmpRows(dataset) {
 			} });
 	}
 	return rows;
+}
+
+/* Écart à la meilleure valeur, en valeur absolue : unité, puis pourcentage de la meilleure valeur. */
+function cmpGapText(v, best, fmtAbs, unit) {
+	const diff = Math.abs(v - best);
+	const absTxt = fmtAbs(diff) + (unit ? " " + unit : "");
+	if (!best) return absTxt;
+	const pct = (diff / Math.abs(best)) * 100;
+	return absTxt + " · " + (pct >= 10 ? pct.toFixed(0) : pct.toFixed(1)) + " %";
 }
 
 function renderComparator(dataset) {
@@ -1816,19 +1826,18 @@ function renderComparator(dataset) {
 			hint.textContent = "Sélectionnez au moins " + CMP_MIN + " modèles (" + CMP_MAX + " maximum).";
 			return;
 		}
-		hint.textContent = "Le meilleur de chaque ligne est en vert ✓ ; les autres affichent leur écart au meilleur. Dernière colonne : écart entre le plus haut et le plus bas.";
+		hint.textContent = "Le meilleur de chaque ligne est en vert ✓ ; les autres affichent leur écart à ce meilleur, en unité puis en %.";
 		const models = ids.map((id) => byId.get(id));
 		const head = "<thead><tr><th>Critère</th>" +
-			models.map((m) => '<th><a href="providers.html#model=' + encodeURIComponent(m.id) + '">' + label(m) + "</a>" +
+			models.map((m) => '<th class="num"><a href="providers.html#model=' + encodeURIComponent(m.id) + '">' + label(m) + "</a>" +
 				'<div class="cell-sub">' + esc(m.lab) + "</div></th>").join("") +
-			'<th class="num">Écart</th></tr></thead>';
+			"</tr></thead>";
 
 		const body = rows.map((r) => {
-			const span = models.length + 2;
+			const span = models.length + 1;
 			if (r.group) return '<tr class="cmp-group"><td colspan="' + span + '">' + esc(r.group) + "</td></tr>";
 			if (r.text) {
-				return "<tr><td>" + esc(r.label) + "</td>" + models.map((m) => '<td class="dim">' + r.text(m) + "</td>").join("") +
-					'<td class="num dim">--</td></tr>';
+				return "<tr><td>" + esc(r.label) + "</td>" + models.map((m) => '<td class="num dim">' + r.text(m) + "</td>").join("") + "</tr>";
 			}
 			const values = models.map((m) => r.num(m));
 			const present = values.filter((v) => v != null);
@@ -1836,20 +1845,17 @@ function renderComparator(dataset) {
 				? (r.better === "max" ? Math.max(...present) : Math.min(...present))
 				: null;
 			const d = r.digits || 0;
-			const sign = r.fmtDelta || ((x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
+			const absFmt = r.fmtDelta || ((x) => x.toFixed(d));
+			const unit = r.gu !== undefined ? r.gu : "pts";
 			const cells = models.map((m, i) => {
 				const v = values[i];
 				if (v == null) return '<td class="num"><span class="na">--</span></td>';
 				const shown = r.show(m);
 				if (best == null) return '<td class="num">' + shown + "</td>";
 				if (v === best) return '<td class="num cmp-best">' + shown + "</td>";
-				return '<td class="num">' + shown + '<span class="cmp-gap">' + sign(v - best) + " vs meilleur</span></td>";
+				return '<td class="num">' + shown + '<span class="cmp-gap">' + cmpGapText(v, best, absFmt, unit) + "</span></td>";
 			}).join("");
-			const gap = present.length >= 2
-				? sign(Math.max(...present) - Math.min(...present)).replace(/^[+−]/, "")
-				: null;
-			return "<tr><td>" + esc(r.label) + "</td>" + cells +
-				'<td class="num dim">' + (gap != null ? gap : '<span class="na">--</span>') + "</td></tr>";
+			return "<tr><td>" + esc(r.label) + "</td>" + cells + "</tr>";
 		}).join("");
 		table.innerHTML = head + "<tbody>" + body + "</tbody>";
 	}

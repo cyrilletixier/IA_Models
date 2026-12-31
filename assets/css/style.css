@@ -566,3 +566,7 @@ table.grid tr.cmp-group td {
 table.grid td.cmp-best { color: var(--green); font-weight: 700; }
 table.grid td.cmp-best::after { content: " ✓"; }
 .cmp-gap { display: block; color: var(--text-faint); font-size: 11px; }
+/* En-tête du comparateur collé sous la barre du haut (52 px). Le panneau ne doit pas avoir
+   d'overflow, sinon il devient le conteneur de défilement et l'en-tête ne reste pas visible. */
+.cmp-panel { overflow: visible; }
+table.grid#cmp-table thead th { position: sticky; top: 52px; z-index: 2; }
