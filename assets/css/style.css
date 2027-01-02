@@ -429,8 +429,29 @@ table.grid td.faint { color: var(--text-faint); }
 
 @media (max-width: 720px) {
 	.top-status { display: none; }
-	.nav { margin-left: 0; }
-	.topbar-inner { flex-wrap: wrap; height: auto; padding: 8px 12px; }
+	.topbar-inner { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 0; }
+	/* menu sur sa propre ligne, défilable horizontalement */
+	.nav {
+		order: 3;
+		width: 100%;
+		margin-left: 0;
+		gap: 2px;
+		overflow-x: auto;
+		white-space: nowrap;
+		scrollbar-width: none;
+		padding: 6px 0 2px;
+	}
+	.nav::-webkit-scrollbar { display: none; }
+	.nav a { padding: 4px 9px; font-size: 12px; flex: 0 0 auto; }
+	.wrap { padding: 18px 12px 60px; }
+	body { font-size: 13px; }
+	.page-head h1 { font-size: 18px; }
+	.filters { flex-direction: column; align-items: stretch; }
+	.filters input[type="search"], .filters select { width: 100%; max-width: 100%; }
+	/* tableaux : défilement horizontal dans la page */
+	table.grid { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	table.grid th, table.grid td { padding: 6px 7px; font-size: 12px; }
+	table.grid#cmp-table thead th { position: static; }
 	.bar { width: 48px; }
 }
 
